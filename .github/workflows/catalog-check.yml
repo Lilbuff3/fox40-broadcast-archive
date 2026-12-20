@@ -1,0 +1,28 @@
+name: Catalog Drift & Integrity Check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  catalog-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile catalog builder script
+        run: python3 -m py_compile scripts/build_catalog.py
+
+      - name: Verify zero drift across JSON, HTML, and Markdown tables
+        run: python3 scripts/build_catalog.py --check
+
+      - name: Run catalog pipeline unit tests
+        run: python3 -m unittest tests/test_build_catalog.py -v
