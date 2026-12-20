@@ -29,6 +29,110 @@ def run_ffprobe_json(file_path):
     res = subprocess.run(cmd, capture_output=True, text=True, check=True)
     return json.loads(res.stdout)
 
+def analyze_audio_metrics(file_path):
+    vol_cmd = [
+        FFMPEG_BIN, "-hide_banner",
+        "-i", str(file_path),
+        "-af", "volumedetect,ebur128=peak=true",
+        "-vn", "-sn", "-dn",
+        "-f", "null", os.devnull
+    ]
+    vol_res = subprocess.run(vol_cmd, capture_output=True, text=True, check=True)
+    stderr = vol_res.stderr
+    mean_vol_match = re.search(r"mean_volume:\s*([+\-\d.]+)\s*dB", stderr)
+    max_vol_match = re.search(r"max_volume:\s*([+\-\d.]+)\s*dB", stderr)
+    lufs_match = re.search(r"Integrated loudness:\s*I:\s*([+\-\d.]+)\s*LUFS", stderr)
+    tp_match = re.search(r"True peak:\s*Peak:\s*([+\-\d.]+)\s*dBFS", stderr)
+    return {
+        "mean_volume_db": float(mean_vol_match.group(1)) if mean_vol_match else None,
+        "max_volume_db": float(max_vol_match.group(1)) if max_vol_match else None,
+        "true_peak_dbtp": float(tp_match.group(1)) if tp_match else None,
+        "integrated_lufs": float(lufs_match.group(1)) if lufs_match else None,
+    }
+
+
+def inspect_video_master(v_path):
+    vid_id = v_path.name[:6]
+    data = run_ffprobe_json(v_path)
+
+    v_stream = next((s for s in data["streams"] if s["codec_type"] == "video"), None)
+    a_stream = next((s for s in data["streams"] if s["codec_type"] == "audio"), None)
+
+    if not v_stream:
+        print(f"FAIL: {vid_id} missing video stream")
+        return False, None
+    if not a_stream:
+        print(f"FAIL: {vid_id} missing audio stream")
+        return False, None
+
+    width = int(v_stream.get("width", 0))
+    height = int(v_stream.get("height", 0))
+    r_fps = v_stream.get("r_frame_rate", "")
+    pix_fmt = v_stream.get("pix_fmt", "")
+    field_order = v_stream.get("field_order", "")
+    v_duration = float(v_stream.get("duration", 0.0))
+
+    a_channels = int(a_stream.get("channels", 0))
+    a_sample_rate = int(a_stream.get("sample_rate", 0))
+    a_duration = float(a_stream.get("duration", 0.0))
+
+    sync_delta_ms = abs(v_duration - a_duration) * 1000.0
+
+    # Volumedetect + EBU R128 true peak and integrated loudness
+    audio_metrics = analyze_audio_metrics(v_path)
+    mean_vol = audio_metrics["mean_volume_db"]
+    max_vol = audio_metrics["max_volume_db"]
+    true_peak_dbtp = audio_metrics["true_peak_dbtp"]
+    integrated_lufs = audio_metrics["integrated_lufs"]
+
+    # Assertions
+    is_prog = (field_order == "progressive")
+    is_5994 = (r_fps == "60000/1001")
+    is_sync = (sync_delta_ms <= 35.0)
+    is_stereo = (a_channels == 2 and a_sample_rate == 48000)
+    is_vertical = (width == 1080 and height == 1920)
+    is_yuv420p = (pix_fmt == "yuv420p")
+    is_clean_audio = (
+        max_vol is not None and max_vol <= -0.5
+        and true_peak_dbtp is not None and true_peak_dbtp <= -1.0
+        and mean_vol is not None and -30.0 < mean_vol < -15.0
+    )
+
+    pass_vid = is_prog and is_5994 and is_sync and is_stereo and is_vertical and is_clean_audio and is_yuv420p
+    status = "PASS" if pass_vid else "FAIL"
+    print(
+        f"[{status}] {vid_id}: {width}x{height} {pix_fmt} | {r_fps} | field_order={field_order} | "
+        f"Audio {a_channels}ch {a_sample_rate}Hz | Sync delta: {sync_delta_ms:.2f}ms | "
+        f"Vol: mean={mean_vol}dB max={max_vol}dB TP={true_peak_dbtp}dBTP I={integrated_lufs}LUFS"
+    )
+
+    result = {
+        "id": vid_id,
+        "file": v_path.name,
+        "status": status,
+        "width": width,
+        "height": height,
+        "pix_fmt": pix_fmt,
+        "fps": r_fps,
+        "field_order": field_order,
+        "audio_channels": a_channels,
+        "audio_sample_rate": a_sample_rate,
+        "video_duration_s": v_duration,
+        "audio_duration_s": a_duration,
+        "sync_delta_ms": sync_delta_ms,
+        "mean_volume_db": mean_vol,
+        "max_volume_db": max_vol,
+        "true_peak_dbtp": true_peak_dbtp,
+        "integrated_lufs": integrated_lufs,
+        "is_progressive": is_prog,
+        "is_5994fps": is_5994,
+        "is_sync_le_35ms": is_sync,
+        "is_stereo_48k": is_stereo,
+        "is_clean_audio": is_clean_audio,
+    }
+    return pass_vid, result
+
+
 def test_video_masters():
     print("=" * 70)
     print("SUITE 1: Video Master Empirical Challenge")
@@ -59,84 +163,11 @@ def test_video_masters():
             all_passed = False
             continue
             
-        data = run_ffprobe_json(v_path)
-        
-        v_stream = next((s for s in data["streams"] if s["codec_type"] == "video"), None)
-        a_stream = next((s for s in data["streams"] if s["codec_type"] == "audio"), None)
-        
-        if not v_stream:
-            print(f"FAIL: {vid_id} missing video stream")
-            all_passed = False
-            continue
-        if not a_stream:
-            print(f"FAIL: {vid_id} missing audio stream")
-            all_passed = False
-            continue
-            
-        width = int(v_stream.get("width", 0))
-        height = int(v_stream.get("height", 0))
-        r_fps = v_stream.get("r_frame_rate", "")
-        pix_fmt = v_stream.get("pix_fmt", "")
-        field_order = v_stream.get("field_order", "")
-        v_duration = float(v_stream.get("duration", 0.0))
-        
-        a_channels = int(a_stream.get("channels", 0))
-        a_sample_rate = int(a_stream.get("sample_rate", 0))
-        a_duration = float(a_stream.get("duration", 0.0))
-        
-        sync_delta_ms = abs(v_duration - a_duration) * 1000.0
-        
-        # Volumedetect
-        vol_cmd = [
-            FFMPEG_BIN, "-hide_banner",
-            "-i", str(v_path),
-            "-af", "volumedetect",
-            "-vn", "-sn", "-dn",
-            "-f", "null", "NUL"
-        ]
-        vol_res = subprocess.run(vol_cmd, capture_output=True, text=True)
-        mean_vol_match = re.search(r"mean_volume:\s*([-\d.]+)\s*dB", vol_res.stderr)
-        max_vol_match = re.search(r"max_volume:\s*([-\d.]+)\s*dB", vol_res.stderr)
-        mean_vol = float(mean_vol_match.group(1)) if mean_vol_match else None
-        max_vol = float(max_vol_match.group(1)) if max_vol_match else None
-        
-        # Assertions
-        is_prog = (field_order == "progressive")
-        is_5994 = (r_fps == "60000/1001")
-        is_sync = (sync_delta_ms <= 35.0)
-        is_stereo = (a_channels == 2 and a_sample_rate == 48000)
-        is_vertical = (width == 1080 and height == 1920)
-        is_yuv420p = (pix_fmt == "yuv420p")
-        is_clean_audio = (max_vol is not None and max_vol <= 0.0 and mean_vol is not None and mean_vol > -30.0 and mean_vol < -15.0)
-        
-        pass_vid = is_prog and is_5994 and is_sync and is_stereo and is_vertical and is_clean_audio and is_yuv420p
+        pass_vid, result = inspect_video_master(v_path)
         if not pass_vid:
             all_passed = False
-            
-        status = "PASS" if pass_vid else "FAIL"
-        print(f"[{status}] {vid_id}: {width}x{height} {pix_fmt} | {r_fps} | field_order={field_order} | Audio {a_channels}ch {a_sample_rate}Hz | Sync delta: {sync_delta_ms:.2f}ms | Vol: mean={mean_vol}dB max={max_vol}dB")
-        
-        results.append({
-            "id": vid_id,
-            "file": v_path.name,
-            "status": status,
-            "width": width,
-            "height": height,
-            "pix_fmt": pix_fmt,
-            "fps": r_fps,
-            "field_order": field_order,
-            "audio_channels": a_channels,
-            "audio_sample_rate": a_sample_rate,
-            "video_duration_s": v_duration,
-            "audio_duration_s": a_duration,
-            "sync_delta_ms": sync_delta_ms,
-            "mean_volume_db": mean_vol,
-            "max_volume_db": max_vol,
-            "is_progressive": is_prog,
-            "is_5994fps": is_5994,
-            "is_sync_le_35ms": is_sync,
-            "is_stereo_48k": is_stereo
-        })
+        if result is not None:
+            results.append(result)
         
     print(f"\nSuite 1 Overall: {'PASS' if all_passed else 'FAIL'}")
     return all_passed, results

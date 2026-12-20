@@ -121,17 +121,17 @@ drawbox=x=0:y=1230:w=1080:h=6:color=0x{accent}:t=fill
 Archival sports and crime reels frequently contain high-amplitude crowd noise, whistle peaks, or siren blasts. In `scripts/build_launch_wave1_videos.py`, we mix the archival ambient audio bed with neural documentary voiceover commentary using strict balancing:
 
 ```text
-[0:a]volume=0.28[a_orig];
-[1:a]aresample=48000,pan=stereo|c0=c0|c1=c0,volume=1.35[a_vo];
+[0:a]volume='if(lt(t,0.7),0.85,0.26)':eval=frame[a_orig];
+[1:a]aresample=48000,adelay=600|600,pan=stereo|c0=c0|c1=c0,volume=1.35[a_vo];
 [a_orig][a_vo]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,
-alimiter=limit=0.95[aout]
+alimiter=limit=0.85:level=disabled[aout]
 ```
 
-- **Background Audio Ducking (`volume=0.28`):** Lowers ambient arena sound to -11 dB relative to original master, ensuring crowd noise and sneaker squeaks remain audible without competing with voiceover intelligibility.
-- **Voiceover Gain & Centering (`volume=1.35`, `pan=stereo|c0=c0|c1=c0`):** Centers the mono TTS voiceover across both channels with a +2.6 dB presence boost.
+- **Background Audio Ducking (`volume='if(lt(t,0.7),0.85,0.26)':eval=frame`):** Holds archival ambient audio at `0.85` (`-1.4 dB`) during the opening `0.7 s` hook before ducking to `0.26` (`-11.7 dB`) once narration enters, ensuring crowd noise and sneaker squeaks remain audible without competing with voiceover intelligibility.
+- **Voiceover Delay, Gain & Centering (`adelay=600|600`, `volume=1.35`, `pan=stereo|c0=c0|c1=c0`):** Delays the neural TTS voiceover by `600 ms` so the opening archival clip breathes, then centers the mono voiceover across both channels with a `+2.6 dB` presence boost.
 - **`duration=first`:** Dictates that output stream length matches the fixed-length video audio bed exactly.
 - **Infinite Hang Prevention:** **Zero `apad` filter** on the voiceover input. The legacy bug where `apad` combined with `amix=duration=first` caused FFmpeg to pad audio infinitely is eliminated.
-- **Peak Limiting (`alimiter=limit=0.95`):** Restricts peak signal to -0.45 dBFS, guaranteeing zero digital inter-sample clipping when crowd cheers coincide with voiceover consonants.
+- **Peak Limiting (`alimiter=limit=0.85:level=disabled`):** Disables `alimiter`'s default auto-leveling makeup gain and restricts sample peaks to `-1.41 dBFS`, preserving headroom for `256k` AAC inter-sample peaks so masters meet sample-peak (`<= -0.5 dBFS`) and true-peak (`<= -1.0 dBTP`) QA gates without clipping.
 
 ### 4.2 Single-Channel Betacam SP Stereo Remapping
 
@@ -301,12 +301,12 @@ To independently verify video frame rate (`60000/1001`), progressive scan, resol
 
 ### 7.4 Audio Loudness & Clipping Verification
 
-To verify that audio volume levels conform to broadcast standards without digital clipping:
+To verify that audio volume levels, sample peaks (`max_volume <= -0.5 dBFS`), and EBU R128 true peaks (`true_peak_dbtp <= -1.0 dBTP`, `-30.0 dB < mean_volume < -15.0 dB`) conform to broadcast standards without digital clipping (use `NUL` on Windows or `/dev/null` on Linux/macOS; Python QA scripts use `os.devnull`):
 
 ```powershell
 & "C:\ProgramData\chocolatey\bin\ffmpeg.exe" -hide_banner `
   -i "C:\Users\adam\AppData\Local\Temp\fox40_launch_wave1_build\ready_to_post\01_Master_Tape_Vault_Launch\MTV_01_1989_Michael_Jordan_Uncut_Practice_5994fps.mp4" `
-  -af volumedetect -vn -sn -dn -f null NUL
+  -af "volumedetect,ebur128=peak=true" -vn -sn -dn -f null NUL
 ```
 
 ---
