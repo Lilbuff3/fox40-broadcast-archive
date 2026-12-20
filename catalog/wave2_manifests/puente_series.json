@@ -1,0 +1,292 @@
+{
+  "wave": "wave2",
+  "track": "puente_series",
+  "channel": "Unaired Case Files",
+  "channel_handle": "@UnairedCaseFiles",
+  "drive_staging_folder_id": "1GgaNg0HI578MvUlrY5Tmd0JZZgD712QO",
+  "drive_staging_folder_name": "02_Unaired_Case_Files_Narrated_Shorts_and_Thumbs",
+  "description": "Wave 2 Track 2: 4-part Dorothea Puente serialized arc covering the 5 remaining unproduced Puente reels (PUENTE1, PUENTE2, PUENTE4, PUENTE6, PUENTE7).",
+  "episodes": [
+    {
+      "id": "UCF_W2_P01",
+      "track": "puente_series",
+      "part": 1,
+      "title": "Dorothea Puente Pt 1: 1426 F St Dig | Case Files",
+      "brand": "Unaired Case Files",
+      "voice": "en-US-ChristopherNeural",
+      "accent_hex": "EF4444",
+      "accent_rgb": [239, 68, 68],
+      "accent_ass": "&H004444EF",
+      "sub_hex": "F5F5F7",
+      "badge_text": "UNAIRED CASE FILES  |  PUENTE PT 1",
+      "header_title": "PUENTE PT 1: FIRST BACKYARD DIG",
+      "header_sub": "NOV 11, 1988  •  1426 F STREET  •  PUENTE REEL 1",
+      "thumb_tc": "TC 11:11:88:01",
+      "thumb_hook": "FIRST BODY DUG",
+      "thumb_hook_rgb": [255, 220, 0],
+      "thumb_ts": 8.0,
+      "thumb_focus_y": 0.42,
+      "source_type": "interlaced_4x3",
+      "silent_source": false,
+      "narration": "Part one of the Dorothea Puente master tapes. November eleventh, 1988, at 1426 F Street in downtown Sacramento. Homicide detectives searching for a missing disabled tenant sink shovels into the freshly turned soil of landlady Dorothea Puente's Victorian yard—uncovering the first buried victim in a boarding house that would shock the nation. Follow Unaired Case Files for Part Two.",
+      "sources": [
+        {
+          "catalog_id": "FOX40-0003",
+          "drive_id": "11mptqIMSj8KcZdp_3SFtY-2ZtOkaEb8i",
+          "filename": "PUENTE1.mov",
+          "drive_name": "FOR_AMY_2__PUENTE1_7228678.mov",
+          "source_type": "interlaced_4x3",
+          "silent_source": false
+        }
+      ],
+      "short_segments": [
+        {
+          "catalog_id": "FOX40-0003",
+          "ss": 10.0,
+          "t": 22.0
+        },
+        {
+          "catalog_id": "FOX40-0003",
+          "ss": 55.0,
+          "t": 24.0
+        }
+      ],
+      "longform_segments": [
+        {
+          "catalog_id": "FOX40-0003",
+          "ss": 0.0,
+          "t": 160.0
+        }
+      ],
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_P01_1988_Puente_Pt1_Backyard_Excavation_9x16_Short_5994fps.mp4",
+          "target_duration_sec": 46.0
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_P01_1988_Puente_Pt1_Backyard_Excavation_16x9_Longform_5994fps.mp4",
+          "target_duration_sec": 160.0
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_P01_1988_Puente_Pt1_Backyard_Excavation_16x9_B2B_Screener_5994fps.mp4",
+          "target_duration_sec": 160.0,
+          "label": "REEL ID: FOX40-0003 (NOV 1988 PUENTE1 EXCAVATION) | ARCHIVAL SCREENER"
+        }
+      }
+    },
+    {
+      "id": "UCF_W2_P02",
+      "track": "puente_series",
+      "part": 2,
+      "title": "Dorothea Puente Pt 2: Forensic Dig | Case Files",
+      "brand": "Unaired Case Files",
+      "voice": "en-US-ChristopherNeural",
+      "accent_hex": "EF4444",
+      "accent_rgb": [239, 68, 68],
+      "accent_ass": "&H004444EF",
+      "sub_hex": "F5F5F7",
+      "badge_text": "UNAIRED CASE FILES  |  PUENTE PT 2",
+      "header_title": "PUENTE PT 2: FORENSIC SOIL DIG",
+      "header_sub": "NOV 12–14, 1988  •  PUENTE REELS 2 & 4  •  1426 F ST",
+      "thumb_tc": "TC 11:12:88:04",
+      "thumb_hook": "LAWN EXCAVATED",
+      "thumb_hook_rgb": [255, 220, 0],
+      "thumb_ts": 9.0,
+      "thumb_focus_y": 0.44,
+      "source_type": "interlaced_4x3",
+      "silent_source": false,
+      "narration": "Part two of the Dorothea Puente master tapes. As yellow crime-scene tape sealed off F Street, hundreds of stunned Sacramento neighbors lined the sidewalk while forensic anthropologists sifted the front lawn and side perimeter for personal effects and buried remains. Combined from original ProRes Reels Two and Four at 59.94 frames per second. Follow Unaired Case Files for Part Three.",
+      "sources": [
+        {
+          "catalog_id": "FOX40-0004",
+          "drive_id": "1tMegfFysxSaYBPOuP-OYJ6P_kfZvepq_",
+          "filename": "PUENTE2.mov",
+          "drive_name": "FOR_AMY_2__PUENTE2_7228680.mov",
+          "source_type": "interlaced_4x3",
+          "silent_source": false
+        },
+        {
+          "catalog_id": "FOX40-0006",
+          "drive_id": "1zuMlwYPVTTeeQ3y6EP40IKeZQGwWnmyD",
+          "filename": "PUENTE4.mov",
+          "drive_name": "FOR_AMY_2__PUENTE4_7228687.mov",
+          "source_type": "interlaced_4x3",
+          "silent_source": false
+        }
+      ],
+      "short_segments": [
+        {
+          "catalog_id": "FOX40-0004",
+          "ss": 15.0,
+          "t": 24.0
+        },
+        {
+          "catalog_id": "FOX40-0006",
+          "ss": 12.0,
+          "t": 22.0
+        }
+      ],
+      "longform_segments": [
+        {
+          "catalog_id": "FOX40-0004",
+          "ss": 0.0,
+          "t": 120.0
+        },
+        {
+          "catalog_id": "FOX40-0006",
+          "ss": 0.0,
+          "t": 90.0
+        }
+      ],
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_P02_1988_Puente_Pt2_Forensic_Dig_9x16_Short_5994fps.mp4",
+          "target_duration_sec": 46.0
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_P02_1988_Puente_Pt2_Forensic_Dig_16x9_Longform_5994fps.mp4",
+          "target_duration_sec": 210.0
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_P02_1988_Puente_Pt2_Forensic_Dig_16x9_B2B_Screener_5994fps.mp4",
+          "target_duration_sec": 210.0,
+          "label": "REEL ID: FOX40-0004/0006 (NOV 1988 PUENTE2 & PUENTE4) | ARCHIVAL SCREENER"
+        }
+      }
+    },
+    {
+      "id": "UCF_W2_P03",
+      "track": "puente_series",
+      "part": 3,
+      "title": "Dorothea Puente Pt 3: LAPD Arrest | Case Files",
+      "brand": "Unaired Case Files",
+      "voice": "en-US-ChristopherNeural",
+      "accent_hex": "EF4444",
+      "accent_rgb": [239, 68, 68],
+      "accent_ass": "&H004444EF",
+      "sub_hex": "F5F5F7",
+      "badge_text": "UNAIRED CASE FILES  |  PUENTE PT 3",
+      "header_title": "PUENTE PT 3: ROYAL VIKING ARREST",
+      "header_sub": "NOV 17, 1988  •  LA MANHUNT & EXTRADITION  •  REEL 6",
+      "thumb_tc": "TC 11:17:88:06",
+      "thumb_hook": "LAPD CAPTURE",
+      "thumb_hook_rgb": [255, 220, 0],
+      "thumb_ts": 10.0,
+      "thumb_focus_y": 0.36,
+      "source_type": "interlaced_4x3",
+      "silent_source": false,
+      "narration": "Part three of the Dorothea Puente master tapes. After slipping past detectives during the initial dig, Puente fled south to Los Angeles. Five days later, a tipster recognized her in a bar and led LAPD officers to the Royal Viking Motel. This four-point-six-gigabyte master reel captures her arrest, air extradition back to Sacramento Executive Airport, and perp walk into custody. Follow Unaired Case Files for the finale.",
+      "sources": [
+        {
+          "catalog_id": "FOX40-0008",
+          "drive_id": "1zu-FORy5r8GMGjCJXIZm3XUrKM31Bwb5",
+          "filename": "PUENTE6.mov",
+          "drive_name": "FOR_AMY_2__PUENTE6_7228691.mov",
+          "source_type": "interlaced_4x3",
+          "silent_source": false
+        }
+      ],
+      "short_segments": [
+        {
+          "catalog_id": "FOX40-0008",
+          "ss": 20.0,
+          "t": 22.0
+        },
+        {
+          "catalog_id": "FOX40-0008",
+          "ss": 140.0,
+          "t": 24.0
+        }
+      ],
+      "longform_segments": [
+        {
+          "catalog_id": "FOX40-0008",
+          "ss": 0.0,
+          "t": 240.0
+        }
+      ],
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_P03_1988_Puente_Pt3_LAPD_Arrest_9x16_Short_5994fps.mp4",
+          "target_duration_sec": 46.0
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_P03_1988_Puente_Pt3_LAPD_Arrest_16x9_Longform_5994fps.mp4",
+          "target_duration_sec": 240.0
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_P03_1988_Puente_Pt3_LAPD_Arrest_16x9_B2B_Screener_5994fps.mp4",
+          "target_duration_sec": 240.0,
+          "label": "REEL ID: FOX40-0008 (NOV 1988 PUENTE6 LAPD ARREST) | ARCHIVAL SCREENER"
+        }
+      }
+    },
+    {
+      "id": "UCF_W2_P04",
+      "track": "puente_series",
+      "part": 4,
+      "title": "Dorothea Puente Pt 4: Arraignment | Case Files",
+      "brand": "Unaired Case Files",
+      "voice": "en-US-ChristopherNeural",
+      "accent_hex": "EF4444",
+      "accent_rgb": [239, 68, 68],
+      "accent_ass": "&H004444EF",
+      "sub_hex": "F5F5F7",
+      "badge_text": "UNAIRED CASE FILES  |  PUENTE PT 4",
+      "header_title": "PUENTE PT 4: MURDER ARRAIGNMENT",
+      "header_sub": "NOV 20, 1988  •  SACRAMENTO SUPERIOR COURT  •  REEL 7",
+      "thumb_tc": "TC 11:20:88:07",
+      "thumb_hook": "MURDER COURT",
+      "thumb_hook_rgb": [255, 220, 0],
+      "thumb_ts": 8.0,
+      "thumb_focus_y": 0.36,
+      "source_type": "interlaced_4x3",
+      "silent_source": false,
+      "narration": "Part four of the Dorothea Puente master tapes. Back in Sacramento County Superior Court, the soft-spoken landlady faced formal murder charges for the victims buried beneath her garden. This uncut ProRes courtroom reel captures her arraignment, defense motions, and the media frenzy surrounding California's most notorious boarding-house killer. Follow Unaired Case Files for declassified crime archives.",
+      "sources": [
+        {
+          "catalog_id": "FOX40-0009",
+          "drive_id": "10q8ZAASZwM2CzFDXqoCjoo4QVPR68UEf",
+          "filename": "PUENTE7.mov",
+          "drive_name": "FOR_AMY_2__PUENTE7_7228696.mov",
+          "source_type": "interlaced_4x3",
+          "silent_source": false
+        }
+      ],
+      "short_segments": [
+        {
+          "catalog_id": "FOX40-0009",
+          "ss": 10.0,
+          "t": 22.0
+        },
+        {
+          "catalog_id": "FOX40-0009",
+          "ss": 80.0,
+          "t": 24.0
+        }
+      ],
+      "longform_segments": [
+        {
+          "catalog_id": "FOX40-0009",
+          "ss": 0.0,
+          "t": 180.0
+        }
+      ],
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_P04_1988_Puente_Pt4_Arraignment_9x16_Short_5994fps.mp4",
+          "target_duration_sec": 46.0
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_P04_1988_Puente_Pt4_Arraignment_16x9_Longform_5994fps.mp4",
+          "target_duration_sec": 180.0
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_P04_1988_Puente_Pt4_Arraignment_16x9_B2B_Screener_5994fps.mp4",
+          "target_duration_sec": 180.0,
+          "label": "REEL ID: FOX40-0009 (NOV 1988 PUENTE7 ARRAIGNMENT) | ARCHIVAL SCREENER"
+        }
+      }
+    }
+  ]
+}

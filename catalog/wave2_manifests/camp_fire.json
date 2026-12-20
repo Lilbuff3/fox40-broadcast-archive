@@ -1,0 +1,437 @@
+{
+  "wave": "wave2",
+  "track": "camp_fire",
+  "channel": "Unaired Case Files",
+  "channel_handle": "@UnairedCaseFiles",
+  "drive_staging_folder_id": "1GgaNg0HI578MvUlrY5Tmd0JZZgD712QO",
+  "drive_staging_folder_name": "02_Unaired_Case_Files_Narrated_Shorts_and_Thumbs",
+  "description": "Wave 2 Track 3: 6-flight 2018 Camp Fire (Paradise, CA) progressive 2.7K/4K aerial drone series (DJI_0007 through DJI_0012) mixed with flame ambience from Fire_File_Video.mov.",
+  "ambient_audio_bed": {
+    "catalog_id": "FOX40-0621",
+    "drive_id": "1goIqLQTDKdYu6q1JvvpMj4Zeb_rsiS_M",
+    "filename": "Fire File Video.mov",
+    "drive_name": "FOR_KATIE__Fire_File_Video_7094994.mov"
+  },
+  "episodes": [
+    {
+      "id": "UCF_W2_CF01",
+      "track": "camp_fire",
+      "flight_number": 1,
+      "title": "Camp Fire Drone Flight 1: Ridge | Case Files",
+      "brand": "Unaired Case Files",
+      "voice": "en-US-ChristopherNeural",
+      "accent_hex": "EF4444",
+      "accent_rgb": [239, 68, 68],
+      "accent_ass": "&H004444EF",
+      "sub_hex": "F5F5F7",
+      "badge_text": "UNAIRED CASE FILES  |  CAMP FIRE DRONE",
+      "header_title": "CAMP FIRE FLIGHT 1: RIDGE SKYLINE",
+      "header_sub": "NOV 13, 2018  •  PARADISE, CA  •  NATIVE 4K DRONE",
+      "thumb_tc": "TC 11:13:18:01",
+      "thumb_hook": "PARADISE ASHES",
+      "thumb_hook_rgb": [255, 220, 0],
+      "thumb_ts": 8.0,
+      "thumb_focus_y": 0.45,
+      "source_type": "progressive_16x9",
+      "silent_source": true,
+      "narration": "Camp Fire aerial flight one. November thirteenth, 2018, five days after California's deadliest wildfire tore across Butte County. Camera-original drone footage sweeps over the Paradise ridge skyline, revealing mile after mile of smoldering residential blocks beneath a dense veil of smoke. Follow Unaired Case Files for historical disaster archives.",
+      "sources": [
+        {
+          "catalog_id": "FOX40-0018",
+          "drive_id": "1NlFJDslffHq8szGOYF-rJKP0awNeGd97",
+          "filename": "DJI_0007.MOV",
+          "drive_name": "Old_desktop_stuff__DJI_0007_9223095.MOV",
+          "source_type": "progressive_16x9",
+          "silent_source": true
+        }
+      ],
+      "short_segments": [
+        {
+          "catalog_id": "FOX40-0018",
+          "ss": 10.0,
+          "t": 22.0,
+          "silent_source": true
+        },
+        {
+          "catalog_id": "FOX40-0018",
+          "ss": 90.0,
+          "t": 22.0,
+          "silent_source": true
+        }
+      ],
+      "longform_segments": [
+        {
+          "catalog_id": "FOX40-0018",
+          "ss": 0.0,
+          "t": 210.0,
+          "silent_source": true
+        }
+      ],
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_CF01_2018_Camp_Fire_Flight1_Ridge_9x16_Short_Progressive.mp4",
+          "target_duration_sec": 44.0
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_CF01_2018_Camp_Fire_Flight1_Ridge_16x9_Longform_Progressive.mp4",
+          "target_duration_sec": 210.0
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_CF01_2018_Camp_Fire_Flight1_Ridge_16x9_B2B_Screener_Progressive.mp4",
+          "target_duration_sec": 210.0,
+          "label": "REEL ID: FOX40-0018 (NOV 2018 CAMP FIRE DJI_0007 FLIGHT 1) | ARCHIVAL SCREENER"
+        }
+      }
+    },
+    {
+      "id": "UCF_W2_CF02",
+      "track": "camp_fire",
+      "flight_number": 2,
+      "title": "Camp Fire Drone Flight 2: Skyway | Case Files",
+      "brand": "Unaired Case Files",
+      "voice": "en-US-ChristopherNeural",
+      "accent_hex": "EF4444",
+      "accent_rgb": [239, 68, 68],
+      "accent_ass": "&H004444EF",
+      "sub_hex": "F5F5F7",
+      "badge_text": "UNAIRED CASE FILES  |  CAMP FIRE DRONE",
+      "header_title": "CAMP FIRE FLIGHT 2: SKYWAY ROUTE",
+      "header_sub": "NOV 13, 2018  •  EVACUATION CORRIDOR  •  NATIVE 4K",
+      "thumb_tc": "TC 11:13:18:02",
+      "thumb_hook": "SKYWAY WRECKS",
+      "thumb_hook_rgb": [255, 220, 0],
+      "thumb_ts": 8.0,
+      "thumb_focus_y": 0.45,
+      "source_type": "progressive_16x9",
+      "silent_source": true,
+      "narration": "Camp Fire aerial flight two. Tracking directly along Paradise's main Skyway evacuation corridor, this raw drone flight documents dozens of abandoned, burned-out vehicles frozen where fleeing residents were forced to escape on foot as flames jumped the roadway. Follow Unaired Case Files for historical disaster archives.",
+      "sources": [
+        {
+          "catalog_id": "FOX40-0017",
+          "drive_id": "1V79zsjrdJl2BCiLNAeoQaIYIzGqW7AO5",
+          "filename": "DJI_0008.MOV",
+          "drive_name": "Old_desktop_stuff__DJI_0008_9223098.MOV",
+          "source_type": "progressive_16x9",
+          "silent_source": true
+        }
+      ],
+      "short_segments": [
+        {
+          "catalog_id": "FOX40-0017",
+          "ss": 10.0,
+          "t": 22.0,
+          "silent_source": true
+        },
+        {
+          "catalog_id": "FOX40-0017",
+          "ss": 90.0,
+          "t": 22.0,
+          "silent_source": true
+        }
+      ],
+      "longform_segments": [
+        {
+          "catalog_id": "FOX40-0017",
+          "ss": 0.0,
+          "t": 210.0,
+          "silent_source": true
+        }
+      ],
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_CF02_2018_Camp_Fire_Flight2_Skyway_9x16_Short_Progressive.mp4",
+          "target_duration_sec": 44.0
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_CF02_2018_Camp_Fire_Flight2_Skyway_16x9_Longform_Progressive.mp4",
+          "target_duration_sec": 210.0
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_CF02_2018_Camp_Fire_Flight2_Skyway_16x9_B2B_Screener_Progressive.mp4",
+          "target_duration_sec": 210.0,
+          "label": "REEL ID: FOX40-0017 (NOV 2018 CAMP FIRE DJI_0008 FLIGHT 2) | ARCHIVAL SCREENER"
+        }
+      }
+    },
+    {
+      "id": "UCF_W2_CF03",
+      "track": "camp_fire",
+      "flight_number": 3,
+      "title": "Camp Fire Drone Flight 3: Downtown | Case Files",
+      "brand": "Unaired Case Files",
+      "voice": "en-US-ChristopherNeural",
+      "accent_hex": "EF4444",
+      "accent_rgb": [239, 68, 68],
+      "accent_ass": "&H004444EF",
+      "sub_hex": "F5F5F7",
+      "badge_text": "UNAIRED CASE FILES  |  CAMP FIRE DRONE",
+      "header_title": "CAMP FIRE FLIGHT 3: COMMERCIAL CORE",
+      "header_sub": "NOV 13, 2018  •  LEVELED PLAZAS  •  NATIVE 4K DRONE",
+      "thumb_tc": "TC 11:13:18:03",
+      "thumb_hook": "TOWN LEVELED",
+      "thumb_hook_rgb": [255, 220, 0],
+      "thumb_ts": 8.0,
+      "thumb_focus_y": 0.45,
+      "source_type": "progressive_16x9",
+      "silent_source": true,
+      "narration": "Camp Fire aerial flight three. Flying low over the commercial heart of Paradise, raw progressive drone footage reveals melted storefronts, twisted steel awnings, and entire shopping plazas reduced to ash in a matter of hours. Follow Unaired Case Files for historical disaster archives.",
+      "sources": [
+        {
+          "catalog_id": "FOX40-0016",
+          "drive_id": "1wpjlK0c86REEG2ESohmgC-fIy7BWRUat",
+          "filename": "DJI_0009.MOV",
+          "drive_name": "Old_desktop_stuff__DJI_0009_9223099.MOV",
+          "source_type": "progressive_16x9",
+          "silent_source": true
+        }
+      ],
+      "short_segments": [
+        {
+          "catalog_id": "FOX40-0016",
+          "ss": 10.0,
+          "t": 22.0,
+          "silent_source": true
+        },
+        {
+          "catalog_id": "FOX40-0016",
+          "ss": 90.0,
+          "t": 22.0,
+          "silent_source": true
+        }
+      ],
+      "longform_segments": [
+        {
+          "catalog_id": "FOX40-0016",
+          "ss": 0.0,
+          "t": 210.0,
+          "silent_source": true
+        }
+      ],
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_CF03_2018_Camp_Fire_Flight3_Downtown_9x16_Short_Progressive.mp4",
+          "target_duration_sec": 44.0
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_CF03_2018_Camp_Fire_Flight3_Downtown_16x9_Longform_Progressive.mp4",
+          "target_duration_sec": 210.0
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_CF03_2018_Camp_Fire_Flight3_Downtown_16x9_B2B_Screener_Progressive.mp4",
+          "target_duration_sec": 210.0,
+          "label": "REEL ID: FOX40-0016 (NOV 2018 CAMP FIRE DJI_0009 FLIGHT 3) | ARCHIVAL SCREENER"
+        }
+      }
+    },
+    {
+      "id": "UCF_W2_CF04",
+      "track": "camp_fire",
+      "flight_number": 4,
+      "title": "Camp Fire Drone Flight 4: Homes | Case Files",
+      "brand": "Unaired Case Files",
+      "voice": "en-US-ChristopherNeural",
+      "accent_hex": "EF4444",
+      "accent_rgb": [239, 68, 68],
+      "accent_ass": "&H004444EF",
+      "sub_hex": "F5F5F7",
+      "badge_text": "UNAIRED CASE FILES  |  CAMP FIRE DRONE",
+      "header_title": "CAMP FIRE FLIGHT 4: HOME FOUNDATIONS",
+      "header_sub": "NOV 13, 2018  •  SUBDIVISION SURVEY  •  NATIVE 4K",
+      "thumb_tc": "TC 11:13:18:04",
+      "thumb_hook": "ONLY CHIMNEYS",
+      "thumb_hook_rgb": [255, 220, 0],
+      "thumb_ts": 8.0,
+      "thumb_focus_y": 0.45,
+      "source_type": "progressive_16x9",
+      "silent_source": true,
+      "narration": "Camp Fire aerial flight four. Block after block of quiet Paradise neighborhoods erased down to bare concrete slabs and standing stone chimneys. Preserved from camera-original aerial masters with ambient wildfire audio. Follow Unaired Case Files for historical disaster archives.",
+      "sources": [
+        {
+          "catalog_id": "FOX40-0019",
+          "drive_id": "1aFxKbEho1Q2iZkbIdMtSO4kHoWdKu8kS",
+          "filename": "DJI_0010.MOV",
+          "drive_name": "Old_desktop_stuff__DJI_0010_9223093.MOV",
+          "source_type": "progressive_16x9",
+          "silent_source": true
+        }
+      ],
+      "short_segments": [
+        {
+          "catalog_id": "FOX40-0019",
+          "ss": 10.0,
+          "t": 22.0,
+          "silent_source": true
+        },
+        {
+          "catalog_id": "FOX40-0019",
+          "ss": 90.0,
+          "t": 22.0,
+          "silent_source": true
+        }
+      ],
+      "longform_segments": [
+        {
+          "catalog_id": "FOX40-0019",
+          "ss": 0.0,
+          "t": 210.0,
+          "silent_source": true
+        }
+      ],
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_CF04_2018_Camp_Fire_Flight4_Homes_9x16_Short_Progressive.mp4",
+          "target_duration_sec": 44.0
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_CF04_2018_Camp_Fire_Flight4_Homes_16x9_Longform_Progressive.mp4",
+          "target_duration_sec": 210.0
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_CF04_2018_Camp_Fire_Flight4_Homes_16x9_B2B_Screener_Progressive.mp4",
+          "target_duration_sec": 210.0,
+          "label": "REEL ID: FOX40-0019 (NOV 2018 CAMP FIRE DJI_0010 FLIGHT 4) | ARCHIVAL SCREENER"
+        }
+      }
+    },
+    {
+      "id": "UCF_W2_CF05",
+      "track": "camp_fire",
+      "flight_number": 5,
+      "title": "Camp Fire Drone Flight 5: Hotspots | Case Files",
+      "brand": "Unaired Case Files",
+      "voice": "en-US-ChristopherNeural",
+      "accent_hex": "EF4444",
+      "accent_rgb": [239, 68, 68],
+      "accent_ass": "&H004444EF",
+      "sub_hex": "F5F5F7",
+      "badge_text": "UNAIRED CASE FILES  |  CAMP FIRE DRONE",
+      "header_title": "CAMP FIRE FLIGHT 5: ACTIVE HOTSPOTS",
+      "header_sub": "NOV 13, 2018  •  SMOLDERING DEBRIS  •  NATIVE 4K",
+      "thumb_tc": "TC 11:13:18:05",
+      "thumb_hook": "STILL BURNING",
+      "thumb_hook_rgb": [255, 220, 0],
+      "thumb_ts": 8.0,
+      "thumb_focus_y": 0.45,
+      "source_type": "progressive_16x9",
+      "silent_source": true,
+      "narration": "Camp Fire aerial flight five. Five days after ignition, pockets of active embers still send plumes of white smoke drifting across charred intersections as search and rescue crews move through the ash. Follow Unaired Case Files for historical disaster archives.",
+      "sources": [
+        {
+          "catalog_id": "FOX40-0022",
+          "drive_id": "14ao2wAJtb4NX55FqmNvF8OynO3CDdHET",
+          "filename": "DJI_0011.MOV",
+          "drive_name": "Old_desktop_stuff__DJI_0011_9223094.MOV",
+          "source_type": "progressive_16x9",
+          "silent_source": true
+        }
+      ],
+      "short_segments": [
+        {
+          "catalog_id": "FOX40-0022",
+          "ss": 10.0,
+          "t": 22.0,
+          "silent_source": true
+        },
+        {
+          "catalog_id": "FOX40-0022",
+          "ss": 80.0,
+          "t": 22.0,
+          "silent_source": true
+        }
+      ],
+      "longform_segments": [
+        {
+          "catalog_id": "FOX40-0022",
+          "ss": 0.0,
+          "t": 180.0,
+          "silent_source": true
+        }
+      ],
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_CF05_2018_Camp_Fire_Flight5_Hotspots_9x16_Short_Progressive.mp4",
+          "target_duration_sec": 44.0
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_CF05_2018_Camp_Fire_Flight5_Hotspots_16x9_Longform_Progressive.mp4",
+          "target_duration_sec": 180.0
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_CF05_2018_Camp_Fire_Flight5_Hotspots_16x9_B2B_Screener_Progressive.mp4",
+          "target_duration_sec": 180.0,
+          "label": "REEL ID: FOX40-0022 (NOV 2018 CAMP FIRE DJI_0011 FLIGHT 5) | ARCHIVAL SCREENER"
+        }
+      }
+    },
+    {
+      "id": "UCF_W2_CF06",
+      "track": "camp_fire",
+      "flight_number": 6,
+      "title": "Camp Fire Drone Flight 6: Burn Scar | Case Files",
+      "brand": "Unaired Case Files",
+      "voice": "en-US-ChristopherNeural",
+      "accent_hex": "EF4444",
+      "accent_rgb": [239, 68, 68],
+      "accent_ass": "&H004444EF",
+      "sub_hex": "F5F5F7",
+      "badge_text": "UNAIRED CASE FILES  |  CAMP FIRE DRONE",
+      "header_title": "CAMP FIRE FLIGHT 6: BURN SCAR LINE",
+      "header_sub": "NOV 13, 2018  •  FOOTHILL PERIMETER  •  NATIVE 4K",
+      "thumb_tc": "TC 11:13:18:06",
+      "thumb_hook": "THE BURN LINE",
+      "thumb_hook_rgb": [255, 220, 0],
+      "thumb_ts": 8.0,
+      "thumb_focus_y": 0.45,
+      "source_type": "progressive_16x9",
+      "silent_source": true,
+      "narration": "Camp Fire aerial flight six. High above the Sierra foothill perimeter, raw drone imagery reveals the razor-sharp boundary where untouched green pine forest meets a blackened wasteland—marking the edge of California's most destructive wildfire. Follow Unaired Case Files for historical disaster archives.",
+      "sources": [
+        {
+          "catalog_id": "FOX40-0020",
+          "drive_id": "1TCdyECoROB2yjNUgYuNXduvo71YG2Fcl",
+          "filename": "DJI_0012.MOV",
+          "drive_name": "Old_desktop_stuff__DJI_0012_9223097.MOV",
+          "source_type": "progressive_16x9",
+          "silent_source": true
+        }
+      ],
+      "short_segments": [
+        {
+          "catalog_id": "FOX40-0020",
+          "ss": 10.0,
+          "t": 22.0,
+          "silent_source": true
+        },
+        {
+          "catalog_id": "FOX40-0020",
+          "ss": 90.0,
+          "t": 22.0,
+          "silent_source": true
+        }
+      ],
+      "longform_segments": [
+        {
+          "catalog_id": "FOX40-0020",
+          "ss": 0.0,
+          "t": 210.0,
+          "silent_source": true
+        }
+      ],
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_CF06_2018_Camp_Fire_Flight6_Burn_Scar_9x16_Short_Progressive.mp4",
+          "target_duration_sec": 44.0
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_CF06_2018_Camp_Fire_Flight6_Burn_Scar_16x9_Longform_Progressive.mp4",
+          "target_duration_sec": 210.0
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_CF06_2018_Camp_Fire_Flight6_Burn_Scar_16x9_B2B_Screener_Progressive.mp4",
+          "target_duration_sec": 210.0,
+          "label": "REEL ID: FOX40-0020 (NOV 2018 CAMP FIRE DJI_0012 FLIGHT 6) | ARCHIVAL SCREENER"
+        }
+      }
+    }
+  ]
+}

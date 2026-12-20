@@ -1,0 +1,341 @@
+{
+  "wave": "wave2",
+  "track": "true_crime",
+  "channel": "Unaired Case Files",
+  "channel_handle": "@UnairedCaseFiles",
+  "drive_staging_folder_id": "1GgaNg0HI578MvUlrY5Tmd0JZZgD712QO",
+  "drive_staging_folder_name": "02_Unaired_Case_Files_Narrated_Shorts_and_Thumbs",
+  "description": "Wave 2 Track 1: 5 standalone Tier 1 True Crime Crown Jewel episodes (Ranks 1, 3, 4, 5, 8).",
+  "episodes": [
+    {
+      "id": "UCF_W2_TC01",
+      "track": "true_crime",
+      "title": "2009 Jaycee Dugard Stepfather Tape | Case Files",
+      "brand": "Unaired Case Files",
+      "voice": "en-US-ChristopherNeural",
+      "accent_hex": "EF4444",
+      "accent_rgb": [239, 68, 68],
+      "accent_ass": "&H004444EF",
+      "sub_hex": "F5F5F7",
+      "badge_text": "UNAIRED CASE FILES  |  CASE FILES",
+      "header_title": "JAYCEE DUGARD FOUND ALIVE (2009)",
+      "header_sub": "AUG 27, 2009  •  CARL PROBYN EXCLUSIVE  •  2VUY MASTER",
+      "thumb_tc": "TC 08:27:09:18",
+      "thumb_hook": "18 YEARS GONE",
+      "thumb_hook_rgb": [255, 220, 0],
+      "thumb_ts": 8.0,
+      "thumb_focus_y": 0.35,
+      "source_type": "interlaced_4x3",
+      "silent_source": false,
+      "narration": "August twenty-seventh, 2009. Hours after Jaycee Lee Dugard was discovered alive following eighteen years in captivity, FOX40 cameras rolled uncompressed in the backyard of her stepfather Carl Probyn. Holding Jaycee's eleven-year-old school portrait with trembling hands, the sole eyewitness who chased her abductors' car in 1991 reacts on raw studio master tape. Follow Unaired Case Files for declassified broadcast archives.",
+      "sources": [
+        {
+          "catalog_id": "FOX40-0001",
+          "drive_id": "1cP1pOqrVx2fpuBKWd0y1hfJtR8tgvPR-",
+          "filename": "Untitled 06.mov",
+          "drive_name": "FOR_AMY_2__Untitled_06_6328893.mov",
+          "source_type": "interlaced_4x3",
+          "silent_source": false
+        }
+      ],
+      "short_segments": [
+        {
+          "catalog_id": "FOX40-0001",
+          "ss": 5.0,
+          "t": 22.0
+        },
+        {
+          "catalog_id": "FOX40-0001",
+          "ss": 45.0,
+          "t": 24.0
+        }
+      ],
+      "longform_segments": [
+        {
+          "catalog_id": "FOX40-0001",
+          "ss": 0.0,
+          "t": 180.0
+        }
+      ],
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_TC01_2009_Jaycee_Dugard_Carl_Probyn_9x16_Short_5994fps.mp4",
+          "target_duration_sec": 46.0
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_TC01_2009_Jaycee_Dugard_Carl_Probyn_16x9_Longform_5994fps.mp4",
+          "target_duration_sec": 180.0
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_TC01_2009_Jaycee_Dugard_Carl_Probyn_16x9_B2B_Screener_5994fps.mp4",
+          "target_duration_sec": 180.0,
+          "label": "REEL ID: FOX40-0001 (AUG 27 2009 JAYCEE DUGARD PROBYN) | ARCHIVAL SCREENER"
+        }
+      }
+    },
+    {
+      "id": "UCF_W2_TC02",
+      "track": "true_crime",
+      "title": "2009 Oscar Grant & Zodiac Cipher | Case Files",
+      "brand": "Unaired Case Files",
+      "voice": "en-US-ChristopherNeural",
+      "accent_hex": "EF4444",
+      "accent_rgb": [239, 68, 68],
+      "accent_ass": "&H004444EF",
+      "sub_hex": "F5F5F7",
+      "badge_text": "UNAIRED CASE FILES  |  CASE FILES",
+      "header_title": "OSCAR GRANT & ZODIAC 340 CIPHER",
+      "header_sub": "JAN 8, 2009  •  CAPITOL PROTEST & CRYPTOLOGY  •  PRORES",
+      "thumb_tc": "TC 01:08:09:14",
+      "thumb_hook": "ZODIAC 340 TAPE",
+      "thumb_hook_rgb": [255, 220, 0],
+      "thumb_ts": 10.0,
+      "thumb_focus_y": 0.4,
+      "source_type": "interlaced_4x3",
+      "silent_source": false,
+      "narration": "January eighth, 2009. Preserved on a single FOX40 ProRes master reel, raw field cameras capture demonstrators marching up the California State Capitol steps demanding justice for Oscar Grant. Later on the exact same tape, investigators zoom in on a glowing CRT monitor displaying the unsolved Zodiac Killer 340-symbol cipher grid eleven years before codebreakers finally cracked it. Follow Unaired Case Files for declassified broadcast archives.",
+      "sources": [
+        {
+          "catalog_id": "FOX40-0010",
+          "drive_id": "1WNCd--jqt1A4xHBZdQp--F2OW3T3uuGU",
+          "filename": "Untitled 02.mov",
+          "drive_name": "FOR_AMY_2__Untitled_02_7037715.mov",
+          "source_type": "interlaced_4x3",
+          "silent_source": false
+        }
+      ],
+      "short_segments": [
+        {
+          "catalog_id": "FOX40-0010",
+          "ss": 10.0,
+          "t": 22.0
+        },
+        {
+          "catalog_id": "FOX40-0010",
+          "ss": 120.0,
+          "t": 24.0
+        }
+      ],
+      "longform_segments": [
+        {
+          "catalog_id": "FOX40-0010",
+          "ss": 0.0,
+          "t": 210.0
+        }
+      ],
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_TC02_2009_Oscar_Grant_Zodiac_Cipher_9x16_Short_5994fps.mp4",
+          "target_duration_sec": 46.0
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_TC02_2009_Oscar_Grant_Zodiac_Cipher_16x9_Longform_5994fps.mp4",
+          "target_duration_sec": 210.0
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_TC02_2009_Oscar_Grant_Zodiac_Cipher_16x9_B2B_Screener_5994fps.mp4",
+          "target_duration_sec": 210.0,
+          "label": "REEL ID: FOX40-0010 (JAN 2009 OSCAR GRANT & ZODIAC 340) | ARCHIVAL SCREENER"
+        }
+      }
+    },
+    {
+      "id": "UCF_W2_TC03",
+      "track": "true_crime",
+      "title": "2018 NorCal Rapist DNA Arrest | Case Files",
+      "brand": "Unaired Case Files",
+      "voice": "en-US-ChristopherNeural",
+      "accent_hex": "EF4444",
+      "accent_rgb": [239, 68, 68],
+      "accent_ass": "&H004444EF",
+      "sub_hex": "F5F5F7",
+      "badge_text": "UNAIRED CASE FILES  |  CASE FILES",
+      "header_title": "NORCAL RAPIST DNA ARREST (2018)",
+      "header_sub": "SEP 21, 2018  •  ROY WALLER  •  GENETIC GENEALOGY",
+      "thumb_tc": "TC 09:21:18:06",
+      "thumb_hook": "DNA CAUGHT HIM",
+      "thumb_hook_rgb": [255, 220, 0],
+      "thumb_ts": 8.0,
+      "thumb_focus_y": 0.38,
+      "source_type": "interlaced_4x3",
+      "silent_source": false,
+      "narration": "September twenty-first, 2018. For fifteen years, the NorCal Rapist terrorized six Northern California counties while hiding in plain sight as a UC Berkeley safety specialist. Using forensic genetic genealogy, detectives finally tracked down Roy Charles Waller. This raw master reel preserves his arrest, task force briefings, and survivor reactions. Follow Unaired Case Files for declassified crime archives.",
+      "sources": [
+        {
+          "catalog_id": "FOX40-0012",
+          "drive_id": "1sj9MxQoXPOoAbxK7QTtIg8rPVlCmXrjS",
+          "filename": "NOR CAL RAPIST.mov",
+          "drive_name": "FOR_KATIE__NOR_CAL_RAPIST_7556682.mov",
+          "source_type": "interlaced_4x3",
+          "silent_source": false
+        }
+      ],
+      "short_segments": [
+        {
+          "catalog_id": "FOX40-0012",
+          "ss": 6.0,
+          "t": 22.0
+        },
+        {
+          "catalog_id": "FOX40-0012",
+          "ss": 60.0,
+          "t": 22.0
+        }
+      ],
+      "longform_segments": [
+        {
+          "catalog_id": "FOX40-0012",
+          "ss": 0.0,
+          "t": 180.0
+        }
+      ],
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_TC03_2018_NorCal_Rapist_DNA_Arrest_9x16_Short_5994fps.mp4",
+          "target_duration_sec": 44.0
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_TC03_2018_NorCal_Rapist_DNA_Arrest_16x9_Longform_5994fps.mp4",
+          "target_duration_sec": 180.0
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_TC03_2018_NorCal_Rapist_DNA_Arrest_16x9_B2B_Screener_5994fps.mp4",
+          "target_duration_sec": 180.0,
+          "label": "REEL ID: FOX40-0012 (SEP 2018 NORCAL RAPIST WALLER) | ARCHIVAL SCREENER"
+        }
+      }
+    },
+    {
+      "id": "UCF_W2_TC04",
+      "track": "true_crime",
+      "title": "2005 Mario Garcia No-Body Trial | Case Files",
+      "brand": "Unaired Case Files",
+      "voice": "en-US-ChristopherNeural",
+      "accent_hex": "EF4444",
+      "accent_rgb": [239, 68, 68],
+      "accent_ass": "&H004444EF",
+      "sub_hex": "F5F5F7",
+      "badge_text": "UNAIRED CASE FILES  |  CASE FILES",
+      "header_title": "MARIO GARCIA NO-BODY CONVICTION",
+      "header_sub": "OCT 15, 2005  •  CHRISTIE WILSON  •  THUNDER VALLEY",
+      "thumb_tc": "TC 10:15:05:11",
+      "thumb_hook": "NO BODY TRIAL",
+      "thumb_hook_rgb": [255, 220, 0],
+      "thumb_ts": 9.0,
+      "thumb_focus_y": 0.4,
+      "source_type": "interlaced_4x3",
+      "silent_source": false,
+      "narration": "October fifteenth, 2005. After Christie Wilson vanished from Thunder Valley Casino in Placer County, surveillance video showed her walking to the parking lot with Mario Flavio Garcia. This raw archival reel captures canine searches across the foothills and the landmark murder trial that delivered Placer County's first conviction without a victim's body. Follow Unaired Case Files for declassified crime archives.",
+      "sources": [
+        {
+          "catalog_id": "FOX40-0013",
+          "drive_id": "1-cuJvcvm5Jq5gPFk-thFAHeAD-068cRX",
+          "filename": "MARIO GARCIA.mov",
+          "drive_name": "FOR_KATIE__MARIO_GARCIA_7326377.mov",
+          "source_type": "interlaced_4x3",
+          "silent_source": false
+        }
+      ],
+      "short_segments": [
+        {
+          "catalog_id": "FOX40-0013",
+          "ss": 12.0,
+          "t": 22.0
+        },
+        {
+          "catalog_id": "FOX40-0013",
+          "ss": 90.0,
+          "t": 24.0
+        }
+      ],
+      "longform_segments": [
+        {
+          "catalog_id": "FOX40-0013",
+          "ss": 0.0,
+          "t": 210.0
+        }
+      ],
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_TC04_2005_Mario_Garcia_Christie_Wilson_9x16_Short_5994fps.mp4",
+          "target_duration_sec": 46.0
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_TC04_2005_Mario_Garcia_Christie_Wilson_16x9_Longform_5994fps.mp4",
+          "target_duration_sec": 210.0
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_TC04_2005_Mario_Garcia_Christie_Wilson_16x9_B2B_Screener_5994fps.mp4",
+          "target_duration_sec": 210.0,
+          "label": "REEL ID: FOX40-0013 (OCT 2005 MARIO GARCIA TRIAL) | ARCHIVAL SCREENER"
+        }
+      }
+    },
+    {
+      "id": "UCF_W2_TC05",
+      "track": "true_crime",
+      "title": "2000 Curtis Dean Anderson Case | Case Files",
+      "brand": "Unaired Case Files",
+      "voice": "en-US-ChristopherNeural",
+      "accent_hex": "EF4444",
+      "accent_rgb": [239, 68, 68],
+      "accent_ass": "&H004444EF",
+      "sub_hex": "F5F5F7",
+      "badge_text": "UNAIRED CASE FILES  |  CASE FILES",
+      "header_title": "CURTIS DEAN ANDERSON CASE (2000)",
+      "header_sub": "FEB 15, 2000  •  XIANA FAIRCHILD  •  PRORES MASTER",
+      "thumb_tc": "TC 02:15:00:09",
+      "thumb_hook": "2000 MANHUNT",
+      "thumb_hook_rgb": [255, 220, 0],
+      "thumb_ts": 8.0,
+      "thumb_focus_y": 0.38,
+      "source_type": "interlaced_4x3",
+      "silent_source": false,
+      "narration": "February 2000. Northern California investigators closed in on serial predator Curtis Dean Anderson after the abduction of seven-year-old Xiana Fairchild in Vallejo. Preserved on a FOX40 ProRes master reel, this archival coverage traces the multi-county investigation, courtroom proceedings, and his link to the disappearance of Amber Swartz-Garcia. Follow Unaired Case Files for declassified crime archives.",
+      "sources": [
+        {
+          "catalog_id": "FOX40-0023",
+          "drive_id": "1Uzg5Olv1n36v3GBn5z5-fDuDg5XMTGbv",
+          "filename": "CURTIS DEAN ANDERSON.mov",
+          "drive_name": "FOR_KATIE__CURTIS_DEAN_ANDERSON_7326372.mov",
+          "source_type": "interlaced_4x3",
+          "silent_source": false
+        }
+      ],
+      "short_segments": [
+        {
+          "catalog_id": "FOX40-0023",
+          "ss": 8.0,
+          "t": 22.0
+        },
+        {
+          "catalog_id": "FOX40-0023",
+          "ss": 75.0,
+          "t": 22.0
+        }
+      ],
+      "longform_segments": [
+        {
+          "catalog_id": "FOX40-0023",
+          "ss": 0.0,
+          "t": 180.0
+        }
+      ],
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_TC05_2000_Curtis_Dean_Anderson_Case_9x16_Short_5994fps.mp4",
+          "target_duration_sec": 44.0
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_TC05_2000_Curtis_Dean_Anderson_Case_16x9_Longform_5994fps.mp4",
+          "target_duration_sec": 180.0
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_TC05_2000_Curtis_Dean_Anderson_Case_16x9_B2B_Screener_5994fps.mp4",
+          "target_duration_sec": 180.0,
+          "label": "REEL ID: FOX40-0023 (FEB 2000 CURTIS DEAN ANDERSON) | ARCHIVAL SCREENER"
+        }
+      }
+    }
+  ]
+}
