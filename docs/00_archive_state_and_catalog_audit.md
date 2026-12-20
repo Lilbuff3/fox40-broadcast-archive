@@ -112,14 +112,16 @@ The archive's master metadata database resides in `catalog/master_catalog.json` 
 
 | Technical Format Profile | Total Items | Codec / FourCC | Typical Bitrate & Container | Archival Role & Production Treatment |
 | :--- | ---: | :--- | :--- | :--- |
-| **1080i Broadcast Masters** | 1,429 | H.264 / MPEG-2 | 15–35 Mbps QuickTime (`.mov`/`.mp4`) | Native HD station packages (2018–2020); daily news and stock B-roll |
+| **1080i Broadcast Masters** | 1,392 | H.264 / MPEG-2 | 15–35 Mbps QuickTime (`.mov`/`.mp4`) | Native HD station packages (2018–2020); daily news and stock B-roll |
 | **Broadcast Graphics** | 296 | PNG / QuickTime Animation | Lossless RGB with Alpha Channel | On-air bugs, lower thirds, news tickers, transitions, topical bugs |
 | **Project Files** | 81 | XML / Proprietary Project | Plaintext & Binary Timelines | Final Cut Pro (`.fcp`), Premiere Pro (`.prproj`), Apple Motion (`.motn`) |
+| **Apple ProRes 422 Masters** | 74 | ProRes 422 (`apcn`) | 40.5 Mbps 486i NTSC (`.mov`) | Master mezzanine transfers from analog 1-inch and Betacam SP tape decks |
 | **High-Resolution Photography** | 63 | JPEG / TIFF | 300 DPI High-Resolution Stills | Historical Sacramento Zoo animal collection, station promos, anchor portraits |
-| **Apple ProRes 422 Masters** | 55 | ProRes 422 (`apcn`) | 40.5 Mbps 486i NTSC (`.mov`) | Master mezzanine transfers from analog 1-inch and Betacam SP tape decks |
 | **Audio Sonic Assets (48kHz)** | 39 | LPCM (`pcm_s24le` / `pcm_s16le`) | 1,536–2,304 kbps Broadcast WAV/AIFF | Stephen Arnold station sonic branding, news opens, whooshes, beds |
-| **4K Aerial Drone Flights** | 7 | H.264 / AVC (`mp4`) | 60–100 Mbps 3840x2160 progressive | DJI camera-original aerial surveys over Camp Fire (Paradise, CA) burn zone |
-| **Uncompressed 8-Bit YUV SDI** | 6 | Raw YUV 4:2:2 (`2vuy`) | **167.8 Mbps** mathematically lossless | Direct deck capture over SDI; zero DCT loss; top archival tier in repository |
+| **720p60 Broadcast (Silent)** | 16 | MPEG-2 (`xdv9`) | 1280x720 progressive @ 59.94 fps (`-87.3 dB` mono) | 15 quarantined `FOX40_LIBRARIES` clips + `FOX40-0033` B-camera (sync audio from `FOX40-0034`) |
+| **Uncompressed 8-Bit YUV SDI** | 8 | Raw YUV 4:2:2 (`2vuy`) | **167.8 Mbps** mathematically lossless | Direct deck capture over SDI; zero DCT loss; top archival tier in repository |
+| **2.7K Aerial Drone Flights (Silent)** | 5 | H.264 / AVC (`avc1`) | 2720x1530 progressive @ 29.97 fps (`0` audio ch) | Audited DJI camera-original aerial surveys over Camp Fire (Paradise, CA) burn zone |
+| **4K Aerial Drone Flights (Unaudited)** | 2 | H.264 / AVC (pending `ffprobe`) | Unaudited DJI camera-original `.MOV` (`FOX40-0018`, `FOX40-0022`) | Pending `ffprobe` inspection; keep flagged unaudited until verified |
 | **Documentation & Styleguides** | 5 | PDF / InDesign (`.indd`) | Vector / PostScript Documentation | Station graphical styleguides, city council presentation decks, FCC filings |
 | **Total Assets** | **1,981** | — | — | **Full Archive Catalog Database** |
 
