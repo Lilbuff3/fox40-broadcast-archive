@@ -9,13 +9,16 @@ import sys
 import time
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-import edge_tts
+try:
+    from scripts import _pipeline_common as common
+except ImportError:
+    import _pipeline_common as common
 
-GDRIVE_BIN = shutil.which("gdrive") or "gdrive"
-FFMPEG_BIN = shutil.which("ffmpeg") or r"C:\ProgramData\chocolatey\bin\ffmpeg.exe"
-FFPROBE_BIN = shutil.which("ffprobe") or r"C:\ProgramData\chocolatey\bin\ffprobe.exe"
-REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
-WORK_ROOT = pathlib.Path(r"C:\Users\adam\AppData\Local\Temp\fox40_launch_wave1_build")
+GDRIVE_BIN = common.get_gdrive_bin()
+FFMPEG_BIN = common.get_ffmpeg_bin()
+FFPROBE_BIN = common.get_ffprobe_bin()
+REPO_ROOT = common.REPO_ROOT
+WORK_ROOT = common.resolve_work_dir("fox40_launch_wave1_build")
 RAW_CACHE = WORK_ROOT / "raw_cache"
 INTER_DIR = WORK_ROOT / "intermediate"
 OUT_ROOT = WORK_ROOT / "ready_to_post"
@@ -23,9 +26,7 @@ BRANDING_SRC_DIR = REPO_ROOT / "assets" / "branding"
 DOCS_DIR = REPO_ROOT / "docs"
 THUMB_DT_DIR = REPO_ROOT / "assets" / "thumbnails" / "deadstock_tapes"
 THUMB_UCF_DIR = REPO_ROOT / "assets" / "thumbnails" / "unaired_case_files"
-
-for d in (RAW_CACHE, INTER_DIR, OUT_ROOT, DOCS_DIR, THUMB_DT_DIR, THUMB_UCF_DIR):
-    d.mkdir(parents=True, exist_ok=True)
+FONT_DIR = None
 
 
 VIDEOS = [
@@ -609,6 +610,7 @@ def run_cmd(cmd, desc):
 
 
 def download_raw(drive_id, raw_name):
+    common.ensure_dir(RAW_CACHE)
     dest = RAW_CACHE / raw_name
     if dest.exists() and dest.stat().st_size > 1_000_000:
         print(f"  [+] Using cached {raw_name} ({dest.stat().st_size / 1e6:.1f} MB)", flush=True)
@@ -762,8 +764,11 @@ def render_final_short(vid_spec, concat_mp4, vo_mp3, ass_path, out_mp4):
     sub = esc_drawtext(vid_spec["header_sub"])
     tc_str = esc_drawtext(vid_spec.get("thumb_tc", "TC 00:00:00:00"))
 
-    # Convert Windows path for FFmpeg subtitles filter: C:/Users/... with escaped colon
-    ass_ff_path = str(ass_path).replace("\\", "/").replace(":", "\\:")
+    # Escape subtitle and font paths safely for FFmpeg filters across OSes
+    ass_ff_path = common.escape_ffmpeg_filter_path(ass_path)
+    bold_font_opt = common.ffmpeg_fontfile_option("bold", font_dir=FONT_DIR)
+    lucida_font_opt = common.ffmpeg_fontfile_option("lucida", font_dir=FONT_DIR)
+    mono_font_opt = common.ffmpeg_fontfile_option("mono", font_dir=FONT_DIR)
 
     vf = (
         "[0:v]split=2[bg][fg];"
@@ -774,14 +779,14 @@ def render_final_short(vid_spec, concat_mp4, vo_mp3, ass_path, out_mp4):
         f"drawbox=x=0:y=1230:w=1080:h=6:color=0x{accent}:t=fill,"
         "drawbox=x=40:y=140:w=1000:h=230:color=black@0.82:t=fill,"
         f"drawbox=x=40:y=140:w=12:h=230:color=0x{accent}:t=fill,"
-        f"drawtext=fontfile='C\\:/Windows/Fonts/arialbd.ttf':text='{badge}':fontcolor=0x{accent}:fontsize=28:x=76:y=165,"
-        f"drawtext=fontfile='C\\:/Windows/Fonts/arialbd.ttf':text='{title}':fontcolor=white:fontsize=46:x=76:y=212,"
-        f"drawtext=fontfile='C\\:/Windows/Fonts/arialbd.ttf':text='{sub}':fontcolor=0x{sub_hex}:fontsize=25:x=76:y=282,"
+        f"drawtext={bold_font_opt}text='{badge}':fontcolor=0x{accent}:fontsize=28:x=76:y=165,"
+        f"drawtext={bold_font_opt}text='{title}':fontcolor=white:fontsize=46:x=76:y=212,"
+        f"drawtext={bold_font_opt}text='{sub}':fontcolor=0x{sub_hex}:fontsize=25:x=76:y=282,"
         "drawbox=x=48:y=436:w=280:h=90:color=black@0.45:t=fill,"
-        "drawtext=fontfile='C\\:/Windows/Fonts/lucon.ttf':text='PLAY':fontcolor=white:fontsize=32:x=62:y=446:shadowcolor=black@0.9:shadowx=2:shadowy=2,"
-        f"drawtext=fontfile='C\\:/Windows/Fonts/lucon.ttf':text='{tc_str}':fontcolor=white:fontsize=32:x=62:y=486:shadowcolor=black@0.9:shadowx=2:shadowy=2,"
+        f"drawtext={lucida_font_opt}text='PLAY':fontcolor=white:fontsize=32:x=62:y=446:shadowcolor=black@0.9:shadowx=2:shadowy=2,"
+        f"drawtext={lucida_font_opt}text='{tc_str}':fontcolor=white:fontsize=32:x=62:y=486:shadowcolor=black@0.9:shadowx=2:shadowy=2,"
         "drawbox=x=40:y=1255:w=1000:h=52:color=black@0.70:t=fill,"
-        f"drawtext=fontfile='C\\:/Windows/Fonts/consolab.ttf':text='59.94 FPS OPTICAL DEINTERLACE  |  ORIGINAL BROADCAST MASTER':fontcolor=0x{accent}:fontsize=24:x=65:y=1270,"
+        f"drawtext={mono_font_opt}text='59.94 FPS OPTICAL DEINTERLACE  |  ORIGINAL BROADCAST MASTER':fontcolor=0x{accent}:fontsize=24:x=65:y=1270,"
         f"ass='{ass_ff_path}',format=yuv420p[vout]"
     )
 
@@ -807,19 +812,8 @@ def render_final_short(vid_spec, concat_mp4, vo_mp3, ass_path, out_mp4):
     run_cmd(cmd, f"Rendering final narrated 59.94fps Short {out_mp4.name}")
 
 
-def get_font(name, size):
-    paths = {
-        "impact": r"C:\Windows\Fonts\impact.ttf",
-        "black": r"C:\Windows\Fonts\ariblk.ttf",
-        "bold": r"C:\Windows\Fonts\arialbd.ttf",
-        "regular": r"C:\Windows\Fonts\arial.ttf",
-        "mono": r"C:\Windows\Fonts\consolab.ttf",
-        "lucida": r"C:\Windows\Fonts\lucon.ttf",
-    }
-    p = paths.get(name, paths["bold"])
-    if not pathlib.Path(p).exists():
-        p = paths["bold"]
-    return ImageFont.truetype(p, size)
+def get_font(name, size, font_dir=None):
+    return common.load_font(name, size, font_dir=font_dir or FONT_DIR)
 
 
 def extract_natural_full_frame_16x9(mp4_path, ts_sec, focus_y=0.38):
@@ -828,6 +822,7 @@ def extract_natural_full_frame_16x9(mp4_path, ts_sec, focus_y=0.38):
     from our 59.94fps master MP4 at ts_sec, and crops cleanly to 16:9 (1280x720)
     with ZERO artificial contrast/saturation/skin-smoothing filters (Contrast=1.0).
     """
+    common.ensure_dir(INTER_DIR)
     tmp_jpg = INTER_DIR / f"_tmp_nat_{mp4_path.stem}_{ts_sec:.1f}.jpg"
     cmd = [
         FFMPEG_BIN, "-y", "-hide_banner", "-loglevel", "error",
@@ -940,7 +935,7 @@ def generate_thumbnails(vid_spec, final_short_path, yt_thumb_path, vert_cover_pa
     thumb.save(yt_thumb_path, quality=95)
 
     # Sync to repository assets/thumbnails directory
-    repo_thumb_dir = THUMB_DT_DIR if vid_spec["brand"] == "Deadstock Tapes" else THUMB_UCF_DIR
+    repo_thumb_dir = common.ensure_dir(THUMB_DT_DIR if vid_spec["brand"] == "Deadstock Tapes" else THUMB_UCF_DIR)
     shutil.copy2(yt_thumb_path, repo_thumb_dir / yt_thumb_path.name)
 
     # 2. Extract 1080x1920 Vertical Cover directly from rendered Short at t=2.0s
@@ -967,14 +962,57 @@ def load_manifest_titles():
     return titles
 
 
-def main():
+def cleanup_force_artifacts(inter_dir, vid_id, num_segments=0):
+    """Remove all cached intermediate artifacts for `vid_id`, including segment MP4s."""
+    inter_dir = pathlib.Path(inter_dir)
+    static_files = [
+        inter_dir / f"{vid_id}_vo.mp3",
+        inter_dir / f"{vid_id}_vo.srt",
+        inter_dir / f"{vid_id}_captions.ass",
+        inter_dir / f"{vid_id}_concat_raw.mp4",
+        inter_dir / f"{vid_id}_concat.txt",
+    ]
+    for s_i in range(num_segments):
+        static_files.append(inter_dir / f"{vid_id}_seg_{s_i:02d}.mp4")
+
+    for p in static_files:
+        p.unlink(missing_ok=True)
+
+    if inter_dir.exists():
+        for seg_p in inter_dir.glob(f"{vid_id}_seg_*.mp4"):
+            seg_p.unlink(missing_ok=True)
+
+
+def build_manifest_entry(vid_id, title, out_mp4, yt_thumb, vert_cover, out_root):
+    return {
+        "id": vid_id,
+        "title": title,
+        "mp4": common.to_portable_relpath(out_mp4, out_root),
+        "yt_thumb": common.to_portable_relpath(yt_thumb, out_root),
+        "vert_cover": common.to_portable_relpath(vert_cover, out_root),
+    }
+
+
+def main(argv=None):
+    global WORK_ROOT, RAW_CACHE, INTER_DIR, OUT_ROOT, FONT_DIR
     import argparse
     parser = argparse.ArgumentParser(description="FOX40 Broadcast Archive - Wave 1 Video & Thumbnail Pipeline")
     parser.add_argument("--force", action="store_true", help="Force re-rendering even if output exists")
     parser.add_argument("--thumbs-only", action="store_true", help="Regenerate only thumbnails and vertical covers")
     parser.add_argument("--video", type=str, default=None, help="Process single video ID or comma-separated list (e.g. MTV_01 or MTV_01,MTV_02)")
     parser.add_argument("--channel", type=str, default=None, help="Filter by channel: 1, 2, 'deadstock', or 'casefiles'")
-    args = parser.parse_args()
+    parser.add_argument("--work-dir", type=str, default=None, help="Working directory root (overrides FOX40_WORK_DIR)")
+    parser.add_argument("--font-dir", type=str, default=None, help="Font directory (overrides FOX40_FONT_DIR)")
+    args = parser.parse_args(argv)
+
+    WORK_ROOT = common.resolve_work_dir("fox40_launch_wave1_build", cli_work_dir=args.work_dir)
+    RAW_CACHE = WORK_ROOT / "raw_cache"
+    INTER_DIR = WORK_ROOT / "intermediate"
+    OUT_ROOT = WORK_ROOT / "ready_to_post"
+    FONT_DIR = args.font_dir
+
+    for d in (RAW_CACHE, INTER_DIR, OUT_ROOT, DOCS_DIR, THUMB_DT_DIR, THUMB_UCF_DIR):
+        common.ensure_dir(d)
 
     t_start = time.time()
     canonical_titles = load_manifest_titles()
@@ -1036,17 +1074,16 @@ def main():
             if out_mp4.exists():
                 generate_thumbnails(vid, out_mp4, yt_thumb, vert_cover)
                 print(f"  [+] Regenerated v3 thumbnails for {vid_id}", flush=True)
-            manifest_dict[vid_id] = {"id": vid_id, "title": title, "mp4": str(out_mp4), "yt_thumb": str(yt_thumb), "vert_cover": str(vert_cover)}
+            manifest_dict[vid_id] = build_manifest_entry(vid_id, title, out_mp4, yt_thumb, vert_cover, OUT_ROOT)
             continue
 
         if not args.force and out_mp4.exists() and out_mp4.stat().st_size > 1_000_000 and yt_thumb.exists():
             print(f"  [+] {out_mp4.name} already built ({out_mp4.stat().st_size / 1e6:.1f} MB), skipping render.", flush=True)
-            manifest_dict[vid_id] = {"id": vid_id, "title": title, "mp4": str(out_mp4), "yt_thumb": str(yt_thumb), "vert_cover": str(vert_cover)}
+            manifest_dict[vid_id] = build_manifest_entry(vid_id, title, out_mp4, yt_thumb, vert_cover, OUT_ROOT)
             continue
 
         if args.force:
-            for p in (INTER_DIR / f"{vid_id}_vo.mp3", INTER_DIR / f"{vid_id}_vo.srt", INTER_DIR / f"{vid_id}_captions.ass", INTER_DIR / f"{vid_id}_concat_raw.mp4", INTER_DIR / f"{vid_id}_concat.txt"):
-                p.unlink(missing_ok=True)
+            cleanup_force_artifacts(INTER_DIR, vid_id, len(vid["segments"]))
 
         # 1. Extract normalized segments
         seg_files = []
@@ -1091,12 +1128,11 @@ def main():
         generate_thumbnails(vid, out_mp4, yt_thumb, vert_cover)
 
         print(f"  [SUCCESS] {out_mp4.name} ({out_mp4.stat().st_size / 1e6:.2f} MB) + Thumbnails ready!", flush=True)
-        manifest_dict[vid_id] = {"id": vid_id, "title": title, "mp4": str(out_mp4), "yt_thumb": str(yt_thumb), "vert_cover": str(vert_cover)}
+        manifest_dict[vid_id] = build_manifest_entry(vid_id, title, out_mp4, yt_thumb, vert_cover, OUT_ROOT)
 
     final_manifest = [manifest_dict[v["id"]] for v in VIDEOS if v["id"] in manifest_dict]
-    manifest_json = json.dumps(final_manifest, indent=2) + "\n"
-    (OUT_ROOT / "launch_wave1_manifest.json").write_text(manifest_json, encoding="utf-8")
-    (REPO_ROOT / "catalog" / "launch_wave1_manifest.json").write_text(manifest_json, encoding="utf-8")
+    common.atomic_write_json(OUT_ROOT / "launch_wave1_manifest.json", final_manifest)
+    common.atomic_write_json(REPO_ROOT / "catalog" / "launch_wave1_manifest.json", final_manifest)
     print(f"\nAll {len(final_manifest)} Launch Wave 1 videos & thumbnails tracked in manifest (built in {(time.time() - t_start)/60:.1f} minutes)!", flush=True)
 
 

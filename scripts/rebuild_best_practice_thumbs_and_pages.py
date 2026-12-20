@@ -1,34 +1,27 @@
+import argparse
 import pathlib
 import shutil
 import subprocess
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT_ROOT = pathlib.Path(r"C:\Users\adam\AppData\Local\Temp\fox40_launch_wave1_build\ready_to_post")
+try:
+    from scripts import _pipeline_common as common
+except ImportError:
+    import _pipeline_common as common
+
+REPO_ROOT = common.REPO_ROOT
+OUT_ROOT = common.resolve_work_dir("fox40_launch_wave1_build") / "ready_to_post"
 MTV_DIR = OUT_ROOT / "01_Master_Tape_Vault_Launch"
 UCF_DIR = OUT_ROOT / "02_Unaired_Case_Files_Launch"
 ART_DIR = REPO_ROOT / "assets" / "branding"
 MOCKUP_DIR = REPO_ROOT / "assets" / "mockups"
 THUMB_DT_DIR = REPO_ROOT / "assets" / "thumbnails" / "deadstock_tapes"
 THUMB_UCF_DIR = REPO_ROOT / "assets" / "thumbnails" / "unaired_case_files"
-
-for _d in (ART_DIR, MOCKUP_DIR, THUMB_DT_DIR, THUMB_UCF_DIR):
-    _d.mkdir(parents=True, exist_ok=True)
+FONT_DIR = None
 
 
-def get_font(name, size):
-    paths = {
-        "impact": r"C:\Windows\Fonts\impact.ttf",
-        "black": r"C:\Windows\Fonts\ariblk.ttf",
-        "bold": r"C:\Windows\Fonts\arialbd.ttf",
-        "regular": r"C:\Windows\Fonts\arial.ttf",
-        "mono": r"C:\Windows\Fonts\consolab.ttf",
-        "lucida": r"C:\Windows\Fonts\lucon.ttf",
-    }
-    p = paths.get(name, paths["bold"])
-    if not pathlib.Path(p).exists():
-        p = paths["bold"]
-    return ImageFont.truetype(p, size)
+def get_font(name, size, font_dir=None):
+    return common.load_font(name, size, font_dir=font_dir or FONT_DIR)
 
 
 def extract_natural_4x3_frame(mp4_path, ts_sec):
@@ -36,7 +29,8 @@ def extract_natural_4x3_frame(mp4_path, ts_sec):
     Extracts the 100% authentic, native-gamma 4:3 broadcast frame (1080x810)
     from our 59.94fps master MP4 at ts_sec with ZERO artificial contrast/skin-smoothing.
     """
-    ffmpeg_bin = shutil.which("ffmpeg") or r"C:\ProgramData\chocolatey\bin\ffmpeg.exe"
+    ffmpeg_bin = common.get_ffmpeg_bin()
+    common.ensure_dir(OUT_ROOT)
     tmp_jpg = OUT_ROOT / f"_tmp_nat43_{mp4_path.stem}_{ts_sec:.2f}.jpg"
     cmd = [
         ffmpeg_bin, "-y", "-hide_banner", "-loglevel", "error",
@@ -760,7 +754,22 @@ def render_channel_page(
     page.save(out_path, quality=95)
 
 
-if __name__ == "__main__":
+def main(argv=None):
+    global OUT_ROOT, MTV_DIR, UCF_DIR, FONT_DIR
+    parser = argparse.ArgumentParser(description="FOX40 Broadcast Archive - Best-Practice Thumbnails & Channel Pages")
+    parser.add_argument("--work-dir", type=str, default=None, help="Build working directory root (overrides FOX40_WORK_DIR)")
+    parser.add_argument("--font-dir", type=str, default=None, help="Font directory (overrides FOX40_FONT_DIR)")
+    args = parser.parse_args(argv)
+
+    work_root = common.resolve_work_dir("fox40_launch_wave1_build", cli_work_dir=args.work_dir)
+    OUT_ROOT = work_root if (work_root / "01_Master_Tape_Vault_Launch").is_dir() else (work_root / "ready_to_post")
+    MTV_DIR = OUT_ROOT / "01_Master_Tape_Vault_Launch"
+    UCF_DIR = OUT_ROOT / "02_Unaired_Case_Files_Launch"
+    FONT_DIR = args.font_dir
+
+    for _d in (OUT_ROOT, MTV_DIR, UCF_DIR, ART_DIR, MOCKUP_DIR, THUMB_DT_DIR, THUMB_UCF_DIR):
+        common.ensure_dir(_d)
+
     print("1. Upgrading Channel Logos & Avatars...", flush=True)
     upgrade_channel_logos()
 
@@ -824,3 +833,7 @@ if __name__ == "__main__":
         MOCKUP_DIR / "YouTube_Page_Mockup_UnairedCaseFiles.png",
     )
     print("All 10 VCR OSD thumbnails, 10 vertical covers, logos, banners, and channel pages rendered!", flush=True)
+
+
+if __name__ == "__main__":
+    main()

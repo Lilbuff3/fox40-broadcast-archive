@@ -1,3 +1,4 @@
+import argparse
 import concurrent.futures
 import json
 import os
@@ -10,16 +11,24 @@ import threading
 import time
 from PIL import Image, ImageDraw
 
-GDRIVE_BIN = shutil.which("gdrive") or "gdrive"
-REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+try:
+    from scripts import _pipeline_common as common
+except ImportError:
+    import _pipeline_common as common
+
+GDRIVE_BIN = common.get_gdrive_bin()
+FFMPEG_BIN = common.get_ffmpeg_bin()
+FFPROBE_BIN = common.get_ffprobe_bin()
+REPO_ROOT = common.REPO_ROOT
 CATALOG_PATH = REPO_ROOT / "catalog" / "master_catalog.json"
-OUT_ROOT = pathlib.Path(r"C:\Users\adam\AppData\Local\Temp\fox40_blooper_fire_audit")
+OUT_ROOT = common.resolve_work_dir("fox40_blooper_fire_audit")
 CONTACTS_DIR = OUT_ROOT / "contacts_75"
 TEMP_DL_DIR = OUT_ROOT / "temp_dl"
 RESULTS_JSON = OUT_ROOT / "vault_75_audit_results.json"
 
-CONTACTS_DIR.mkdir(parents=True, exist_ok=True)
-TEMP_DL_DIR.mkdir(parents=True, exist_ok=True)
+DOWNLOAD_TIMEOUT = 600
+FFPROBE_TIMEOUT = 60
+FFMPEG_TIMEOUT = 120
 
 ALREADY_DONE = {
     "1oZA_GrAS169hvffUYnuQa5ccHLl3frwQ", # BLOOPER1
@@ -36,11 +45,34 @@ ALREADY_DONE = {
 
 lock = threading.Lock()
 results = {}
-if RESULTS_JSON.exists():
+
+
+def load_results_cache(results_json: pathlib.Path) -> dict:
+    """Load cached audit results, backing up corrupt JSON files with a warning."""
+    if not results_json.exists():
+        return {}
     try:
-        results = json.loads(RESULTS_JSON.read_text(encoding="utf-8"))
-    except Exception:
-        results = {}
+        loaded = json.loads(results_json.read_text(encoding="utf-8"))
+        if not isinstance(loaded, dict):
+            raise ValueError(f"Expected JSON object in {results_json}, got {type(loaded).__name__}")
+        return loaded
+    except Exception as exc:
+        ts = time.strftime("%Y%m%d_%H%M%S")
+        backup_path = results_json.with_name(f"{results_json.stem}.corrupt.{ts}{results_json.suffix}")
+        try:
+            shutil.copy2(results_json, backup_path)
+            print(
+                f"[!] WARNING: Corrupt cache JSON {results_json} ({exc}); backed up to {backup_path}",
+                file=sys.stderr,
+                flush=True,
+            )
+        except OSError as copy_exc:
+            print(
+                f"[!] WARNING: Corrupt cache JSON {results_json} ({exc}); backup failed ({copy_exc})",
+                file=sys.stderr,
+                flush=True,
+            )
+        return {}
 
 def clean_slug(name):
     base = pathlib.Path(name).stem
@@ -57,22 +89,22 @@ def inspect_one(idx, total, asset):
         print(f"[{idx}/{total}] SKIP (cached): {dname}", flush=True)
         return results[did]
 
-    work_dir = TEMP_DL_DIR / slug
-    work_dir.mkdir(parents=True, exist_ok=True)
+    common.ensure_dir(CONTACTS_DIR)
+    work_dir = common.ensure_dir(TEMP_DL_DIR / slug)
     video_path = work_dir / dname
 
     t0 = time.time()
     try:
         dl_cmd = [GDRIVE_BIN, "readonly", "download", did, "--out", str(video_path)]
-        subprocess.run(dl_cmd, check=True, capture_output=True, text=True)
+        subprocess.run(dl_cmd, check=True, capture_output=True, text=True, timeout=DOWNLOAD_TIMEOUT)
 
         probe_cmd = [
-            "ffprobe", "-v", "error",
+            FFPROBE_BIN, "-v", "error",
             "-show_format", "-show_streams",
             "-print_format", "json",
             str(video_path)
         ]
-        pres = subprocess.run(probe_cmd, capture_output=True, text=True, check=True)
+        pres = subprocess.run(probe_cmd, capture_output=True, text=True, check=True, timeout=FFPROBE_TIMEOUT)
         meta = json.loads(pres.stdout)
         fmt = meta.get("format", {})
         dur = float(fmt.get("duration", 0.0) or 0.0)
@@ -84,13 +116,13 @@ def inspect_one(idx, total, asset):
         mean_db = None
         max_db = None
         if a_s and dur > 1.0:
-            ss_a = min(5.0, max(0.0, dur * 0.1))
+            ss_a = common.clamp_seek_timestamp(min(5.0, dur * 0.1), dur, margin=0.5)
             vol_cmd = [
-                "ffmpeg", "-y", "-ss", f"{ss_a:.1f}", "-t", "30",
+                FFMPEG_BIN, "-y", "-ss", f"{ss_a:.1f}", "-t", "30",
                 "-i", str(video_path),
-                "-af", "volumedetect", "-f", "null", "NUL"
+                "-af", "volumedetect", "-f", "null", os.devnull
             ]
-            vres = subprocess.run(vol_cmd, capture_output=True, text=True)
+            vres = subprocess.run(vol_cmd, capture_output=True, text=True, check=True, timeout=FFMPEG_TIMEOUT)
             for line in vres.stderr.splitlines():
                 if "mean_volume:" in line:
                     mean_db = line.split("mean_volume:")[-1].strip()
@@ -101,16 +133,17 @@ def inspect_one(idx, total, asset):
         num_frames = 12
         extracted = []
         for i in range(num_frames):
-            ts = max(0.5, min(max(0.5, dur - 0.5), (dur * (i + 0.5)) / num_frames)) if dur > 1.0 else 0.0
+            raw_ts = (dur * (i + 0.5)) / num_frames if dur > 0.0 else 0.0
+            ts = common.clamp_seek_timestamp(raw_ts, dur, margin=0.5)
             f_jpg = work_dir / f"f_{i:02d}.jpg"
             ff_cmd = [
-                "ffmpeg", "-y", "-ss", f"{ts:.2f}",
+                FFMPEG_BIN, "-y", "-ss", f"{ts:.2f}",
                 "-i", str(video_path),
                 "-vf", "bwdif=mode=0:parity=-1:deint=0,scale=480:270:force_original_aspect_ratio=decrease,pad=480:270:(ow-iw)/2:(oh-ih)/2",
                 "-frames:v", "1", "-q:v", "3",
                 str(f_jpg)
             ]
-            subprocess.run(ff_cmd, capture_output=True)
+            subprocess.run(ff_cmd, capture_output=True, text=True, check=True, timeout=FFMPEG_TIMEOUT)
             if f_jpg.exists():
                 extracted.append((ts, f_jpg))
 
@@ -162,17 +195,32 @@ def inspect_one(idx, total, asset):
         }
         with lock:
             results[did] = rec
-            RESULTS_JSON.write_text(json.dumps(results, indent=2), encoding="utf-8")
+            common.atomic_write_json(RESULTS_JSON, results)
 
         print(f"[{idx:02d}/{total}] OK ({rec['elapsed_sec']}s): {dname} -> {dur/60:.1f}m, {v_s.get('width')}x{v_s.get('height')}, audio={mean_db}/{max_db}", flush=True)
         return rec
     except Exception as e:
-        print(f"[{idx:02d}/{total}] ERROR on {dname}: {e}", flush=True)
+        print(f"[{idx:02d}/{total}] ERROR on {dname}: {e}", file=sys.stderr, flush=True)
         return None
     finally:
         shutil.rmtree(work_dir, ignore_errors=True)
 
-def main():
+def main(argv=None):
+    global OUT_ROOT, CONTACTS_DIR, TEMP_DL_DIR, RESULTS_JSON, results
+    parser = argparse.ArgumentParser(description="FOX40 Broadcast Archive - Parallel Vault Reel Audit")
+    parser.add_argument("--work-dir", type=str, default=None, help="Output directory root (overrides FOX40_WORK_DIR)")
+    parser.add_argument("--workers", type=int, default=4, help="Parallel worker count (default: 4)")
+    args = parser.parse_args(argv)
+
+    OUT_ROOT = common.resolve_work_dir("fox40_blooper_fire_audit", cli_work_dir=args.work_dir)
+    CONTACTS_DIR = OUT_ROOT / "contacts_75"
+    TEMP_DL_DIR = OUT_ROOT / "temp_dl"
+    RESULTS_JSON = OUT_ROOT / "vault_75_audit_results.json"
+
+    common.ensure_dir(CONTACTS_DIR)
+    common.ensure_dir(TEMP_DL_DIR)
+    results = load_results_cache(RESULTS_JSON)
+
     assets = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
     videos = [a for a in assets if a["drive_name"].lower().endswith((".mov", ".mp4", ".mxf", ".mpg", ".avi"))]
     target_pool = [
@@ -195,11 +243,20 @@ def main():
     total = len(todo)
     print(f"Starting parallel visual & audio audit of {total} reels ({sum(x['size_bytes'] for x in todo)/1e9:.2f} GB)...", flush=True)
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+    failed = 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers)) as ex:
         futs = [ex.submit(inspect_one, i + 1, total, a) for i, a in enumerate(todo)]
-        concurrent.futures.wait(futs)
+        for fut in concurrent.futures.as_completed(futs):
+            try:
+                res = fut.result()
+                if res is None:
+                    failed += 1
+            except Exception as exc:
+                failed += 1
+                print(f"[!] Unhandled worker exception: {exc}", file=sys.stderr, flush=True)
 
-    print(f"\nALL DONE! Completed {len(results)} / {total} reels. Results saved to {RESULTS_JSON}", flush=True)
+    print(f"\nALL DONE! Completed {len(results)} / {total} reels ({failed} failed). Results saved to {RESULTS_JSON}", flush=True)
+    return 1 if failed > 0 else 0
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
