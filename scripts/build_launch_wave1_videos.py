@@ -789,7 +789,7 @@ def render_final_short(vid_spec, concat_mp4, vo_mp3, ass_path, out_mp4):
         "[0:a]volume='if(lt(t,0.7),0.85,0.26)':eval=frame[a_orig];"
         "[1:a]aresample=48000,adelay=600|600,pan=stereo|c0=c0|c1=c0,volume=1.35[a_vo];"
         "[a_orig][a_vo]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,"
-        "alimiter=limit=0.95[aout]"
+        "alimiter=limit=0.85:level=disabled[aout]"
     )
 
     cmd = [
