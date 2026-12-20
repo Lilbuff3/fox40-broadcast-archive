@@ -7,14 +7,22 @@ import shutil
 import subprocess
 import sys
 import time
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+try:
+    from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+except ImportError:
+    Image = ImageDraw = ImageEnhance = ImageFilter = ImageFont = None
 
-import edge_tts
+try:
+    import edge_tts
+except ImportError:
+    edge_tts = None
 
 GDRIVE_BIN = shutil.which("gdrive") or "gdrive"
 FFMPEG_BIN = shutil.which("ffmpeg") or r"C:\ProgramData\chocolatey\bin\ffmpeg.exe"
 FFPROBE_BIN = shutil.which("ffprobe") or r"C:\ProgramData\chocolatey\bin\ffprobe.exe"
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+CATALOG_PATH = REPO_ROOT / "catalog" / "master_catalog.json"
+SILENT_MEAN_VOLUME_DB = -70.0
 WORK_ROOT = pathlib.Path(r"C:\Users\adam\AppData\Local\Temp\fox40_launch_wave1_build")
 RAW_CACHE = WORK_ROOT / "raw_cache"
 INTER_DIR = WORK_ROOT / "intermediate"
@@ -24,8 +32,12 @@ DOCS_DIR = REPO_ROOT / "docs"
 THUMB_DT_DIR = REPO_ROOT / "assets" / "thumbnails" / "deadstock_tapes"
 THUMB_UCF_DIR = REPO_ROOT / "assets" / "thumbnails" / "unaired_case_files"
 
-for d in (RAW_CACHE, INTER_DIR, OUT_ROOT, DOCS_DIR, THUMB_DT_DIR, THUMB_UCF_DIR):
-    d.mkdir(parents=True, exist_ok=True)
+_CATALOG_BY_DRIVE_ID_CACHE = None
+
+
+def ensure_work_dirs():
+    for d in (RAW_CACHE, INTER_DIR, OUT_ROOT, DOCS_DIR, THUMB_DT_DIR, THUMB_UCF_DIR):
+        d.mkdir(parents=True, exist_ok=True)
 
 
 VIDEOS = [
@@ -609,6 +621,7 @@ def run_cmd(cmd, desc):
 
 
 def download_raw(drive_id, raw_name):
+    ensure_work_dirs()
     dest = RAW_CACHE / raw_name
     if dest.exists() and dest.stat().st_size > 1_000_000:
         print(f"  [+] Using cached {raw_name} ({dest.stat().st_size / 1e6:.1f} MB)", flush=True)
@@ -618,18 +631,192 @@ def download_raw(drive_id, raw_name):
     return dest
 
 
-def extract_normalized_segment(raw_path, seg_spec, out_seg_path, audio_bed_path=None):
+def parse_timecode_to_seconds(value):
+    if isinstance(value, (int, float)):
+        return float(value)
+    text = str(value).strip()
+    parts = text.split(":")
+    if len(parts) == 1:
+        return float(parts[0])
+    if len(parts) == 2:
+        return int(parts[0]) * 60 + float(parts[1])
+    if len(parts) == 3:
+        return int(parts[0]) * 3600 + int(parts[1]) * 60 + float(parts[2])
+    raise ValueError(f"Unsupported timecode format: {value!r}")
+
+
+def parse_time_range(range_str):
+    parts = re.split(r"\s*[-–]\s*", str(range_str).strip(), maxsplit=1)
+    if len(parts) != 2:
+        raise ValueError(f"Unsupported time range format: {range_str!r}")
+    start_sec = parse_timecode_to_seconds(parts[0])
+    end_sec = parse_timecode_to_seconds(parts[1])
+    if end_sec < start_sec:
+        raise ValueError(f"Time range end precedes start: {range_str!r}")
+    return start_sec, end_sec
+
+
+def load_catalog_by_drive_id(catalog_path=None):
+    global _CATALOG_BY_DRIVE_ID_CACHE
+    if catalog_path is None and _CATALOG_BY_DRIVE_ID_CACHE is not None:
+        return _CATALOG_BY_DRIVE_ID_CACHE
+
+    path = pathlib.Path(catalog_path) if catalog_path is not None else CATALOG_PATH
+    mapping = {}
+    if path.exists():
+        try:
+            entries = json.loads(path.read_text(encoding="utf-8"))
+            for entry in entries:
+                did = entry.get("drive_id")
+                if did:
+                    mapping[did] = entry
+        except Exception:
+            mapping = {}
+
+    if catalog_path is None:
+        _CATALOG_BY_DRIVE_ID_CACHE = mapping
+    return mapping
+
+
+def check_trim_hazards(ss, t, trim_hazards, label=""):
+    if not trim_hazards:
+        return
+    seg_start = float(ss)
+    seg_end = seg_start + float(t)
+    exclude_ranges = trim_hazards.get("exclude_ranges") or []
+    safe_range = trim_hazards.get("safe_range")
+    reason = trim_hazards.get("reason", "hazardous source segment")
+    target = label or "segment"
+
+    for ex_range in exclude_ranges:
+        ex_start, ex_end = parse_time_range(ex_range)
+        if seg_start < ex_end and seg_end > ex_start:
+            safe_hint = f" Safe range: {safe_range}." if safe_range else ""
+            raise ValueError(
+                f"Trim [{seg_start:.2f}s, {seg_end:.2f}s] for {target} overlaps "
+                f"excluded trim hazard {ex_range} ({reason}).{safe_hint}"
+            )
+
+
+def detect_mean_volume_db(raw_path, ss=0.0, t=None):
+    sample_dur = min(float(t), 30.0) if t is not None else 30.0
+    vol_cmd = [
+        FFMPEG_BIN, "-hide_banner",
+        "-ss", str(ss), "-t", str(sample_dur),
+        "-i", str(raw_path),
+        "-af", "volumedetect",
+        "-vn", "-sn", "-dn",
+        "-f", "null", os.devnull,
+    ]
+    try:
+        res = subprocess.run(vol_cmd, capture_output=True, text=True)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if res.returncode != 0:
+        return None
+    match = re.search(r"mean_volume:\s*([-\d.]+)\s*dB", res.stderr)
+    return float(match.group(1)) if match else None
+
+
+def probe_media_streams(raw_path, ss=0.0, t=None, check_volume=True):
+    """
+    Runs ffprobe on raw_path to inspect video field_order and audio stream availability.
+    Raises RuntimeError if ffprobe succeeds but reports no video stream.
+    Falls back gracefully (probe_ok=False, field_order=None) if ffprobe itself fails
+    so callers preserve safe bwdif deinterlacing.
+    """
+    probe_cmd = [
+        FFPROBE_BIN, "-v", "error",
+        "-show_streams", "-show_format",
+        "-print_format", "json",
+        str(raw_path),
+    ]
+    try:
+        res = subprocess.run(probe_cmd, capture_output=True, text=True)
+    except (OSError, subprocess.SubprocessError) as exc:
+        print(f"  [!] ffprobe unavailable/failed for {raw_path}: {exc}; falling back to bwdif.", flush=True)
+        return {"probe_ok": False, "field_order": None, "audio_channels": None, "mean_volume_db": None}
+
+    if res.returncode != 0:
+        print(f"  [!] ffprobe returned {res.returncode} for {raw_path}; falling back to bwdif.", flush=True)
+        return {"probe_ok": False, "field_order": None, "audio_channels": None, "mean_volume_db": None}
+
+    try:
+        meta = json.loads(res.stdout or "{}")
+    except json.JSONDecodeError:
+        print(f"  [!] ffprobe returned invalid JSON for {raw_path}; falling back to bwdif.", flush=True)
+        return {"probe_ok": False, "field_order": None, "audio_channels": None, "mean_volume_db": None}
+
+    streams = meta.get("streams")
+    if not isinstance(streams, list):
+        raise RuntimeError(f"ffprobe output missing streams list for {raw_path}")
+
+    video_stream = next((s for s in streams if s.get("codec_type") == "video"), None)
+    if video_stream is None:
+        raise RuntimeError(f"Missing video stream in {raw_path}; cannot extract normalized segment.")
+
+    field_order = video_stream.get("field_order") or None
+    audio_stream = next((s for s in streams if s.get("codec_type") == "audio"), None)
+    audio_channels = int(audio_stream.get("channels", 0) or 0) if audio_stream else 0
+
+    mean_volume_db = None
+    if check_volume and audio_channels > 0:
+        mean_volume_db = detect_mean_volume_db(raw_path, ss=ss, t=t)
+
+    return {
+        "probe_ok": True,
+        "field_order": field_order,
+        "audio_channels": audio_channels,
+        "mean_volume_db": mean_volume_db,
+    }
+
+
+def extract_normalized_segment(raw_path, seg_spec, out_seg_path, audio_bed_path=None, catalog_entry=None):
     """
     Normalizes any archival source (4:3 SD interlaced, 16:9 HD, or 2.7K silent drone)
-    into a uniform 1080x810 @ 59.94 fps progressive (bwdif) MP4 with 48kHz stereo audio.
+    into a uniform 1080x810 @ 59.94 fps progressive MP4 with 48kHz stereo audio.
+    Runs pre-render trim_hazards and ffprobe guards before invoking FFmpeg.
     """
+    out_seg_path = pathlib.Path(out_seg_path)
     ss = seg_spec["ss"]
     t = seg_spec["t"]
     crop_pre = seg_spec.get("pre_deinterlaced_crop")
-    silent = seg_spec.get("silent_source", False)
+    silent = bool(seg_spec.get("silent_source", False))
+
+    if catalog_entry is None and seg_spec.get("drive_id"):
+        catalog_entry = load_catalog_by_drive_id().get(seg_spec["drive_id"])
+
+    trim_hazards = seg_spec.get("trim_hazards") or (catalog_entry.get("trim_hazards") if catalog_entry else None)
+    if trim_hazards:
+        check_trim_hazards(ss, t, trim_hazards, label=seg_spec.get("raw_name") or str(raw_path))
+
+    catalog_mean_db = catalog_entry.get("mean_volume_db") if catalog_entry else None
+    probe = probe_media_streams(
+        raw_path,
+        ss=ss,
+        t=t,
+        check_volume=(not silent and catalog_mean_db is None),
+    )
+
+    audio_channels = probe.get("audio_channels")
+    mean_volume_db = probe.get("mean_volume_db")
+    if mean_volume_db is None:
+        mean_volume_db = catalog_mean_db
+
+    if audio_channels == 0:
+        silent = True
+    elif mean_volume_db is not None and mean_volume_db <= SILENT_MEAN_VOLUME_DB:
+        silent = True
+
+    is_progressive = (probe.get("field_order") == "progressive")
 
     if crop_pre:
         vf = f"{crop_pre},scale=1080:810:flags=lanczos,setsar=1,fps=60000/1001,format=yuv420p"
+    elif is_progressive:
+        vf = (
+            "scale=1080:810:force_original_aspect_ratio=increase:flags=lanczos,"
+            "crop=1080:810,setsar=1,fps=60000/1001,format=yuv420p"
+        )
     else:
         vf = (
             "bwdif=mode=1:parity=-1:deint=0,"
@@ -976,6 +1163,7 @@ def main():
     parser.add_argument("--channel", type=str, default=None, help="Filter by channel: 1, 2, 'deadstock', or 'casefiles'")
     args = parser.parse_args()
 
+    ensure_work_dirs()
     t_start = time.time()
     canonical_titles = load_manifest_titles()
 
@@ -1054,7 +1242,7 @@ def main():
             seg_out = INTER_DIR / f"{vid_id}_seg_{s_i:02d}.mp4"
             if not (seg_out.exists() and seg_out.stat().st_size > 100_000):
                 raw_path = download_raw(seg["drive_id"], seg["raw_name"])
-                audio_bed = seg_files[0] if (seg.get("silent_source") and seg_files) else None
+                audio_bed = seg_files[0] if seg_files else None
                 extract_normalized_segment(raw_path, seg, seg_out, audio_bed_path=audio_bed)
                 if not seg.get("keep_raw", False):
                     try:
