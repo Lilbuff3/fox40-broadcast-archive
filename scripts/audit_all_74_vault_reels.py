@@ -8,7 +8,11 @@ import subprocess
 import sys
 import threading
 import time
-from PIL import Image, ImageDraw
+try:
+    from PIL import Image, ImageDraw
+except ImportError:  # pragma: no cover - optional when only running telemetry helpers
+    Image = None
+    ImageDraw = None
 
 GDRIVE_BIN = shutil.which("gdrive") or "gdrive"
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -18,21 +22,22 @@ CONTACTS_DIR = OUT_ROOT / "contacts_75"
 TEMP_DL_DIR = OUT_ROOT / "temp_dl"
 RESULTS_JSON = OUT_ROOT / "vault_75_audit_results.json"
 
-CONTACTS_DIR.mkdir(parents=True, exist_ok=True)
-TEMP_DL_DIR.mkdir(parents=True, exist_ok=True)
-
-ALREADY_DONE = {
-    "1oZA_GrAS169hvffUYnuQa5ccHLl3frwQ", # BLOOPER1
-    "1_lCA24WFToBkaM8OHIC9y_N8_Z1_bRrh", # BLOOPER2
-    "1g_nzRBU5rPKW4fxXAq5enn7AcJEcUHud", # BLOOPER3
-    "1goIqLQTDKdYu6q1JvvpMj4Zeb_rsiS_M", # Fire_File_Video
-    "1NlFJDslffHq8szGOYF-rJKP0awNeGd97", # DJI_0007
-    "14ao2wAJtb4NX55FqmNvF8OynO3CDdHET", # DJI_0011
-    "11mptqIMSj8KcZdp_3SFtY-2ZtOkaEb8i", # PUENTE1
-    "1Uzg5Olv1n36v3GBn5z5-fDuDg5XMTGbv", # CURTIS_DEAN_ANDERSON
-    "1-cuJvcvm5Jq5gPFk-thFAHeAD-068cRX", # MARIO_GARCIA
-    "1sj9MxQoXPOoAbxK7QTtIg8rPVlCmXrjS", # NOR_CAL_RAPIST
-}
+VIDEO_EXTENSIONS = (".mov", ".mp4", ".mxf", ".mpg", ".avi")
+STUB_SIZE_THRESHOLD_BYTES = 10_240
+GATED_TIERS = ("Tier 1: Crown Jewels", "Tier 2: High Significance")
+REQUIRED_FFPROBE_FIELDS = (
+    "pix_fmt",
+    "color_space",
+    "color_primaries",
+    "color_transfer",
+    "sample_aspect_ratio",
+    "display_aspect_ratio",
+    "avg_frame_rate",
+    "bit_rate",
+    "nb_frames",
+    "audio_sample_rate",
+    "audio_stream_count",
+)
 
 lock = threading.Lock()
 results = {}
@@ -41,6 +46,87 @@ if RESULTS_JSON.exists():
         results = json.loads(RESULTS_JSON.read_text(encoding="utf-8"))
     except Exception:
         results = {}
+
+
+def _to_int_or_none(value):
+    if value is None:
+        return None
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def has_complete_ffprobe_schema(rec):
+    return isinstance(rec, dict) and all(field in rec for field in REQUIRED_FFPROBE_FIELDS)
+
+
+def build_audit_record(idx, asset, meta, mean_db, max_db, contact_path, elapsed_sec):
+    fmt = meta.get("format", {})
+    dur = float(fmt.get("duration", 0.0) or 0.0)
+    tags = fmt.get("tags", {})
+    streams = meta.get("streams", [])
+    v_s = next((s for s in streams if s.get("codec_type") == "video"), {})
+    audio_streams = [s for s in streams if s.get("codec_type") == "audio"]
+    a_s = audio_streams[0] if audio_streams else None
+
+    return {
+        "index": idx,
+        "drive_id": asset["drive_id"],
+        "drive_name": asset["drive_name"],
+        "parent_folder": asset["parent_folder"],
+        "size_display": asset["size_display"],
+        "size_bytes": asset["size_bytes"],
+        "duration_sec": round(dur, 2),
+        "duration_min": round(dur / 60.0, 2),
+        "video_codec": v_s.get("codec_name"),
+        "codec_tag": v_s.get("codec_tag_string"),
+        "width": v_s.get("width"),
+        "height": v_s.get("height"),
+        "fps": v_s.get("r_frame_rate"),
+        "avg_frame_rate": v_s.get("avg_frame_rate"),
+        "field_order": v_s.get("field_order"),
+        "pix_fmt": v_s.get("pix_fmt"),
+        "color_space": v_s.get("color_space"),
+        "color_primaries": v_s.get("color_primaries"),
+        "color_transfer": v_s.get("color_transfer"),
+        "sample_aspect_ratio": v_s.get("sample_aspect_ratio"),
+        "display_aspect_ratio": v_s.get("display_aspect_ratio"),
+        "bit_rate": _to_int_or_none(v_s.get("bit_rate") or fmt.get("bit_rate")),
+        "nb_frames": _to_int_or_none(v_s.get("nb_frames")),
+        "audio_codec": a_s.get("codec_name") if a_s else None,
+        "audio_channels": a_s.get("channels") if a_s else 0,
+        "audio_sample_rate": _to_int_or_none(a_s.get("sample_rate")) if a_s else None,
+        "audio_stream_count": len(audio_streams),
+        "mean_volume": mean_db,
+        "max_volume": max_db,
+        "creation_time": tags.get("creation_time"),
+        "location": tags.get("location"),
+        "contact_sheet": str(contact_path),
+        "elapsed_sec": round(elapsed_sec, 1),
+    }
+
+
+def select_target_reels(assets):
+    videos = [a for a in assets if a["drive_name"].lower().endswith(VIDEO_EXTENSIONS)]
+    target_pool = [
+        a for a in videos
+        if a["drive_name"].startswith(("FOR_AMY", "FOR_KATIE", "Old_desktop_stuff__DJI"))
+        or a["parent_folder"] == "06_Videos_Bloopers_and_Specials"
+        or a.get("tier") in GATED_TIERS
+    ]
+    seen = set()
+    todo = []
+    for a in target_pool:
+        did = a["drive_id"]
+        if did in seen:
+            continue
+        if a.get("quarantined") is True or (a.get("size_bytes") or 0) < STUB_SIZE_THRESHOLD_BYTES:
+            continue
+        seen.add(did)
+        todo.append(a)
+    todo.sort(key=lambda x: x["size_bytes"])
+    return todo
 
 def clean_slug(name):
     base = pathlib.Path(name).stem
@@ -53,7 +139,7 @@ def inspect_one(idx, total, asset):
     slug = f"{idx:02d}_{clean_slug(dname)}"
     contact_path = CONTACTS_DIR / f"contact_{slug}.jpg"
 
-    if did in results and contact_path.exists():
+    if did in results and has_complete_ffprobe_schema(results[did]) and contact_path.exists():
         print(f"[{idx}/{total}] SKIP (cached): {dname}", flush=True)
         return results[did]
 
@@ -136,30 +222,15 @@ def inspect_one(idx, total, asset):
                 draw.text((x0 + 10, y0 + 9), f"#{f_i+1} {m_s}", fill=(255, 230, 0))
             grid.save(contact_path, quality=86)
 
-        rec = {
-            "index": idx,
-            "drive_id": did,
-            "drive_name": dname,
-            "parent_folder": asset["parent_folder"],
-            "size_display": asset["size_display"],
-            "size_bytes": asset["size_bytes"],
-            "duration_sec": round(dur, 2),
-            "duration_min": round(dur / 60.0, 2),
-            "video_codec": v_s.get("codec_name"),
-            "codec_tag": v_s.get("codec_tag_string"),
-            "width": v_s.get("width"),
-            "height": v_s.get("height"),
-            "fps": v_s.get("r_frame_rate"),
-            "field_order": v_s.get("field_order"),
-            "audio_codec": a_s.get("codec_name") if a_s else None,
-            "audio_channels": a_s.get("channels") if a_s else 0,
-            "mean_volume": mean_db,
-            "max_volume": max_db,
-            "creation_time": tags.get("creation_time"),
-            "location": tags.get("location"),
-            "contact_sheet": str(contact_path),
-            "elapsed_sec": round(time.time() - t0, 1),
-        }
+        rec = build_audit_record(
+            idx=idx,
+            asset=asset,
+            meta=meta,
+            mean_db=mean_db,
+            max_db=max_db,
+            contact_path=contact_path,
+            elapsed_sec=time.time() - t0,
+        )
         with lock:
             results[did] = rec
             RESULTS_JSON.write_text(json.dumps(results, indent=2), encoding="utf-8")
@@ -173,25 +244,11 @@ def inspect_one(idx, total, asset):
         shutil.rmtree(work_dir, ignore_errors=True)
 
 def main():
-    assets = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
-    videos = [a for a in assets if a["drive_name"].lower().endswith((".mov", ".mp4", ".mxf", ".mpg", ".avi"))]
-    target_pool = [
-        a for a in videos
-        if a["drive_name"].startswith(("FOR_AMY", "FOR_KATIE", "Old_desktop_stuff__DJI"))
-        or a["parent_folder"] == "06_Videos_Bloopers_and_Specials"
-    ]
-    seen = set()
-    todo = []
-    for a in target_pool:
-        did = a["drive_id"]
-        dn = a["drive_name"]
-        if did in seen or did in ALREADY_DONE or "Untitled_" in dn:
-            continue
-        seen.add(did)
-        todo.append(a)
+    CONTACTS_DIR.mkdir(parents=True, exist_ok=True)
+    TEMP_DL_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Sort by size ascending so fast/medium files finish rapidly first, followed by 2-4GB files
-    todo.sort(key=lambda x: x["size_bytes"])
+    assets = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+    todo = select_target_reels(assets)
     total = len(todo)
     print(f"Starting parallel visual & audio audit of {total} reels ({sum(x['size_bytes'] for x in todo)/1e9:.2f} GB)...", flush=True)
 
