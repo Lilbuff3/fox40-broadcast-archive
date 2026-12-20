@@ -37,9 +37,9 @@ All **10 Narrated, Captioned, Telestrated `59.94 fps` Launch Shorts**, **10 YouT
 ### Video `MTV_01`: `MTV_01_1989_Michael_Jordan_Uncut_Practice_5994fps.mp4`
 - **Franchise:** `B-Roll & Breds`
 - **Thumbnail / Cover:** `MTV_01_YT_Thumb_1280x720.jpg` / `MTV_01_Vertical_Cover_1080x1920.jpg`
-- **Optimized Title (51 chars — strictly $\le 52$):**
-  `1989 Michael Jordan Uncut Practice | B-Roll & Breds`
-- **Front-Loaded Subject (Chars 1–32):** `1989 Michael Jordan Uncut Pract`
+- **Optimized Title (49 chars — strictly $< 52$):**
+  `1989 Michael Jordan Raw Practice | B-Roll & Breds`
+- **Front-Loaded Subject (Chars 1–32):** `1989 Michael Jordan Raw Practice`
 - **Retention Cold-Open Script ($VO \le 1.2\text{s}$):**
   > *[Audio Pattern Interrupt t=0.0s: Crisp sneaker squeak on hardwood]*  
   > *[VO Hook t=0.5s]:* "February 1989. Before Michael Jordan won a single NBA championship, our broadcast cameras rolled courtside at Sacramento's original ARCO Arena."
@@ -64,7 +64,7 @@ All **10 Narrated, Captioned, Telestrated `59.94 fps` Launch Shorts**, **10 YouT
 ### Video `MTV_02`: `MTV_02_2002_Kobe_Bryant_Shaq_vs_Kings_WCF_5994fps.mp4`
 - **Franchise:** `The Tunnel Tape`
 - **Thumbnail / Cover:** `MTV_02_YT_Thumb_1280x720.jpg` / `MTV_02_Vertical_Cover_1080x1920.jpg`
-- **Optimized Title (50 chars — strictly $\le 52$):**
+- **Optimized Title (50 chars — strictly $< 52$):**
   `2002 WCF Kobe & Shaq Locker Room | The Tunnel Tape`
 - **Front-Loaded Subject (Chars 1–32):** `2002 WCF Kobe & Shaq Locker Room`
 - **Retention Cold-Open Script ($VO \le 1.2\text{s}$):**
@@ -91,9 +91,9 @@ All **10 Narrated, Captioned, Telestrated `59.94 fps` Launch Shorts**, **10 YouT
 ### Video `MTV_03`: `MTV_03_1990s_FOX_NFL_Sunday_Bradshaw_Howie_Long_5994fps.mp4`
 - **Franchise:** `The Raw Feed`
 - **Thumbnail / Cover:** `MTV_03_YT_Thumb_1280x720.jpg` / `MTV_03_Vertical_Cover_1080x1920.jpg`
-- **Optimized Title (50 chars — strictly $\le 52$):**
-  `1990s Terry Bradshaw Studio Blooper | The Raw Feed`
-- **Front-Loaded Subject (Chars 1–32):** `1990s Terry Bradshaw Studio Blo`
+- **Optimized Title (47 chars — strictly $< 52$):**
+  `1990s Terry Bradshaw Studio Tape | The Raw Feed`
+- **Front-Loaded Subject (Chars 1–32):** `1990s Terry Bradshaw Studio Tape`
 - **Retention Cold-Open Script ($VO \le 1.2\text{s}$):**
   > *[Audio Pattern Interrupt t=0.0s: Studio headset cue beep]*  
   > *[VO Hook t=0.5s]:* "Hidden inside a 1990s news tape, the cameras were rolling when Terry Bradshaw thought they were off."
@@ -116,7 +116,7 @@ All **10 Narrated, Captioned, Telestrated `59.94 fps` Launch Shorts**, **10 YouT
 ### Video `MTV_04`: `MTV_04_2000_Air_Jordan_XI_XVI_Foot_Locker_Mall_Riot_5994fps.mp4`
 - **Franchise:** `B-Roll & Breds`
 - **Thumbnail / Cover:** `MTV_04_YT_Thumb_1280x720.jpg` / `MTV_04_Vertical_Cover_1080x1920.jpg`
-- **Optimized Title (49 chars — strictly $\le 52$):**
+- **Optimized Title (49 chars — strictly $< 52$):**
   `2000 Air Jordan 11 Mall Stampede | B-Roll & Breds`
 - **Front-Loaded Subject (Chars 1–32):** `2000 Air Jordan 11 Mall Stampede`
 - **Retention Cold-Open Script ($VO \le 1.2\text{s}$):**
@@ -143,9 +143,9 @@ All **10 Narrated, Captioned, Telestrated `59.94 fps` Launch Shorts**, **10 YouT
 ### Video `MTV_05`: `MTV_05_1988_World_Series_As_Dodgers_and_80s_NFL_Gastineau_5994fps.mp4`
 - **Franchise:** `The Tunnel Tape`
 - **Thumbnail / Cover:** `MTV_05_YT_Thumb_1280x720.jpg` / `MTV_05_Vertical_Cover_1080x1920.jpg`
-- **Optimized Title (50 chars — strictly $\le 52$):**
+- **Optimized Title (50 chars — strictly $< 52$):**
   `1988 World Series Dodgers Dugout | The Tunnel Tape`
-- **Front-Loaded Subject (Chars 1–32):** `1988 World Series Dodgers Dugou`
+- **Front-Loaded Subject (Chars 1–32):** `1988 World Series Dodgers Dugout`
 - **Retention Cold-Open Script ($VO \le 1.2\text{s}$):**
   > *[Audio Pattern Interrupt t=0.0s: Stadium roar & bat crack echo]*  
   > *[VO Hook t=0.5s]:* "October 1988. Step onto the grass at Dodger Stadium during the World Series between the Oakland A's and LA Dodgers."
@@ -170,7 +170,7 @@ All **10 Narrated, Captioned, Telestrated `59.94 fps` Launch Shorts**, **10 YouT
 ### Video `UCF_01`: `UCF_01_1988_Dorothea_Puente_Trial_3D_Model_Body_Bags_5994fps.mp4`
 - **Franchise:** `Case Files`
 - **Thumbnail / Cover:** `UCF_01_YT_Thumb_1280x720.jpg` / `UCF_01_Vertical_Cover_1080x1920.jpg`
-- **Optimized Title (42 chars — strictly $\le 52$):**
+- **Optimized Title (42 chars — strictly $< 52$):**
   `Dorothea Puente 1426 F St Dig | Case Files`
 - **Front-Loaded Subject (Chars 1–32):** `Dorothea Puente 1426 F St Dig`
 - **Retention Cold-Open Script ($VO \le 1.2\text{s}$):**
@@ -197,9 +197,9 @@ All **10 Narrated, Captioned, Telestrated `59.94 fps` Launch Shorts**, **10 YouT
 ### Video `UCF_02`: `UCF_02_1991_Sacramento_Good_Guys_Hostage_SWAT_Raid_5994fps.mp4`
 - **Franchise:** `Case Files`
 - **Thumbnail / Cover:** `UCF_02_YT_Thumb_1280x720.jpg` / `UCF_02_Vertical_Cover_1080x1920.jpg`
-- **Optimized Title (46 chars — strictly $\le 52$):**
-  `1991 Good Guys Hostage Siege SWAT | Case Files`
-- **Front-Loaded Subject (Chars 1–32):** `1991 Good Guys Hostage Siege SW`
+- **Optimized Title (45 chars — strictly $< 52$):**
+  `1991 Good Guys Hostage SWAT Raid | Case Files`
+- **Front-Loaded Subject (Chars 1–32):** `1991 Good Guys Hostage SWAT Raid`
 - **Retention Cold-Open Script ($VO \le 1.2\text{s}$):**
   > *[Audio Pattern Interrupt t=0.0s: Tactical radio squawk: "Command, perimeter set"]*  
   > *[VO Hook t=0.4s]:* "April fourth, 1991. Four heavily armed gunmen walk into a Good Guys electronics store in Sacramento and take forty-one people hostage."
@@ -222,9 +222,9 @@ All **10 Narrated, Captioned, Telestrated `59.94 fps` Launch Shorts**, **10 YouT
 ### Video `UCF_03`: `UCF_03_2002_Jane_Doe_Dumpster_Forensic_Clay_Bust_5994fps.mp4`
 - **Franchise:** `Case Files`
 - **Thumbnail / Cover:** `UCF_03_YT_Thumb_1280x720.jpg` / `UCF_03_Vertical_Cover_1080x1920.jpg`
-- **Optimized Title (43 chars — strictly $\le 52$):**
-  `2002 Jane Doe Border Operation | Case Files`
-- **Front-Loaded Subject (Chars 1–32):** `2002 Jane Doe Border Operation`
+- **Optimized Title (45 chars — strictly $< 52$):**
+  `2002 Jane Doe Forensic Clay Bust | Case Files`
+- **Front-Loaded Subject (Chars 1–32):** `2002 Jane Doe Forensic Clay Bust`
 - **Retention Cold-Open Script ($VO \le 1.2\text{s}$):**
   > *[Audio Pattern Interrupt t=0.0s: Forensic camera shutter clicks]*  
   > *[VO Hook t=0.5s]:* "January 2002. When a woman's body was discovered inside a commercial dumpster with no identification, detectives turned to a last-resort technique."
@@ -247,9 +247,9 @@ All **10 Narrated, Captioned, Telestrated `59.94 fps` Launch Shorts**, **10 YouT
 ### Video `UCF_04`: `UCF_04_1999_Sacramento_Synagogue_Arson_Terror_Case_5994fps.mp4`
 - **Franchise:** `Case Files`
 - **Thumbnail / Cover:** `UCF_04_YT_Thumb_1280x720.jpg` / `UCF_04_Vertical_Cover_1080x1920.jpg`
-- **Optimized Title (47 chars — strictly $\le 52$):**
-  `1999 Synagogue Arson Wave Standoff | Case Files`
-- **Front-Loaded Subject (Chars 1–32):** `1999 Synagogue Arson Wave Stand`
+- **Optimized Title (45 chars — strictly $< 52$):**
+  `1999 Synagogue Arson Terror Case | Case Files`
+- **Front-Loaded Subject (Chars 1–32):** `1999 Synagogue Arson Terror Case`
 - **Retention Cold-Open Script ($VO \le 1.2\text{s}$):**
   > *[Audio Pattern Interrupt t=0.0s: Fire engine sirens & crackling blaze]*  
   > *[VO Hook t=0.5s]:* "Before dawn on June 18th, 1999, three Jewish synagogues across Sacramento were firebombed in a coordinated domestic terror attack."
@@ -272,9 +272,9 @@ All **10 Narrated, Captioned, Telestrated `59.94 fps` Launch Shorts**, **10 YouT
 ### Video `UCF_05`: `UCF_05_California_Megafire_Carr_Inferno_DC10_Drop_Paradise_Drone_5994fps.mp4`
 - **Franchise:** `Case Files`
 - **Thumbnail / Cover:** `UCF_05_YT_Thumb_1280x720.jpg` / `UCF_05_Vertical_Cover_1080x1920.jpg`
-- **Optimized Title (49 chars — strictly $\le 52$):**
-  `2018 Camp Fire Paradise Drone Flight | Case Files`
-- **Front-Loaded Subject (Chars 1–32):** `2018 Camp Fire Paradise Drone F`
+- **Optimized Title (42 chars — strictly $< 52$):**
+  `2018 Camp Fire Paradise Drone | Case Files`
+- **Front-Loaded Subject (Chars 1–32):** `2018 Camp Fire Paradise Drone`
 - **Retention Cold-Open Script ($VO \le 1.2\text{s}$):**
   > *[Audio Pattern Interrupt t=0.0s: Drone rotor acoustics & wind roar]*  
   > *[VO Hook t=0.5s]:* "November 2018. Raw broadcast and aerial master reels from Northern California's deadliest megafires."
@@ -297,13 +297,13 @@ All **10 Narrated, Captioned, Telestrated `59.94 fps` Launch Shorts**, **10 YouT
 ## 4. Recommended Day-1 Posting Schedule (To Maximize Views & Avoid Spam Flags)
 
 1. **Today — Hour 1 (Immediate Launch):**
-   - On **`@DeadstockTapes`** (YouTube Shorts + TikTok + IG Reels): Post **`MTV_01` (1989 Michael Jordan Uncut Practice | B-Roll & Breds)** + pin the first comment immediately.
+   - On **`@DeadstockTapes`** (YouTube Shorts + TikTok + IG Reels): Post **`MTV_01` (1989 Michael Jordan Raw Practice | B-Roll & Breds)** + pin the first comment immediately.
    - On **`@UnairedCaseFiles`** (YouTube Shorts + TikTok + IG Reels): Post **`UCF_01` (Dorothea Puente 1426 F St Dig | Case Files)** + pin the first comment immediately.
 2. **Today — 4 Hours Later (Evening Peak, 6:00 PM – 8:00 PM PT):**
    - On **`@DeadstockTapes`**: Post **`MTV_02` (2002 WCF Kobe & Shaq Locker Room | The Tunnel Tape)**.
-   - On **`@UnairedCaseFiles`**: Post **`UCF_02` (1991 Good Guys Hostage Siege SWAT | Case Files)**.
+   - On **`@UnairedCaseFiles`**: Post **`UCF_02` (1991 Good Guys Hostage SWAT Raid | Case Files)**.
 3. **Tomorrow — Morning & Evening (Day 2):**
-   - Morning: **`MTV_03` (1990s Terry Bradshaw Studio Blooper | The Raw Feed)** + **`UCF_03` (2002 Jane Doe Border Operation | Case Files)**.
-   - Evening: **`MTV_04` (2000 Air Jordan 11 Mall Stampede | B-Roll & Breds)** + **`UCF_04` (1999 Synagogue Arson Wave Standoff | Case Files)**.
+   - Morning: **`MTV_03` (1990s Terry Bradshaw Studio Tape | The Raw Feed)** + **`UCF_03` (2002 Jane Doe Forensic Clay Bust | Case Files)**.
+   - Evening: **`MTV_04` (2000 Air Jordan 11 Mall Stampede | B-Roll & Breds)** + **`UCF_04` (1999 Synagogue Arson Terror Case | Case Files)**.
 4. **Day 3:**
-   - **`MTV_05` (1988 World Series Dodgers Dugout | The Tunnel Tape)** + **`UCF_05` (2018 Camp Fire Paradise Drone Flight | Case Files)**.
+   - **`MTV_05` (1988 World Series Dodgers Dugout | The Tunnel Tape)** + **`UCF_05` (2018 Camp Fire Paradise Drone | Case Files)**.

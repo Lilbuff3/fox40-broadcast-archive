@@ -280,16 +280,48 @@ def test_thumbnails():
     return all_passed, results
 
 
-def test_titling_and_hygiene():
+def validate_title_rules(title, allowed_franchise_tags):
+    length = len(title)
+    has_tag = any(title.endswith(tag) for tag in allowed_franchise_tags)
+    is_lt_52 = (length < 52)
+    raw_subject = title.split("|", 1)[0].rstrip() if "|" in title else title.rstrip()
+    subject = raw_subject.strip()
+    subject_le_32 = (0 < len(subject) <= 32) and (len(raw_subject) <= 32)
+    splits_word_at_32 = (
+        len(raw_subject) > 32
+        and not raw_subject[31].isspace()
+        and not raw_subject[32].isspace()
+    )
+    front_loaded_ok = subject_le_32 and not splits_word_at_32
+    status = "PASS" if (is_lt_52 and has_tag and front_loaded_ok) else "FAIL"
+    return {
+        "title": title,
+        "length": length,
+        "is_lt_52": is_lt_52,
+        "has_franchise_tag": has_tag,
+        "subject": subject,
+        "subject_length": len(subject),
+        "subject_le_32": subject_le_32,
+        "splits_word_at_32": splits_word_at_32,
+        "front_loaded_32": title[:32],
+        "status": status,
+    }
+
+
+def test_titling_and_hygiene(manifest_path=None, posting_pack_path=None):
     print("\n" + "=" * 70)
     print("SUITE 3: Titling & Branding Hygiene Challenge")
     print("=" * 70)
     
     all_passed = True
-    results = {"manifest_titles": [], "posting_pack_titles": []}
+    results = {
+        "manifest_titles": [],
+        "posting_pack_titles": [],
+        "posting_pack_parity": None,
+    }
     
     # 1. Check catalog/launch_wave1_manifest.json
-    manifest_path = REPO_ROOT / "catalog" / "launch_wave1_manifest.json"
+    manifest_path = pathlib.Path(manifest_path) if manifest_path is not None else (REPO_ROOT / "catalog" / "launch_wave1_manifest.json")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     
     allowed_franchise_tags = [
@@ -299,46 +331,54 @@ def test_titling_and_hygiene():
         "| Case Files"
     ]
     
-    print("Checking manifest titles (<=52 chars, subject front-loaded in chars 1-32, ends with franchise tag)...")
+    print("Checking manifest titles (<52 chars, subject <=32 chars before '|' with no mid-word split, ends with franchise tag)...")
     for item in manifest:
-        title = item["title"]
-        length = len(title)
-        has_tag = any(title.endswith(tag) for tag in allowed_franchise_tags)
-        is_le_52 = (length <= 52)
-        front_chars = title[:32]
-        
-        status = "PASS" if (is_le_52 and has_tag) else "FAIL"
-        if status == "FAIL":
+        check = validate_title_rules(item["title"], allowed_franchise_tags)
+        if check["status"] == "FAIL":
             all_passed = False
-        print(f"[{status}] {item['id']} ({length} chars): '{title}' [Chars 1-32: '{front_chars}']")
+        print(
+            f"[{check['status']}] {item['id']} ({check['length']} chars, subject {check['subject_length']} chars): "
+            f"'{check['title']}' [Subject: '{check['subject']}']"
+        )
         results["manifest_titles"].append({
             "id": item["id"],
-            "title": title,
-            "length": length,
-            "has_franchise_tag": has_tag,
-            "front_loaded_32": front_chars,
-            "status": status
+            **check,
         })
 
     # 2. Check docs/05_launch_wave1_posting_pack.md titles
     print("\nChecking docs/05_launch_wave1_posting_pack.md titles...")
-    pack_text = (REPO_ROOT / "docs" / "05_launch_wave1_posting_pack.md").read_text(encoding="utf-8")
+    pack_path = pathlib.Path(posting_pack_path) if posting_pack_path is not None else (REPO_ROOT / "docs" / "05_launch_wave1_posting_pack.md")
+    pack_text = pack_path.read_text(encoding="utf-8")
     
     matches = re.findall(r'Optimized Title[^\n]*\n\s*`([^`]+)`', pack_text)
+    manifest_titles = [item["title"] for item in manifest]
+    count_ok = (len(matches) > 0) and (len(matches) == len(manifest))
+    parity_ok = count_ok and (matches == manifest_titles)
+    if not count_ok:
+        print(f"[FAIL] Posting pack title count mismatch: found {len(matches)} matches, expected {len(manifest)} (non-empty).")
+        all_passed = False
+    elif not parity_ok:
+        print("[FAIL] Posting pack titles diverge from manifest titles:")
+        for idx, (m_title, p_title) in enumerate(zip(manifest_titles, matches)):
+            if m_title != p_title:
+                print(f"  Index {idx}: manifest={m_title!r} != posting_pack={p_title!r}")
+        all_passed = False
+    else:
+        print(f"[PASS] Posting pack title count and 1:1 manifest parity verified ({len(matches)}/{len(manifest)} titles).")
+
+    results["posting_pack_parity"] = {
+        "matched_count": len(matches),
+        "expected_count": len(manifest),
+        "exact_match": parity_ok,
+        "status": "PASS" if parity_ok else "FAIL",
+    }
+
     for t in matches:
-        length = len(t)
-        has_tag = any(t.endswith(tag) for tag in allowed_franchise_tags)
-        is_le_52 = (length <= 52)
-        status = "PASS" if (is_le_52 and has_tag) else "FAIL"
-        if status == "FAIL":
+        check = validate_title_rules(t, allowed_franchise_tags)
+        if check["status"] == "FAIL":
             all_passed = False
-        print(f"[{status}] ({length} chars): '{t}'")
-        results["posting_pack_titles"].append({
-            "title": t,
-            "length": length,
-            "has_franchise_tag": has_tag,
-            "status": status
-        })
+        print(f"[{check['status']}] ({check['length']} chars, subject {check['subject_length']} chars): '{t}'")
+        results["posting_pack_titles"].append(check)
         
     # 3. Check DEADSTOCK spelling everywhere in active markdown and code
     print("\nChecking for incorrect 'DEAD STOCK' spelling across repo...")

@@ -189,21 +189,21 @@ All 10 Launch Wave 1 video master deliverables were rendered, verified with `ffp
 
 | ID | Franchise | Front-Loaded Title (<52 chars) | Length | MP4 Resolution & FPS | Video Dur | Audio Dur | Sync Delta | Audio Mean / Max | Last Re-Render Time |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`MTV_01`** | `B-Roll & Breds` | `1989 Michael Jordan Uncut Practice \| B-Roll & Breds` | 49 | 1080x1920 @ 59.94p | 43.043s | 43.051s | **8.0 ms** | -18.5 dB / -0.0 dB | Nov 2, 2026 11:10:06 |
-| **`MTV_02`** | `The Tunnel Tape` | `2002 WCF Kobe & Shaq Locker Room \| The Tunnel Tape` | 49 | 1080x1920 @ 59.94p | 44.611s | 44.608s | **3.0 ms** | -18.7 dB / -0.0 dB | Nov 2, 2026 11:13:42 |
-| **`MTV_03`** | `The Raw Feed` | `1990s Terry Bradshaw Studio Blooper \| The Raw Feed` | 50 | 1080x1920 @ 59.94p | 45.145s | 45.132s | **13.1 ms** | -19.2 dB / -0.0 dB | Nov 2, 2026 11:20:32 |
-| **`MTV_04`** | `B-Roll & Breds` | `2000 Air Jordan 11 Mall Stampede \| B-Roll & Breds` | 48 | 1080x1920 @ 59.94p | 44.111s | 44.084s | **26.7 ms** | -18.5 dB / -0.0 dB | Nov 2, 2026 11:23:36 |
-| **`MTV_05`** | `The Tunnel Tape` | `1988 World Series Dodgers Dugout \| The Tunnel Tape` | 49 | 1080x1920 @ 59.94p | 43.076s | 43.085s | **8.6 ms** | -18.9 dB / -0.0 dB | Nov 2, 2026 11:26:10 |
+| **`MTV_01`** | `B-Roll & Breds` | `1989 Michael Jordan Raw Practice \| B-Roll & Breds` | 49 | 1080x1920 @ 59.94p | 43.043s | 43.051s | **8.0 ms** | -18.5 dB / -0.0 dB | Nov 2, 2026 11:10:06 |
+| **`MTV_02`** | `The Tunnel Tape` | `2002 WCF Kobe & Shaq Locker Room \| The Tunnel Tape` | 50 | 1080x1920 @ 59.94p | 44.611s | 44.608s | **3.0 ms** | -18.7 dB / -0.0 dB | Nov 2, 2026 11:13:42 |
+| **`MTV_03`** | `The Raw Feed` | `1990s Terry Bradshaw Studio Tape \| The Raw Feed` | 47 | 1080x1920 @ 59.94p | 45.145s | 45.132s | **13.1 ms** | -19.2 dB / -0.0 dB | Nov 2, 2026 11:20:32 |
+| **`MTV_04`** | `B-Roll & Breds` | `2000 Air Jordan 11 Mall Stampede \| B-Roll & Breds` | 49 | 1080x1920 @ 59.94p | 44.111s | 44.084s | **26.7 ms** | -18.5 dB / -0.0 dB | Nov 2, 2026 11:23:36 |
+| **`MTV_05`** | `The Tunnel Tape` | `1988 World Series Dodgers Dugout \| The Tunnel Tape` | 50 | 1080x1920 @ 59.94p | 43.076s | 43.085s | **8.6 ms** | -18.9 dB / -0.0 dB | Nov 2, 2026 11:26:10 |
 
 ### 6.2 Channel 2: Unaired Case Files (`@UnairedCaseFiles`)
 
 | ID | Franchise | Front-Loaded Title (<52 chars) | Length | MP4 Resolution & FPS | Video Dur | Audio Dur | Sync Delta | Audio Mean / Max |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`UCF_01`** | `Case Files` | `Dorothea Puente 1426 F St Dig \| Case Files` | 42 | 1080x1920 @ 59.94p | 46.113s | 46.113s | **0.27 ms** | -19.6 dB / -0.0 dB |
-| **`UCF_02`** | `Case Files` | `1991 Good Guys Hostage Siege SWAT \| Case Files` | 46 | 1080x1920 @ 59.94p | 45.128s | 45.098s | **30.4 ms** | -19.8 dB / -0.0 dB |
-| **`UCF_03`** | `Case Files` | `2002 Jane Doe Border Operation \| Case Files` | 43 | 1080x1920 @ 59.94p | 47.114s | 47.104s | **9.7 ms** | -20.2 dB / -0.0 dB |
-| **`UCF_04`** | `Case Files` | `1999 Synagogue Arson Wave Standoff \| Case Files` | 47 | 1080x1920 @ 59.94p | 45.112s | 45.112s | **0.27 ms** | -20.0 dB / -0.0 dB |
-| **`UCF_05`** | `Case Files` | `2018 Camp Fire Paradise Drone Flight \| Case Files` | 49 | 1080x1920 @ 59.94p | 48.165s | 48.153s | **11.8 ms** | -20.1 dB / -0.0 dB |
+| **`UCF_02`** | `Case Files` | `1991 Good Guys Hostage SWAT Raid \| Case Files` | 45 | 1080x1920 @ 59.94p | 45.128s | 45.098s | **30.4 ms** | -19.8 dB / -0.0 dB |
+| **`UCF_03`** | `Case Files` | `2002 Jane Doe Forensic Clay Bust \| Case Files` | 45 | 1080x1920 @ 59.94p | 47.114s | 47.104s | **9.7 ms** | -20.2 dB / -0.0 dB |
+| **`UCF_04`** | `Case Files` | `1999 Synagogue Arson Terror Case \| Case Files` | 45 | 1080x1920 @ 59.94p | 45.112s | 45.112s | **0.27 ms** | -20.0 dB / -0.0 dB |
+| **`UCF_05`** | `Case Files` | `2018 Camp Fire Paradise Drone \| Case Files` | 42 | 1080x1920 @ 59.94p | 48.165s | 48.153s | **11.8 ms** | -20.1 dB / -0.0 dB |
 
 ### 6.3 Thumbnail & Vertical Cover Asset Inventory
 

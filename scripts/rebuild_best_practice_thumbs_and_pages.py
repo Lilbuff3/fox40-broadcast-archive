@@ -772,9 +772,9 @@ if __name__ == "__main__":
 
     print("4. Rendering Full YouTube Channel Page Mockups...", flush=True)
     dt_thumbs = [
-        (MTV_DIR / "MTV_01_YT_Thumb_1280x720.jpg", "1989 Michael Jordan Uncut Practice | B-Roll & Breds", "1989 2vuy Master", "3:18"),
+        (MTV_DIR / "MTV_01_YT_Thumb_1280x720.jpg", "1989 Michael Jordan Raw Practice | B-Roll & Breds", "1989 2vuy Master", "3:18"),
         (MTV_DIR / "MTV_02_YT_Thumb_1280x720.jpg", "2002 WCF Kobe & Shaq Locker Room | The Tunnel Tape", "2002 Betacam SP", "4:12"),
-        (MTV_DIR / "MTV_03_YT_Thumb_1280x720.jpg", "1990s Terry Bradshaw Studio Blooper | The Raw Feed", "1995 Studio Master", "2:54"),
+        (MTV_DIR / "MTV_03_YT_Thumb_1280x720.jpg", "1990s Terry Bradshaw Studio Tape | The Raw Feed", "1995 Studio Master", "2:54"),
         (MTV_DIR / "MTV_04_YT_Thumb_1280x720.jpg", "2000 Air Jordan 11 Mall Stampede | B-Roll & Breds", "Foot Locker Tape", "3:40"),
         (MTV_DIR / "MTV_05_YT_Thumb_1280x720.jpg", "1988 World Series Dodgers Dugout | The Tunnel Tape", "Dodger Stadium", "4:05"),
     ]
@@ -800,10 +800,10 @@ if __name__ == "__main__":
 
     ucf_thumbs = [
         (UCF_DIR / "UCF_01_YT_Thumb_1280x720.jpg", "Dorothea Puente 1426 F St Dig | Case Files", "7-Reel Archive", "4:22"),
-        (UCF_DIR / "UCF_02_YT_Thumb_1280x720.jpg", "1991 Good Guys Hostage Siege SWAT | Case Files", "Nighttime Master", "3:48"),
-        (UCF_DIR / "UCF_03_YT_Thumb_1280x720.jpg", "2002 Jane Doe Border Operation | Case Files", "Uncompressed 2vuy", "3:15"),
-        (UCF_DIR / "UCF_04_YT_Thumb_1280x720.jpg", "1999 Synagogue Arson Wave Standoff | Case Files", "June 1999 Master", "3:34"),
-        (UCF_DIR / "UCF_05_YT_Thumb_1280x720.jpg", "2018 Camp Fire Paradise Drone Flight | Case Files", "2.7K Aerial Vault", "4:10"),
+        (UCF_DIR / "UCF_02_YT_Thumb_1280x720.jpg", "1991 Good Guys Hostage SWAT Raid | Case Files", "Nighttime Master", "3:48"),
+        (UCF_DIR / "UCF_03_YT_Thumb_1280x720.jpg", "2002 Jane Doe Forensic Clay Bust | Case Files", "Uncompressed 2vuy", "3:15"),
+        (UCF_DIR / "UCF_04_YT_Thumb_1280x720.jpg", "1999 Synagogue Arson Terror Case | Case Files", "June 1999 Master", "3:34"),
+        (UCF_DIR / "UCF_05_YT_Thumb_1280x720.jpg", "2018 Camp Fire Paradise Drone | Case Files", "2.7K Aerial Vault", "4:10"),
     ]
     ucf_vcs = [
         UCF_DIR / "UCF_01_Vertical_Cover_1080x1920.jpg",
