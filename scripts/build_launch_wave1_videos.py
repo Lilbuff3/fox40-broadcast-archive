@@ -7,9 +7,7 @@ import shutil
 import subprocess
 import sys
 import time
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
-
-import edge_tts
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 GDRIVE_BIN = shutil.which("gdrive") or "gdrive"
 FFMPEG_BIN = shutil.which("ffmpeg") or r"C:\ProgramData\chocolatey\bin\ffmpeg.exe"
@@ -47,10 +45,6 @@ VIDEOS = [
         "thumb_circle": (640, 340, 175),
         "thumb_seg_idx": 0,
         "thumb_offset_sec": 6.0,
-        "thumb_ts": 20.8,
-        "thumb_focus_y": 0.35,
-        "thumb_tc": "TC 02:14:89:23",
-        "thumb_hook": "UNAIRED 1989",
         "thumb_hook_rgb": (255, 228, 0),
         "out_name": "MTV_01_1989_Michael_Jordan_Uncut_Practice_5994fps.mp4",
         "narration": (
@@ -97,10 +91,6 @@ VIDEOS = [
         "thumb_circle": (700, 320, 175),
         "thumb_seg_idx": 0,
         "thumb_offset_sec": 7.5,
-        "thumb_ts": 5.0,
-        "thumb_focus_y": 0.25,
-        "thumb_tc": "TC 05:28:02:08",
-        "thumb_hook": "2002 LOCKERS",
         "thumb_hook_rgb": (255, 228, 0),
         "out_name": "MTV_02_2002_Kobe_Bryant_Shaq_vs_Kings_WCF_5994fps.mp4",
         "narration": (
@@ -152,10 +142,6 @@ VIDEOS = [
         "thumb_circle": (640, 340, 180),
         "thumb_seg_idx": 0,
         "thumb_offset_sec": 12.0,
-        "thumb_ts": 34.0,
-        "thumb_focus_y": 0.28,
-        "thumb_tc": "TC 11:12:95:04",
-        "thumb_hook": "OFF THE AIR",
         "thumb_hook_rgb": (255, 228, 0),
         "out_name": "MTV_03_1990s_FOX_NFL_Sunday_Bradshaw_Howie_Long_5994fps.mp4",
         "narration": (
@@ -207,10 +193,6 @@ VIDEOS = [
         "thumb_circle": (600, 380, 180),
         "thumb_seg_idx": 0,
         "thumb_offset_sec": 5.0,
-        "thumb_ts": 23.0,
-        "thumb_focus_y": 0.45,
-        "thumb_tc": "TC 12:23:00:11",
-        "thumb_hook": "$160 RIOT",
         "thumb_hook_rgb": (255, 228, 0),
         "out_name": "MTV_04_2000_Air_Jordan_XI_XVI_Foot_Locker_Mall_Riot_5994fps.mp4",
         "narration": (
@@ -262,10 +244,6 @@ VIDEOS = [
         "thumb_circle": (620, 360, 175),
         "thumb_seg_idx": 0,
         "thumb_offset_sec": 14.0,
-        "thumb_ts": 11.0,
-        "thumb_focus_y": 0.38,
-        "thumb_tc": "TC 10:15:88:01",
-        "thumb_hook": "1988 TUNNEL",
         "thumb_hook_rgb": (255, 228, 0),
         "out_name": "MTV_05_1988_World_Series_As_Dodgers_and_80s_NFL_Gastineau_5994fps.mp4",
         "narration": (
@@ -313,10 +291,6 @@ VIDEOS = [
         "thumb_circle": (640, 380, 190),
         "thumb_seg_idx": 0,
         "thumb_offset_sec": 6.5,
-        "thumb_ts": 8.0,
-        "thumb_focus_y": 0.45,
-        "thumb_tc": "TC 11:11:88:07",
-        "thumb_hook": "7 BODIES FOUND",
         "thumb_hook_rgb": (255, 220, 0),
         "out_name": "UCF_01_1988_Dorothea_Puente_Trial_3D_Model_Body_Bags_5994fps.mp4",
         "narration": (
@@ -375,10 +349,6 @@ VIDEOS = [
         "thumb_circle": (640, 360, 185),
         "thumb_seg_idx": 1,
         "thumb_offset_sec": 8.0,
-        "thumb_ts": 38.0,
-        "thumb_focus_y": 0.45,
-        "thumb_tc": "TC 04:04:91:21",
-        "thumb_hook": "41 HOSTAGES",
         "thumb_hook_rgb": (255, 220, 0),
         "out_name": "UCF_02_1991_Sacramento_Good_Guys_Hostage_SWAT_Raid_5994fps.mp4",
         "narration": (
@@ -430,10 +400,6 @@ VIDEOS = [
         "thumb_circle": (740, 360, 175),
         "thumb_seg_idx": 2,
         "thumb_offset_sec": 6.0,
-        "thumb_ts": 12.0,
-        "thumb_focus_y": 0.42,
-        "thumb_tc": "TC 01:19:02:14",
-        "thumb_hook": "JANE DOE TAPE",
         "thumb_hook_rgb": (255, 220, 0),
         "out_name": "UCF_03_2002_Jane_Doe_Dumpster_Forensic_Clay_Bust_5994fps.mp4",
         "narration": (
@@ -486,10 +452,6 @@ VIDEOS = [
         "thumb_circle": (640, 350, 185),
         "thumb_seg_idx": 1,
         "thumb_offset_sec": 5.0,
-        "thumb_ts": 24.0,
-        "thumb_focus_y": 0.42,
-        "thumb_tc": "TC 06:18:99:03",
-        "thumb_hook": "3 ARSON FIRES",
         "thumb_hook_rgb": (255, 220, 0),
         "out_name": "UCF_04_1999_Sacramento_Synagogue_Arson_Terror_Case_5994fps.mp4",
         "narration": (
@@ -549,10 +511,6 @@ VIDEOS = [
         "thumb_circle": (640, 350, 185),
         "thumb_seg_idx": 2,
         "thumb_offset_sec": 5.5,
-        "thumb_ts": 28.5,
-        "thumb_focus_y": 0.48,
-        "thumb_tc": "TC 07:28:18:10",
-        "thumb_hook": "DC-10 DROP",
         "thumb_hook_rgb": (255, 220, 0),
         "out_name": "UCF_05_California_Megafire_Carr_Inferno_DC10_Drop_Paradise_Drone_5994fps.mp4",
         "narration": (
@@ -927,9 +885,9 @@ def apply_vcr_osd_and_corner_hook(canvas, tc_str, hook_text, hook_rgb=(255, 228,
     return base.convert("RGB")
 
 
-def generate_thumbnails(vid_spec, final_short_path, yt_thumb_path, vert_cover_path):
-    ts = vid_spec.get("thumb_ts", vid_spec.get("thumb_offset_sec", 5.0))
-    fy = vid_spec.get("thumb_focus_y", 0.38)
+def generate_thumbnails(vid_spec, final_short_path, yt_thumb_path, vert_cover_path, raw_cover=False):
+    ts = vid_spec.get("yt_ts", vid_spec.get("thumb_ts", vid_spec.get("thumb_offset_sec", 5.0)))
+    fy = vid_spec.get("yt_fy", vid_spec.get("thumb_focus_y", 0.38))
     tc = vid_spec.get("thumb_tc", "TC 00:00:00:00")
     hook = vid_spec.get("thumb_hook", vid_spec.get("thumb_hook_main", "UNAIRED"))
     hook_rgb = vid_spec.get("thumb_hook_rgb", (255, 228, 0) if vid_spec["brand"] == "Deadstock Tapes" else (255, 220, 0))
@@ -944,27 +902,38 @@ def generate_thumbnails(vid_spec, final_short_path, yt_thumb_path, vert_cover_pa
     shutil.copy2(yt_thumb_path, repo_thumb_dir / yt_thumb_path.name)
 
     # 2. Extract 1080x1920 Vertical Cover directly from rendered Short at t=2.0s
-    cmd2 = [
-        FFMPEG_BIN, "-y", "-hide_banner", "-loglevel", "error",
-        "-ss", "2.0", "-i", str(final_short_path),
-        "-frames:v", "1", "-q:v", "2",
-        str(vert_cover_path),
-    ]
-    run_cmd(cmd2, f"Extracting 1080x1920 Vertical Cover for {vid_spec['id']}")
-    shutil.copy2(vert_cover_path, repo_thumb_dir / vert_cover_path.name)
+    # Guarded behind --raw-cover so custom vertical covers in assets/thumbnails/ are preserved by default.
+    repo_vert_cover = repo_thumb_dir / vert_cover_path.name
+    if raw_cover:
+        cmd2 = [
+            FFMPEG_BIN, "-y", "-hide_banner", "-loglevel", "error",
+            "-ss", "2.0", "-i", str(final_short_path),
+            "-frames:v", "1", "-q:v", "2",
+            str(vert_cover_path),
+        ]
+        run_cmd(cmd2, f"Extracting 1080x1920 Vertical Cover for {vid_spec['id']}")
+        shutil.copy2(vert_cover_path, repo_vert_cover)
+    elif repo_vert_cover.exists():
+        print(f"  [+] Preserving existing custom vertical cover: {repo_vert_cover.name} (pass --raw-cover to overwrite)", flush=True)
+    else:
+        print(f"  [i] Skipping raw t=2.0s vertical cover extraction for {vid_spec['id']} (pass --raw-cover to extract)", flush=True)
 
 
-def load_manifest_titles():
+def load_manifest_entries():
     manifest_p = REPO_ROOT / "catalog" / "launch_wave1_manifest.json"
-    titles = {}
+    entries = {}
     if manifest_p.exists():
         try:
             data = json.loads(manifest_p.read_text(encoding="utf-8"))
             for item in data:
-                titles[item["id"]] = item.get("title", "")
+                entries[item["id"]] = item
         except Exception:
             pass
-    return titles
+    return entries
+
+
+def load_manifest_titles():
+    return {vid_id: item.get("title", "") for vid_id, item in load_manifest_entries().items()}
 
 
 def main():
@@ -972,12 +941,14 @@ def main():
     parser = argparse.ArgumentParser(description="FOX40 Broadcast Archive - Wave 1 Video & Thumbnail Pipeline")
     parser.add_argument("--force", action="store_true", help="Force re-rendering even if output exists")
     parser.add_argument("--thumbs-only", action="store_true", help="Regenerate only thumbnails and vertical covers")
+    parser.add_argument("--raw-cover", action="store_true", help="Extract raw t=2.0s vertical cover from rendered Short (overwrites existing custom covers)")
     parser.add_argument("--video", type=str, default=None, help="Process single video ID or comma-separated list (e.g. MTV_01 or MTV_01,MTV_02)")
     parser.add_argument("--channel", type=str, default=None, help="Filter by channel: 1, 2, 'deadstock', or 'casefiles'")
     args = parser.parse_args()
 
     t_start = time.time()
-    canonical_titles = load_manifest_titles()
+    manifest_entries = load_manifest_entries()
+    canonical_titles = {vid_id: item.get("title", "") for vid_id, item in manifest_entries.items()}
 
     video_filter = None
     if args.video:
@@ -1018,6 +989,15 @@ def main():
 
     for idx, vid in enumerate(target_videos, 1):
         vid_id = vid["id"]
+        m_cfg = manifest_entries.get(vid_id, {})
+        vid = {
+            **vid,
+            "thumb_tc": m_cfg.get("thumb_tc", "TC 00:00:00:00"),
+            "thumb_hook": m_cfg.get("thumb_hook", vid.get("thumb_hook_main", "UNAIRED")),
+            "yt_ts": m_cfg.get("yt_ts", vid.get("thumb_offset_sec", 5.0)),
+            "yt_fy": m_cfg.get("yt_fy", 0.38),
+            "vc_ts": m_cfg.get("vc_ts", m_cfg.get("yt_ts", 5.0)),
+        }
         print(f"\n==================================================================", flush=True)
         print(f"[{idx}/{len(target_videos)}] PROCESSING {vid_id}: {vid['out_name']}", flush=True)
         print(f"==================================================================", flush=True)
@@ -1032,16 +1012,31 @@ def main():
 
         title = canonical_titles.get(vid_id, f"{vid['header_title']} | {vid['badge_text'].split('|')[-1].strip()}")
 
+        def build_manifest_record():
+            return {
+                **manifest_dict.get(vid_id, {}),
+                "id": vid_id,
+                "title": title,
+                "mp4": str(out_mp4),
+                "yt_thumb": str(yt_thumb),
+                "vert_cover": str(vert_cover),
+                "thumb_tc": vid["thumb_tc"],
+                "thumb_hook": vid["thumb_hook"],
+                "yt_ts": vid["yt_ts"],
+                "yt_fy": vid["yt_fy"],
+                "vc_ts": vid["vc_ts"],
+            }
+
         if args.thumbs_only:
             if out_mp4.exists():
-                generate_thumbnails(vid, out_mp4, yt_thumb, vert_cover)
+                generate_thumbnails(vid, out_mp4, yt_thumb, vert_cover, raw_cover=args.raw_cover)
                 print(f"  [+] Regenerated v3 thumbnails for {vid_id}", flush=True)
-            manifest_dict[vid_id] = {"id": vid_id, "title": title, "mp4": str(out_mp4), "yt_thumb": str(yt_thumb), "vert_cover": str(vert_cover)}
+            manifest_dict[vid_id] = build_manifest_record()
             continue
 
         if not args.force and out_mp4.exists() and out_mp4.stat().st_size > 1_000_000 and yt_thumb.exists():
             print(f"  [+] {out_mp4.name} already built ({out_mp4.stat().st_size / 1e6:.1f} MB), skipping render.", flush=True)
-            manifest_dict[vid_id] = {"id": vid_id, "title": title, "mp4": str(out_mp4), "yt_thumb": str(yt_thumb), "vert_cover": str(vert_cover)}
+            manifest_dict[vid_id] = build_manifest_record()
             continue
 
         if args.force:
@@ -1088,10 +1083,10 @@ def main():
         render_final_short(vid, concat_mp4, vo_mp3, vo_ass, out_mp4)
 
         # 5. Generate YouTube 1280x720 Thumbnail & 1080x1920 Vertical Cover
-        generate_thumbnails(vid, out_mp4, yt_thumb, vert_cover)
+        generate_thumbnails(vid, out_mp4, yt_thumb, vert_cover, raw_cover=args.raw_cover)
 
         print(f"  [SUCCESS] {out_mp4.name} ({out_mp4.stat().st_size / 1e6:.2f} MB) + Thumbnails ready!", flush=True)
-        manifest_dict[vid_id] = {"id": vid_id, "title": title, "mp4": str(out_mp4), "yt_thumb": str(yt_thumb), "vert_cover": str(vert_cover)}
+        manifest_dict[vid_id] = build_manifest_record()
 
     final_manifest = [manifest_dict[v["id"]] for v in VIDEOS if v["id"] in manifest_dict]
     manifest_json = json.dumps(final_manifest, indent=2) + "\n"
