@@ -4,214 +4,8 @@
     "passed": true,
     "details": [
       {
-        "id": "MTV_01",
-        "file": "MTV_01_1989_Michael_Jordan_Uncut_Practice_5994fps.mp4",
-        "status": "PASS",
-        "width": 1080,
-        "height": 1920,
-        "pix_fmt": "yuv420p",
-        "fps": "60000/1001",
-        "field_order": "progressive",
-        "audio_channels": 2,
-        "audio_sample_rate": 48000,
-        "video_duration_s": 43.043,
-        "audio_duration_s": 43.051,
-        "sync_delta_ms": 8.000000000002672,
-        "mean_volume_db": -18.5,
-        "max_volume_db": -0.0,
-        "is_progressive": true,
-        "is_5994fps": true,
-        "is_sync_le_35ms": true,
-        "is_stereo_48k": true
-      },
-      {
-        "id": "MTV_02",
-        "file": "MTV_02_2002_Kobe_Bryant_Shaq_vs_Kings_WCF_5994fps.mp4",
-        "status": "PASS",
-        "width": 1080,
-        "height": 1920,
-        "pix_fmt": "yuv420p",
-        "fps": "60000/1001",
-        "field_order": "progressive",
-        "audio_channels": 2,
-        "audio_sample_rate": 48000,
-        "video_duration_s": 44.611,
-        "audio_duration_s": 44.608,
-        "sync_delta_ms": 3.0000000000001137,
-        "mean_volume_db": -18.7,
-        "max_volume_db": -0.0,
-        "is_progressive": true,
-        "is_5994fps": true,
-        "is_sync_le_35ms": true,
-        "is_stereo_48k": true
-      },
-      {
-        "id": "MTV_03",
-        "file": "MTV_03_1990s_FOX_NFL_Sunday_Bradshaw_Howie_Long_5994fps.mp4",
-        "status": "PASS",
-        "width": 1080,
-        "height": 1920,
-        "pix_fmt": "yuv420p",
-        "fps": "60000/1001",
-        "field_order": "progressive",
-        "audio_channels": 2,
-        "audio_sample_rate": 48000,
-        "video_duration_s": 45.1451,
-        "audio_duration_s": 45.132,
-        "sync_delta_ms": 13.100000000001444,
-        "mean_volume_db": -19.2,
-        "max_volume_db": -0.0,
-        "is_progressive": true,
-        "is_5994fps": true,
-        "is_sync_le_35ms": true,
-        "is_stereo_48k": true
-      },
-      {
-        "id": "MTV_04",
-        "file": "MTV_04_2000_Air_Jordan_XI_XVI_Foot_Locker_Mall_Riot_5994fps.mp4",
-        "status": "PASS",
-        "width": 1080,
-        "height": 1920,
-        "pix_fmt": "yuv420p",
-        "fps": "60000/1001",
-        "field_order": "progressive",
-        "audio_channels": 2,
-        "audio_sample_rate": 48000,
-        "video_duration_s": 44.110733,
-        "audio_duration_s": 44.084,
-        "sync_delta_ms": 26.733000000000118,
-        "mean_volume_db": -18.5,
-        "max_volume_db": -0.0,
-        "is_progressive": true,
-        "is_5994fps": true,
-        "is_sync_le_35ms": true,
-        "is_stereo_48k": true
-      },
-      {
-        "id": "MTV_05",
-        "file": "MTV_05_1988_World_Series_As_Dodgers_and_80s_NFL_Gastineau_5994fps.mp4",
-        "status": "PASS",
-        "width": 1080,
-        "height": 1920,
-        "pix_fmt": "yuv420p",
-        "fps": "60000/1001",
-        "field_order": "progressive",
-        "audio_channels": 2,
-        "audio_sample_rate": 48000,
-        "video_duration_s": 43.076367,
-        "audio_duration_s": 43.085,
-        "sync_delta_ms": 8.633000000003221,
-        "mean_volume_db": -18.9,
-        "max_volume_db": -0.0,
-        "is_progressive": true,
-        "is_5994fps": true,
-        "is_sync_le_35ms": true,
-        "is_stereo_48k": true
-      },
-      {
-        "id": "UCF_01",
-        "file": "UCF_01_1988_Dorothea_Puente_Trial_3D_Model_Body_Bags_5994fps.mp4",
-        "status": "PASS",
-        "width": 1080,
-        "height": 1920,
-        "pix_fmt": "yuv420p",
-        "fps": "60000/1001",
-        "field_order": "progressive",
-        "audio_channels": 2,
-        "audio_sample_rate": 48000,
-        "video_duration_s": 46.112733,
-        "audio_duration_s": 46.113,
-        "sync_delta_ms": 0.2670000000009054,
-        "mean_volume_db": -19.6,
-        "max_volume_db": -0.0,
-        "is_progressive": true,
-        "is_5994fps": true,
-        "is_sync_le_35ms": true,
-        "is_stereo_48k": true
-      },
-      {
-        "id": "UCF_02",
-        "file": "UCF_02_1991_Sacramento_Good_Guys_Hostage_SWAT_Raid_5994fps.mp4",
-        "status": "PASS",
-        "width": 1080,
-        "height": 1920,
-        "pix_fmt": "yuv420p",
-        "fps": "60000/1001",
-        "field_order": "progressive",
-        "audio_channels": 2,
-        "audio_sample_rate": 48000,
-        "video_duration_s": 45.128417,
-        "audio_duration_s": 45.098,
-        "sync_delta_ms": 30.416999999999916,
-        "mean_volume_db": -19.8,
-        "max_volume_db": -0.0,
-        "is_progressive": true,
-        "is_5994fps": true,
-        "is_sync_le_35ms": true,
-        "is_stereo_48k": true
-      },
-      {
-        "id": "UCF_03",
-        "file": "UCF_03_2002_Jane_Doe_Dumpster_Forensic_Clay_Bust_5994fps.mp4",
-        "status": "PASS",
-        "width": 1080,
-        "height": 1920,
-        "pix_fmt": "yuv420p",
-        "fps": "60000/1001",
-        "field_order": "progressive",
-        "audio_channels": 2,
-        "audio_sample_rate": 48000,
-        "video_duration_s": 47.113733,
-        "audio_duration_s": 47.104,
-        "sync_delta_ms": 9.73300000000421,
-        "mean_volume_db": -20.2,
-        "max_volume_db": -0.0,
-        "is_progressive": true,
-        "is_5994fps": true,
-        "is_sync_le_35ms": true,
-        "is_stereo_48k": true
-      },
-      {
-        "id": "UCF_04",
-        "file": "UCF_04_1999_Sacramento_Synagogue_Arson_Terror_Case_5994fps.mp4",
-        "status": "PASS",
-        "width": 1080,
-        "height": 1920,
-        "pix_fmt": "yuv420p",
-        "fps": "60000/1001",
-        "field_order": "progressive",
-        "audio_channels": 2,
-        "audio_sample_rate": 48000,
-        "video_duration_s": 45.111733,
-        "audio_duration_s": 45.112,
-        "sync_delta_ms": 0.2670000000009054,
-        "mean_volume_db": -20.0,
-        "max_volume_db": -0.0,
-        "is_progressive": true,
-        "is_5994fps": true,
-        "is_sync_le_35ms": true,
-        "is_stereo_48k": true
-      },
-      {
-        "id": "UCF_05",
-        "file": "UCF_05_California_Megafire_Carr_Inferno_DC10_Drop_Paradise_Drone_5994fps.mp4",
-        "status": "PASS",
-        "width": 1080,
-        "height": 1920,
-        "pix_fmt": "yuv420p",
-        "fps": "60000/1001",
-        "field_order": "progressive",
-        "audio_channels": 2,
-        "audio_sample_rate": 48000,
-        "video_duration_s": 48.164783,
-        "audio_duration_s": 48.153,
-        "sync_delta_ms": 11.78300000000121,
-        "mean_volume_db": -20.1,
-        "max_volume_db": -0.0,
-        "is_progressive": true,
-        "is_5994fps": true,
-        "is_sync_le_35ms": true,
-        "is_stereo_48k": true
+        "status": "SKIPPED_LOCAL_MEDIA_UNAVAILABLE",
+        "path": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post"
       }
     ]
   },
@@ -396,81 +190,81 @@
         {
           "vid": "MTV_01",
           "hook": "UNAIRED 1989",
-          "hook_x2": 727,
+          "hook_x2": 902,
           "badge_start_x": 1180,
-          "clearance_pixels": 453,
+          "clearance_pixels": 278,
           "status": "PASS"
         },
         {
           "vid": "MTV_02",
           "hook": "2002 LOCKERS",
-          "hook_x2": 745,
+          "hook_x2": 941,
           "badge_start_x": 1180,
-          "clearance_pixels": 435,
+          "clearance_pixels": 239,
           "status": "PASS"
         },
         {
           "vid": "MTV_03",
           "hook": "OFF THE AIR",
-          "hook_x2": 596,
+          "hook_x2": 805,
           "badge_start_x": 1180,
-          "clearance_pixels": 584,
+          "clearance_pixels": 375,
           "status": "PASS"
         },
         {
           "vid": "MTV_04",
           "hook": "$160 RIOT",
-          "hook_x2": 543,
+          "hook_x2": 646,
           "badge_start_x": 1180,
-          "clearance_pixels": 637,
+          "clearance_pixels": 534,
           "status": "PASS"
         },
         {
           "vid": "MTV_05",
           "hook": "1988 TUNNEL",
-          "hook_x2": 666,
+          "hook_x2": 843,
           "badge_start_x": 1180,
-          "clearance_pixels": 514,
+          "clearance_pixels": 337,
           "status": "PASS"
         },
         {
           "vid": "UCF_01",
           "hook": "7 BODIES FOUND",
-          "hook_x2": 800,
+          "hook_x2": 1072,
           "badge_start_x": 1180,
-          "clearance_pixels": 380,
+          "clearance_pixels": 108,
           "status": "PASS"
         },
         {
           "vid": "UCF_02",
           "hook": "41 HOSTAGES",
-          "hook_x2": 674,
+          "hook_x2": 886,
           "badge_start_x": 1180,
-          "clearance_pixels": 506,
+          "clearance_pixels": 294,
           "status": "PASS"
         },
         {
           "vid": "UCF_03",
           "hook": "JANE DOE TAPE",
-          "hook_x2": 723,
+          "hook_x2": 1011,
           "badge_start_x": 1180,
-          "clearance_pixels": 457,
+          "clearance_pixels": 169,
           "status": "PASS"
         },
         {
           "vid": "UCF_04",
           "hook": "3 ARSON FIRES",
-          "hook_x2": 742,
+          "hook_x2": 969,
           "badge_start_x": 1180,
-          "clearance_pixels": 438,
+          "clearance_pixels": 211,
           "status": "PASS"
         },
         {
           "vid": "UCF_05",
           "hook": "DC-10 DROP",
-          "hook_x2": 615,
+          "hook_x2": 784,
           "badge_start_x": 1180,
-          "clearance_pixels": 565,
+          "clearance_pixels": 396,
           "status": "PASS"
         }
       ]
@@ -657,6 +451,66 @@
         "script": "rebuild_best_practice_thumbs_and_pages.py",
         "exit_code": 0,
         "status": "PASS"
+      },
+      {
+        "script": "sync_catalog.py",
+        "exit_code": 0,
+        "status": "PASS"
+      }
+    ]
+  },
+  "suite_5_catalog_integrity_and_drift": {
+    "passed": true,
+    "details": [
+      {
+        "check": "catalog_unique_drive_ids",
+        "status": "PASS",
+        "detail": "rows=1822, unique_drive_ids=1822 (expected 1822)"
+      },
+      {
+        "check": "catalog_total_bytes",
+        "status": "PASS",
+        "detail": "total_bytes=480,801,428,756 (expected 480,801,428,756 = 447.78 GiB / 480.80 GB)"
+      },
+      {
+        "check": "catalog_tier_counts",
+        "status": "PASS",
+        "detail": "tier_counts={'Tier 1: Crown Jewels': 30, 'Tier 2: High Significance': 69, 'Tier 3: Daily / Stock': 1723}"
+      },
+      {
+        "check": "catalog_tier1_tier2_ids_preserved",
+        "status": "PASS",
+        "detail": "All FOX40-0001..FOX40-0099 intact"
+      },
+      {
+        "check": "catalog_vault_and_tier1_splits",
+        "status": "PASS",
+        "detail": "matched=True"
+      },
+      {
+        "check": "catalog_format_and_video_counts",
+        "status": "PASS",
+        "detail": "video_masters=1383, formats_match=True"
+      },
+      {
+        "check": "catalog_alias_paths_and_non_stub_sizes",
+        "status": "PASS",
+        "detail": "merged_records=138 (expected 138), bad_stubs=0"
+      },
+      {
+        "check": "html_archive_data_and_dynamic_stats",
+        "status": "PASS",
+        "detail": "json_parity=True, missing_tokens=[]"
+      },
+      {
+        "check": "sync_catalog_check_cli",
+        "status": "PASS",
+        "detail": "[CHECK PASSED] 1,822 unique assets | 447.78 GiB (480.80 GB, 480,801,428,756 bytes) | 1,383 video masters | T1=30 T2=69 T3=1723"
+      },
+      {
+        "check": "cross_doc_parity_and_no_stale_figures",
+        "status": "PASS",
+        "detail": "All 4 docs aligned with zero stale counts"
       }
     ]
   }

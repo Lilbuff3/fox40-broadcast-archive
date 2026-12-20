@@ -3,7 +3,7 @@
 **Document ID**: `DOC-FOX40-M2-ARCHIVE-ORGANIZATION-CATALOG`  
 **Version**: 1.0.0 (Definitive Architecture Release)  
 **Author**: Worker M2 Catalog (`worker_m2_catalog`)  
-**Archival Scope**: 1,981 deduplicated usable assets (1,498 broadcast video masters, 471.21 GB total / 469.79 GB video, ~32.4 hours)  
+**Archival Scope**: 1,822 deduplicated usable assets (1,383 broadcast video masters, 447.78 GiB / 480.80 GB total, 444.34 GiB / 477.10 GB video, ~32.4 hours)  
 **Cloud Ingest Root**: `FOX40_Broadcast_Archive` (Google Drive ID: `16t_0OJihi6rkjzU24bkoj2WSsgphIVCx`)  
 **Physical Source Workstation Master**: 3 TB Enterprise Media Drive (`EDIT 06 MEDIA`)  
 **Date of Release**: November 2, 2026  
@@ -18,18 +18,20 @@ This document establishes the definitive structural reorganization, editorial ta
 2. **Editorial Accessibility & Market Utility**: Commercial licensing clients, documentary producers, retro sports creators, and digital video editors require instant, taxonomy-driven discovery across specific historical themes, celebrity figures, and significance tiers without wading through thousands of routine daily news clips.
 
 ### 1.2 Key Archive Metrics
+<!-- CATALOG_SYNC:START:KEY_METRICS_TABLE -->
 | Archival Metric | Ingest Baseline | Curated Production Scope | Notes |
 | :--- | ---: | ---: | :--- |
-| **Total Physical Files on Disk** | 258,544 files | 1,981 unique usable files | Culled 244,234 transient FCPX cache files (`NEWS MEDIA CASHE`, 2.23 TB) |
-| **Total Storage Footprint** | 2,771.56 GiB | 471.21 GB (469.79 GB Video) | 100% deduplicated and verified across Google Drive |
-| **Broadcast Video Masters** | Opaque / Mixed | **1,498 broadcast masters** | Standard D1 486i NTSC, 1080i HD, and 4K aerial drone footage |
+| **Total Physical Files on Disk** | 258,544 files | 1,822 unique usable files | Culled 244,234 transient FCPX cache files (`NEWS MEDIA CASHE`) and 159 duplicate catalog rows |
+| **Total Storage Footprint** | 2,771.56 GiB | **447.78 GiB (480.80 GB)** | `480,801,428,756` bytes total; video masters: 444.34 GiB (477.10 GB) |
+| **Broadcast Video Masters** | Opaque / Mixed | **1,383 broadcast masters** | Standard D1 486i NTSC, 1080i HD, Apple ProRes 422, and 4K aerial drone footage |
 | **Total Video Run Time** | Uncataloged | **~32.4 cumulative hours** | Spanning 1988 to 2020 Northern California and national events |
 | **Tier 1: Crown Jewel Assets** | 0 cataloged | **30 top-priority masters** | Dorothea Puente (7 reels), Jordan 1989, Dugard discovery, Camp Fire (7 reels), etc. |
 | **Tier 2: High Significance Assets** | 0 cataloged | **69 secondary masters** | Political retrospectives, blooper reels, anniversary specials, murder trials |
-| **Tier 3: Daily Broadcast / Stock** | 1,188 mixed | **1,882 reference assets** | Daily news packages, regional B-roll feeds, graphics, and music beds |
-| **Uncompressed 8-Bit YUV SDI Masters** | 0 identified | **6 pristine reels** | 168 Mbps `2vuy` raw deck captures (Jordan, Dugard, Motta/Reynolds Kings) |
-| **Apple ProRes 422 Broadcast Masters** | 0 identified | **55 10-bit master reels** | High-fidelity mezzanine archival transfers from 1-inch and Betacam SP decks |
-| **Google Drive Index Coverage** | Partial / Heuristic | **100.0% (1,981 / 1,981 files)** | Every single asset indexed with verified direct playback view link |
+| **Tier 3: Daily Broadcast / Stock** | 1,121 mixed | **1,723 reference assets** | Daily news packages, regional B-roll feeds, graphics, and music beds |
+| **Uncompressed 8-Bit YUV SDI Masters** | 0 identified | **8 pristine reels** | 168 Mbps `2vuy` raw deck captures (Jordan, Dugard, Motta/Reynolds Kings, cold cases) |
+| **Apple ProRes 422 Broadcast Masters** | 0 identified | **75 master reels** | High-fidelity mezzanine archival transfers from 1-inch and Betacam SP decks |
+| **Google Drive Index Coverage** | Partial / Heuristic | **100.0% (1,822 / 1,822 files)** | Every single unique `drive_id` indexed with verified direct playback view link |
+<!-- CATALOG_SYNC:END:KEY_METRICS_TABLE -->
 
 ---
 
@@ -38,20 +40,22 @@ This document establishes the definitive structural reorganization, editorial ta
 ### 2.1 The 7 Google Drive Physical Ingest Folders
 The physical workstation drive (`EDIT 06 MEDIA`) was initially ingested into Google Drive root container `FOX40_Broadcast_Archive` (`16t_0OJihi6rkjzU24bkoj2WSsgphIVCx`) across seven top-level directories:
 
-| Folder Name | Google Drive Folder ID | Item Count | Total Size | Primary Content Description |
+<!-- CATALOG_SYNC:START:PHYSICAL_INGEST_TABLE_7 -->
+| Folder Name | Google Drive Folder ID | Item Count | Total Size (GiB / GB) | Primary Content Description |
 | :--- | :--- | ---: | ---: | :--- |
-| `01_Documents_and_Scripts` | `1e60-kqb1vHWhSHEwmAqQOmCItiYhkwXM` | 5 | 85.68 MB | Station brand styleguides (InDesign/PDF), City Council presentation slide decks |
-| `02_Graphics_and_Photos` | `1KLq_bL4hCNykDEhFEM3zG962vOxLyWCP` | 359 | 1.13 GB | On-air bugs, lower thirds, topical templates, and Sacramento Zoo high-res photo archive (150+ JPEGs) |
-| `03_Audio_and_Music` | `15U6_kIJ-xfGUrkEjKvwMKbJaPiZWvzWt` | 38 | 102.83 MB | Stephen Arnold Music station sonic branding, news opens, whooshes, and chimes (48kHz WAV/AIFF) |
-| `04_Project_Files` | `1reHoiMRGzf3QItKmml96fPDwtkjePPFq` | 81 | 8.57 MB | Final Cut Pro (`.fcp`), Premiere Pro (`.prproj`), and Motion (`.motn`) editing timelines |
-| `05_Videos_Promos_and_Graphics` | `1jqEQ8Z16NlgiItvXP6occ_oP_ugj2uc8` | 272 | 112.18 GB | Station opens, endplates, topical donuts, plus major news packages (Robinson Homicide, 1994 Northridge Quake) |
-| `06_Videos_Bloopers_and_Specials` | `1jA7TXGdzI9D5xYhW3hVEFX10vwi8d-bu` | 39 | 33.79 GB | Dorothea Puente 7-reel vault, Bloopers 1-3, Feinstein, Curtis Dean Anderson, Kings 2002 |
-| `07_Videos_News_and_Stories` | `1CrrSV9HIX34aqE20x579swGSsGEzlsSL` | 1,188 | 323.83 GB | Mystery reels (Untitled 02-14), Camp Fire 4K drone flights, daily 2018-2020 news masters |
-| **Total Physical Cloud Ingest** | **Root: `16t_0OJihi6rkjzU24bkoj2WSsgphIVCx`** | **1,982** | **471.21 GB** | **Complete Deduplicated Ingest Footprint** |
+| `01_Documents_and_Scripts` | `1e60-kqb1vHWhSHEwmAqQOmCItiYhkwXM` | 5 | 85.68 MiB / 89.85 MB | Station brand styleguides (InDesign/PDF), City Council presentations |
+| `02_Graphics_and_Photos` | `1KLq_bL4hCNykDEhFEM3zG962vOxLyWCP` | 341 | 1.13 GiB / 1.21 GB | Channel bugs, lower thirds, topical templates, Sacramento Zoo photo archive |
+| `03_Audio_and_Music` | `15U6_kIJ-xfGUrkEjKvwMKbJaPiZWvzWt` | 24 | 71.28 MiB / 74.74 MB | Stephen Arnold Music station sonic branding, news opens, stingers (48kHz WAV) |
+| `04_Project_Files` | `1reHoiMRGzf3QItKmml96fPDwtkjePPFq` | 68 | 7.46 MiB / 7.82 MB | Final Cut Pro (`.fcp`), Premiere Pro (`.prproj`), Motion (`.motn`) editing files |
+| `05_Videos_Promos_and_Graphics` | `1jqEQ8Z16NlgiItvXP6occ_oP_ugj2uc8` | 224 | 88.60 GiB / 95.13 GB | Station promo opens, topical donuts, 1994 Northridge Quake news packages |
+| `06_Videos_Bloopers_and_Specials` | `1jA7TXGdzI9D5xYhW3hVEFX10vwi8d-bu` | 39 | 52.88 GiB / 56.78 GB | Dorothea Puente 7-reel vault, Bloopers 1–3, 50th Anniversary Specials 2–7 |
+| `07_Videos_News_and_Stories` | `1CrrSV9HIX34aqE20x579swGSsGEzlsSL` | 1,121 | 305.02 GiB / 327.51 GB | Mystery reels (`Untitled 02–14`), Camp Fire 4K drones, daily news packages |
+| **Total Physical Cloud Ingest** | **Root: `16t_0OJihi6rkjzU24bkoj2WSsgphIVCx`** | **1,822** | **447.78 GiB / 480.80 GB** | **Complete Deduplicated Cataloged Ingest Footprint** |
+<!-- CATALOG_SYNC:END:PHYSICAL_INGEST_TABLE_7 -->
 
 ### 2.2 Critical Limitations of the Ingest Layout
 While the ingestion successfully preserved the entire physical drive footprint in the cloud, audit and forensic evaluation identified severe operational limitations:
-1. **The Monolithic Ingestion Bottleneck in `07_Videos_News_and_Stories`**: Holding 1,188 files (323.83 GB), folder `07` lumps priceless uncompressed 1989 Michael Jordan courtside footage and the 2009 Jaycee Dugard discovery interview into the same flat directory as transient 2020 weather teases, traffic B-roll, and 100-byte alias pointers.
+1. **The Monolithic Ingestion Bottleneck in `07_Videos_News_and_Stories`**: Holding 1,121 deduplicated files (305.02 GiB / 327.51 GB), folder `07` lumps priceless uncompressed 1989 Michael Jordan courtside footage and the 2009 Jaycee Dugard discovery interview into the same flat directory as transient 2020 weather teases, traffic B-roll, and 100-byte alias pointers.
 2. **Arbitrary Folder Splitting**: High-value historical content was arbitrarily divided among folders `05`, `06`, and `07`. For example, `05` contains the 1994 Northridge Earthquake master and Robinson Homicide package; `06` contains the 1988 Dorothea Puente murder excavation reels; and `07` contains the 2005 Mario Garcia murder trial and 2018 Camp Fire drone flights. A licensing client searching for "True Crime" would have to search across three separate folders.
 3. **Opaque and Cryptic Machine Filenames**: The seven most valuable uncompressed and ProRes reels on the drive were titled `FOR_AMY_2__Untitled_02_7037715.mov`, `Untitled_04`, `Untitled_06`, etc. Without technical stream inspection and visual keyframe analysis, these assets appeared to be discarded test renders.
 
@@ -86,27 +90,56 @@ To solve the discoverability crisis without jeopardizing existing cloud storage 
    ├── 📁 Vault_04_California_and_National_Politics/   [Schwarzenegger, Wilson, Davis, Buttigieg]
    ├── 📁 Vault_05_Station_History_Bloopers_and_Retro/ [Bloopers 1-3, Anniversary 2-7, Promos]
    ├── 📁 Vault_06_Scenic_Stock_and_B_Roll/           [Skyline, Tower Bridge, Sac Zoo Archive]
-   ├── 📁 Vault_07_Daily_Broadcast_News_Archive/       [1,500+ Local News Packages 2018-2020]
+   ├── 📁 Vault_07_Daily_Broadcast_News_Archive/       [1,052 Local News Packages 2018-2020]
    └── 📁 Vault_00_Production_Elements_and_Projects/   [Styleguides, Graphics, Audio, FCPX]
 ═════════════════════════════════════════════════════════════════════════════════════════
 ```
 
 ### 3.2 Key Advantages of the Dual-Layer Model
-1. **Zero Data Movement Risk**: Not a single byte of video data is moved, renamed, or deleted in the underlying Google Drive storage. All 1,981 Google Drive file IDs remain permanently valid.
+1. **Zero Data Movement Risk**: Not a single byte of video data is moved, renamed, or deleted in the underlying Google Drive storage. All 1,822 unique Google Drive file IDs remain permanently valid.
 2. **Zero Storage Cost Overhead**: The curated vaults do not duplicate multi-gigabyte media files. In Google Drive, curated folders utilize native **Google Drive Shortcuts** pointing to the canonical files in folders `01`–`07`. In the software catalog (`master_catalog.json` and `MASTER_CATALOG.html`), the organization is established through metadata tagging.
-3. **Rapid Commercial Deployment**: External licensing clients, broadcast documentary researchers, and social media producers can be provided restricted access to specific Curated Editorial Vaults without exposing the entire 471 GB raw ingest dump.
+3. **Rapid Commercial Deployment**: External licensing clients, broadcast documentary researchers, and social media producers can be provided restricted access to specific Curated Editorial Vaults without exposing the entire 447.78 GiB (480.80 GB) raw ingest dump.
 
 ---
 
-## 4. Complete Directory Specifications for the 7 Curated Editorial Vaults
+## 4. Complete Directory Specifications for the 8 Curated Editorial Vaults
 
-Below are the detailed operational specifications for each of the curated vaults:
+Below is the canonical vault and format summary generated directly from `catalog/master_catalog.json` via `scripts/sync_catalog.py`, followed by operational specifications for each vault:
+
+<!-- CATALOG_SYNC:START:VAULT_TABLE_AUDIT -->
+| Curated Vault Identifier | Editorial Scope & Themes | Item Count | Storage (GiB / GB) | Crown Jewels (Tier 1) | High Sig. (Tier 2) | Reference (Tier 3) |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| **`Vault_00_Production_Elements_and_Projects`** | Station graphics, audio sonic branding, motion templates, project files | 373 | 0.44 GiB / 0.47 GB | 0 | 0 | 373 |
+| **`Vault_01_True_Crime_Investigative`** | Serial predator cases, murder excavations, trial hearings, crime sting tapes | 57 | 40.79 GiB / 43.80 GB | 12 | 8 | 37 |
+| **`Vault_02_Sports_Legends_and_Nostalgia`** | NBA icons, Kings coaching legends, 2002 WCF, sneaker riots, CART racing | 101 | 27.23 GiB / 29.23 GB | 8 | 4 | 89 |
+| **`Vault_03_Historic_Disasters_and_Environment`** | 2018 Camp Fire drone flights, Carr Fire, Northridge earthquake, wildfire response | 47 | 28.13 GiB / 30.20 GB | 7 | 2 | 38 |
+| **`Vault_04_California_and_National_Politics`** | Gubernatorial recall eve, Dianne Feinstein archives, Pete Wilson, Pete Buttigieg | 69 | 31.39 GiB / 33.70 GB | 0 | 31 | 38 |
+| **`Vault_05_Station_History_Bloopers_and_Retro_TV`** | 30-year uncut newsroom bloopers, 50th Anniversary specials, retro station opens | 45 | 48.63 GiB / 52.21 GB | 3 | 23 | 19 |
+| **`Vault_06_Scenic_Stock_and_B_Roll`** | Sacramento skyline, Tower Bridge, agricultural flyovers, Sacramento Zoo archive | 78 | 6.64 GiB / 7.13 GB | 0 | 1 | 77 |
+| **`Vault_07_Daily_Broadcast_News_Archive`** | High-definition daily news packages and local community coverage (2018–2020) | 1,052 | 264.54 GiB / 284.04 GB | 0 | 0 | 1,052 |
+| **Total Cataloged Assets** | **Across 8 Curated Vaults** | **1,822** | **447.78 GiB / 480.80 GB** | **30** | **69** | **1,723** |
+<!-- CATALOG_SYNC:END:VAULT_TABLE_AUDIT -->
+
+<!-- CATALOG_SYNC:START:FORMAT_TABLE_AUDIT -->
+| Technical Format Profile | Total Items | Codec / FourCC | Typical Bitrate & Container | Archival Role & Production Treatment |
+| :--- | ---: | :--- | :--- | :--- |
+| **1080i Broadcast Masters** | 1,293 | H.264 / MPEG-2 | 15–35 Mbps QuickTime (`.mov`/`.mp4`) | Native HD station packages (2018–2020); daily news and stock B-roll |
+| **Broadcast Graphics** | 278 | PNG / QuickTime Animation | Lossless RGB with Alpha Channel | On-air bugs, lower thirds, news tickers, transitions, topical bugs |
+| **Apple ProRes 422 Masters** | 75 | ProRes 422 (`apcn`) | 40.5 Mbps 486i NTSC (`.mov`) | Master mezzanine transfers from analog 1-inch and Betacam SP tape decks |
+| **Project Files** | 68 | XML / Proprietary Project | Plaintext & Binary Timelines | Final Cut Pro (`.fcp`), Premiere Pro (`.prproj`), Apple Motion (`.motn`) |
+| **High-Resolution Photography** | 63 | JPEG / TIFF | 300 DPI High-Resolution Stills | Historical Sacramento Zoo animal collection, station promos, anchor portraits |
+| **Audio Sonic Assets (48kHz)** | 25 | LPCM (`pcm_s24le` / `pcm_s16le`) | 1,536–2,304 kbps Broadcast WAV/AIFF | Stephen Arnold station sonic branding, news opens, whooshes, beds |
+| **Uncompressed 8-Bit YUV SDI** | 8 | Raw YUV 4:2:2 (`2vuy`) | **167.8 Mbps** mathematically lossless | Direct deck capture over SDI; zero DCT loss; top archival tier in repository |
+| **4K Aerial Drone Flights** | 7 | H.264 / AVC (`mp4`) | 60–100 Mbps 3840x2160 progressive | DJI camera-original aerial surveys over Camp Fire (Paradise, CA) burn zone |
+| **Documentation & Styleguides** | 5 | PDF / InDesign (`.indd`) | Vector / PostScript Documentation | Station graphical styleguides, city council presentation decks, FCC filings |
+| **Total Assets** | **1,822** | — | — | **Full Deduplicated Catalog Database** |
+<!-- CATALOG_SYNC:END:FORMAT_TABLE_AUDIT -->
 
 ### 4.1 Vault 01: True Crime & Investigative Archive
 - **Curated Directory Identifier**: `Vault_01_True_Crime_Investigative`
 - **Scope**: High-profile serial predators, cold cases, forensic excavations, courtroom trials, and investigative journalism sting reports.
-- **Total Assets Indexed**: **61 items** (41.58 GB total storage)
-- **Significance Distribution**: 14 Crown Jewels (Tier 1), 8 High Significance (Tier 2), 39 Reference/Daily (Tier 3)
+- **Total Assets Indexed**: **57 items** (40.79 GiB / 43.80 GB total storage)
+- **Significance Distribution**: 12 Crown Jewels (Tier 1), 8 High Significance (Tier 2), 37 Reference/Daily (Tier 3)
 
 #### Key Assets in this Vault:
 | Catalog ID | Verified Title | Codec / Format | File Size | Capture Date | Drive Link |
@@ -124,13 +157,13 @@ Below are the detailed operational specifications for each of the curated vaults
 | `FOX40-0013` | **Mario Flavio Garcia / Christie Wilson Murder Case (Land** | `Apple ProRes 422` | 2.53 GB | 2005-10-15 | [View in Drive](https://drive.google.com/file/d/1-cuJvcvm5Jq5gPFk-thFAHeAD-068cRX/view) |
 | `FOX40-0023` | **Curtis Dean Anderson Serial Kidnapping & Murder Case (X** | `Apple ProRes 422` | 1.53 GB | 2000-02-15 | [View in Drive](https://drive.google.com/file/d/1Uzg5Olv1n36v3GBn5z5-fDuDg5XMTGbv/view) |
 | `FOX40-0031` | **Colusa County Double Homicide Investigation & Trial (Re** | `Apple ProRes 422` | 1.97 GB | 2005-08-12 | [View in Drive](https://drive.google.com/file/d/12xY2zCB-UmMV0omHtY_VJ3z8PT_3AreN/view) |
-| *...* | *[Plus 46 additional indexed assets in master_catalog.json]* | *Various* | *Various* | *Various* | *See Catalog* |
+| *...* | *[Plus 44 additional indexed assets in master_catalog.json]* | *Various* | *Various* | *Various* | *See Catalog* |
 
 ### 4.2 Vault 02: Sports Legends & Sneaker Culture
 - **Curated Directory Identifier**: `Vault_02_Sports_Legends_and_Nostalgia`
 - **Scope**: NBA legends (Michael Jordan, Scottie Pippen, Phil Jackson), Sacramento Kings coaching icons (Dick Motta, Jerry Reynolds, Rick Adelman, Peja Stojakovic), 2002 WCF playoffs, retro Air Jordan sneaker release mall riots, and CART motorsports.
-- **Total Assets Indexed**: **96 items** (26.59 GB total storage)
-- **Significance Distribution**: 6 Crown Jewels (Tier 1), 4 High Significance (Tier 2), 86 Reference/Daily (Tier 3)
+- **Total Assets Indexed**: **101 items** (27.23 GiB / 29.23 GB total storage)
+- **Significance Distribution**: 8 Crown Jewels (Tier 1), 4 High Significance (Tier 2), 89 Reference/Daily (Tier 3)
 
 #### Key Assets in this Vault:
 | Catalog ID | Verified Title | Codec / Format | File Size | Capture Date | Drive Link |
@@ -152,13 +185,13 @@ Below are the detailed operational specifications for each of the curated vaults
 | `FOX40-0637` | **FOX 40 News: RILY4998 01** | `1080i Broadcast` | 251.50 MB | 2018-09-05 06:22 | [View in Drive](https://drive.google.com/file/d/1PR71Qggo7pP7T-qZis7dv6wlii0zXF0f/view) |
 | `FOX40-0638` | **FOX 40 News: RILY4975 01** | `1080i Broadcast` | 1.52 GB | 2018-09-05 06:23 | [View in Drive](https://drive.google.com/file/d/1XlGUPhN9dDtBIRViIuqf_0_fKrK9TQLr/view) |
 | `FOX40-0639` | **FOX 40 News: RILY4990 01** | `1080i Broadcast` | 226.29 MB | 2018-09-05 06:23 | [View in Drive](https://drive.google.com/file/d/19TYp2hxAnslr0FfqeZ-yJ4aEhy-oB3nL/view) |
-| *...* | *[Plus 81 additional indexed assets in master_catalog.json]* | *Various* | *Various* | *Various* | *See Catalog* |
+| *...* | *[Plus 84 additional indexed assets in master_catalog.json]* | *Various* | *Various* | *Various* | *See Catalog* |
 
 ### 4.3 Vault 03: Historic Disasters & Environmental Catastrophes
 - **Curated Directory Identifier**: `Vault_03_Historic_Disasters_and_Environment`
 - **Scope**: 2018 Camp Fire (Paradise) camera-original 4K aerial drone flights, 1994 Northridge earthquake news reels, and 2010 Haiti disaster relief.
-- **Total Assets Indexed**: **50 items** (28.91 GB total storage)
-- **Significance Distribution**: 7 Crown Jewels (Tier 1), 2 High Significance (Tier 2), 41 Reference/Daily (Tier 3)
+- **Total Assets Indexed**: **47 items** (28.13 GiB / 30.20 GB total storage)
+- **Significance Distribution**: 7 Crown Jewels (Tier 1), 2 High Significance (Tier 2), 38 Reference/Daily (Tier 3)
 
 #### Key Assets in this Vault:
 | Catalog ID | Verified Title | Codec / Format | File Size | Capture Date | Drive Link |
@@ -178,13 +211,13 @@ Below are the detailed operational specifications for each of the curated vaults
 | `FOX40-0626` | **FOX 40 News: PM CARR FIRE UPDATE VOSIDEBAR** | `1080i Broadcast` | 307.47 MB | 2018-08-09 23:19 | [View in Drive](https://drive.google.com/file/d/1R-sH0emn3N-iqhtQxpKNKlDbnyLofc-y/view) |
 | `FOX40-0667` | **FOX 40 News: RILY4959 01** | `1080i Broadcast` | 3.07 GB | 2018-09-05 06:29 | [View in Drive](https://drive.google.com/file/d/11El8tE4uU_LfCa4kspDFkp-J-XZPZpMd/view) |
 | `FOX40-0678` | **FOX 40 News: Synagogue fire for Doug** | `1080i Broadcast` | 715.42 MB | 2018-10-27 21:45 | [View in Drive](https://drive.google.com/file/d/13OxqgxMhAaZOY6bJA4HEr0x-kU8x2eMq/view) |
-| *...* | *[Plus 35 additional indexed assets in master_catalog.json]* | *Various* | *Various* | *Various* | *See Catalog* |
+| *...* | *[Plus 32 additional indexed assets in master_catalog.json]* | *Various* | *Various* | *Various* | *See Catalog* |
 
 ### 4.4 Vault 04: California Governance & National Politics
 - **Curated Directory Identifier**: `Vault_04_California_and_National_Politics`
 - **Scope**: California gubernatorial archives (Arnold Schwarzenegger, Pete Wilson, Gray Davis, Jerry Brown), presidential campaigns (Pete Buttigieg 2019, Jerry Brown 1992), US Senator Dianne Feinstein retrospectives, and Capitol protest rallies (Oscar Grant, Recall Newsom).
-- **Total Assets Indexed**: **73 items** (32.16 GB total storage)
-- **Significance Distribution**: 0 Crown Jewels (Tier 1), 31 High Significance (Tier 2), 42 Reference/Daily (Tier 3)
+- **Total Assets Indexed**: **69 items** (31.39 GiB / 33.70 GB total storage)
+- **Significance Distribution**: 0 Crown Jewels (Tier 1), 31 High Significance (Tier 2), 38 Reference/Daily (Tier 3)
 
 #### Key Assets in this Vault:
 | Catalog ID | Verified Title | Codec / Format | File Size | Capture Date | Drive Link |
@@ -204,13 +237,13 @@ Below are the detailed operational specifications for each of the curated vaults
 | `FOX40-0072` | **Recall Gavin Newsom California State Capitol Steps Prot** | `1080i Broadcast` | 1021.50 MB | 2019-10-05 | [View in Drive](https://drive.google.com/file/d/19V8fVuEdsoAYM3XvsM7DtfYODCoGGfce/view) |
 | `FOX40-0073` | **Recall Gavin Newsom California State Capitol Steps Prot** | `1080i Broadcast` | 571.74 MB | 2019-10-05 | [View in Drive](https://drive.google.com/file/d/1DqBlNFDFnXkBTf4bIBLRnzUt7CFoxX4O/view) |
 | `FOX40-0074` | **Recall Gavin Newsom California State Capitol Steps Prot** | `1080i Broadcast` | 271.37 MB | 2019-10-05 | [View in Drive](https://drive.google.com/file/d/1CHFrNZvdmI0iHLrbh_WuJ9alTVTelrkL/view) |
-| *...* | *[Plus 58 additional indexed assets in master_catalog.json]* | *Various* | *Various* | *Various* | *See Catalog* |
+| *...* | *[Plus 54 additional indexed assets in master_catalog.json]* | *Various* | *Various* | *Various* | *See Catalog* |
 
 ### 4.5 Vault 05: Station History, Newsroom Bloopers & Retro TV
 - **Curated Directory Identifier**: `Vault_05_Station_History_Bloopers_and_Retro_TV`
 - **Scope**: Three massive uncut newsroom blooper compilations (18.92 GB / 62–84 mins), 50th Anniversary retrospective masters (13.63 GB), Fox Kids Club local interstitials, vintage station IDs, and career retrospectives for veteran anchors (Teri Barna, Dennis Shanahan, Rowena Shaddox, Donna Tetreault).
-- **Total Assets Indexed**: **43 items** (48.42 GB total storage)
-- **Significance Distribution**: 3 Crown Jewels (Tier 1), 23 High Significance (Tier 2), 17 Reference/Daily (Tier 3)
+- **Total Assets Indexed**: **45 items** (48.63 GiB / 52.21 GB total storage)
+- **Significance Distribution**: 3 Crown Jewels (Tier 1), 23 High Significance (Tier 2), 19 Reference/Daily (Tier 3)
 
 #### Key Assets in this Vault:
 | Catalog ID | Verified Title | Codec / Format | File Size | Capture Date | Drive Link |
@@ -230,12 +263,12 @@ Below are the detailed operational specifications for each of the curated vaults
 | `FOX40-0057` | **FOX 40 Political Anchor Career Retrospective: Dennis Sh** | `Apple ProRes 422` | 19.72 MB | 2018-07-26 | [View in Drive](https://drive.google.com/file/d/1RagOf_HY_0ZckFbtBJeyMUmDQSxO40RE/view) |
 | `FOX40-0058` | **FOX 40 Anchor Career Retrospective: Teri Barna** | `Apple ProRes 422` | 3.91 GB | 2018-07-26 | [View in Drive](https://drive.google.com/file/d/1BFP3N8xKoHMYjOP9ihmerE7nafQQQSiU/view) |
 | `FOX40-0059` | **FOX 40 Political Anchor Career Retrospective: Dennis Sh** | `Apple ProRes 422` | 2.27 GB | 2018-07-26 | [View in Drive](https://drive.google.com/file/d/1t0N5EF3KaEDlccXdRIngO7-dmq6Zd6Xz/view) |
-| *...* | *[Plus 28 additional indexed assets in master_catalog.json]* | *Various* | *Various* | *Various* | *See Catalog* |
+| *...* | *[Plus 30 additional indexed assets in master_catalog.json]* | *Various* | *Various* | *Various* | *See Catalog* |
 
 ### 4.6 Vault 06: Scenic B-Roll & Northern California Stock Library
 - **Curated Directory Identifier**: `Vault_06_Scenic_Stock_and_B_Roll`
 - **Scope**: Tower Bridge, Sacramento River, skyline static beauty camera masters, Central Valley agriculture, and Sacramento Zoo promotional presentation photo archive (150+ high-res images).
-- **Total Assets Indexed**: **78 items** (6.64 GB total storage)
+- **Total Assets Indexed**: **78 items** (6.64 GiB / 7.13 GB total storage)
 - **Significance Distribution**: 0 Crown Jewels (Tier 1), 1 High Significance (Tier 2), 77 Reference/Daily (Tier 3)
 
 #### Key Assets in this Vault:
@@ -260,55 +293,50 @@ Below are the detailed operational specifications for each of the curated vaults
 
 ### 4.7 Vault 07: Daily Broadcast News Archive (2018–2020)
 - **Curated Directory Identifier**: `Vault_07_Daily_Broadcast_News_Archive`
-- **Scope**: 1,500+ daily broadcast packages, VOSOT feeds, local community stories, and raw field tapes spanning 2018–2020.
-- **Total Assets Indexed**: **1162 items** (295.82 GB total storage)
-- **Significance Distribution**: 0 Crown Jewels (Tier 1), 0 High Significance (Tier 2), 1162 Reference/Daily (Tier 3)
+- **Scope**: 1,052 daily broadcast packages, VOSOT feeds, local community stories, and raw field tapes spanning 2018–2020.
+- **Total Assets Indexed**: **1,052 items** (264.54 GiB / 284.04 GB total storage)
+- **Significance Distribution**: 0 Crown Jewels (Tier 1), 0 High Significance (Tier 2), 1,052 Reference/Daily (Tier 3)
 
 #### Key Assets in this Vault:
 | Catalog ID | Verified Title | Codec / Format | File Size | Capture Date | Drive Link |
 | :--- | :--- | :--- | ---: | :---: | :--- |
 | `FOX40-0101` | **FOX 40 News: FOX40 Box Tran Speed-I** | `1080i Broadcast` | 175.13 MB | 2013-09-04 18:10 | [View in Drive](https://drive.google.com/file/d/134LkoqYly-g6xDHG2M8X9ntTMBoBQldb/view) |
-| `FOX40-0102` | **FOX 40 News: FOX40 Box Tran Speed-I** | `1080i Broadcast` | 175.13 MB | 2013-09-04 18:10 | [View in Drive](https://drive.google.com/file/d/134LkoqYly-g6xDHG2M8X9ntTMBoBQldb/view) |
 | `FOX40-0103` | **FOX 40 News: FOX40 Box Tran Speed-II** | `1080i Broadcast` | 116.08 MB | 2013-09-12 22:04 | [View in Drive](https://drive.google.com/file/d/1hp4yOdsWhxVoRBB-PxhSkfZf5Rk8jmxD/view) |
-| `FOX40-0104` | **FOX 40 News: FOX40 Box Tran Speed-II** | `1080i Broadcast` | 116.08 MB | 2013-09-12 22:04 | [View in Drive](https://drive.google.com/file/d/1hp4yOdsWhxVoRBB-PxhSkfZf5Rk8jmxD/view) |
 | `FOX40-0111` | **FOX 40 News: FOX40 Topical Lower-T-v** | `1080i Broadcast` | 78.25 MB | 2013-10-31 19:09 | [View in Drive](https://drive.google.com/file/d/1lOg8TdihLBeEGbaf2d7kToz-ivZ47qJ1/view) |
 | `FOX40-0112` | **FOX 40 News: FOX40 Topical Lower-T-v** | `1080i Broadcast` | 78.25 MB | 2013-10-31 19:09 | [View in Drive](https://drive.google.com/file/d/1bITk4WSF1-3_XzO1sUHJxM2Ty763RX_F/view) |
-| `FOX40-0113` | **FOX 40 News: FOX40 Topical Lower-T-v** | `1080i Broadcast` | 78.25 MB | 2013-10-31 19:09 | [View in Drive](https://drive.google.com/file/d/1bITk4WSF1-3_XzO1sUHJxM2Ty763RX_F/view) |
 | `FOX40-0114` | **FOX 40 News: FOX40 TRAN** | `1080i Broadcast` | 270.58 MB | 2013-10-31 19:20 | [View in Drive](https://drive.google.com/file/d/1T8di0s2kNosHLwv5gXrpeDm5y4x6E78f/view) |
-| `FOX40-0115` | **FOX 40 News: FOX40 TRAN** | `1080i Broadcast` | 270.58 MB | 2013-10-31 19:20 | [View in Drive](https://drive.google.com/file/d/1T8di0s2kNosHLwv5gXrpeDm5y4x6E78f/view) |
 | `FOX40-0117` | **FOX 40 News: Blank** | `1080i Broadcast` | 133.06 MB | 2014-08-13 18:44 | [View in Drive](https://drive.google.com/file/d/1ebwKDt8CYoVvRgdeNKKt1Q7iCAqJs0YX/view) |
 | `FOX40-0123` | **FOX 40 News: AM Endplate** | `1080i Broadcast` | 615.66 MB | 2014-10-03 00:12 | [View in Drive](https://drive.google.com/file/d/1PvFBfBPvJgTcpS07vF98L9P4_OkuFvHw/view) |
 | `FOX40-0124` | **FOX 40 News: BARN NTD 4444** | `1080i Broadcast` | 177.26 MB | 2014-10-03 00:12 | [View in Drive](https://drive.google.com/file/d/1bKN3HaXbqGXK_KvoNEYnNjGhzJPHZjsA/view) |
 | `FOX40-0125` | **FOX 40 News: Traffic 20 RAW** | `1080i Broadcast` | 82.69 MB | 2014-10-03 00:12 | [View in Drive](https://drive.google.com/file/d/1dlIAWHkMajtppM-aq1pDeGBkDdzR1TOt/view) |
 | `FOX40-0127` | **FOX 40 News: KAY RECEDE** | `1080i Broadcast` | 19.54 MB | 2014-10-31 22:45 | [View in Drive](https://drive.google.com/file/d/1bir5qbgpL8Z2CMaT3V7lv7JjwzL7vzuv/view) |
 | `FOX40-0130` | **FOX 40 News: MVI 3151-XDCAM EX 720p60 (35mb)** | `1080i Broadcast` | 192.76 MB | 2015-01-07 18:32 | [View in Drive](https://drive.google.com/file/d/1_rnGgnvVciNvf1HLz0q8V8LFPNDQn7Wm/view) |
-| *...* | *[Plus 1147 additional indexed assets in master_catalog.json]* | *Various* | *Various* | *Various* | *See Catalog* |
+| *...* | *[Plus 1,041 additional indexed assets in master_catalog.json]* | *Various* | *Various* | *Various* | *See Catalog* |
 
 ### 4.8 Vault 00: Production Elements, Graphics & Projects
 - **Curated Directory Identifier**: `Vault_00_Production_Elements_and_Projects`
 - **Scope**: Station styleguides, InDesign brand guidelines, motion graphics, Stephen Arnold Music beds (48kHz audio), and NLE edit project files.
-- **Total Assets Indexed**: **418 items** (0.50 GB total storage)
-- **Significance Distribution**: 0 Crown Jewels (Tier 1), 0 High Significance (Tier 2), 418 Reference/Daily (Tier 3)
+- **Total Assets Indexed**: **373 items** (0.44 GiB / 0.47 GB total storage)
+- **Significance Distribution**: 0 Crown Jewels (Tier 1), 0 High Significance (Tier 2), 373 Reference/Daily (Tier 3)
 
 #### Key Assets in this Vault:
 | Catalog ID | Verified Title | Codec / Format | File Size | Capture Date | Drive Link |
 | :--- | :--- | :--- | ---: | :---: | :--- |
 | `FOX40-0100` | **Station Theme & Sound Design: Whoosh_Blow_Flutter_Short** | `Audio 48kHz` | 3.82 MB | 2011-06-16 15:04 | [View in Drive](https://drive.google.com/file/d/1LXaJjjD086QG26y6jrHdSlHM6FSyGgFW/view) |
-| `FOX40-0105` | **Broadcast Graphic Element: Cell Phone Wings 2013** | `Graphic / Art` | 171.8 KB | 2013-10-11 03:26 | [View in Drive](https://drive.google.com/file/d/1BanLUdrYBLm8yEhjwMgZaxIHdv4lq5H0/view) |
-| `FOX40-0106` | **Broadcast Graphic Element: Captions 2013** | `Graphic / Art` | 141.5 KB | 2013-10-20 00:13 | [View in Drive](https://drive.google.com/file/d/11Fj8Yji42oa6bL9Hue2_zO3NvVNGPfsB/view) |
-| `FOX40-0107` | **Broadcast Graphic Element: Captions 2013** | `Graphic / Art` | 141.5 KB | 2013-10-20 00:13 | [View in Drive](https://drive.google.com/file/d/15hMaGps53Ta0An-bjPWCdvciOmRs6P-3/view) |
-| `FOX40-0108` | **Broadcast Graphic Element: Captions** | `Graphic / Art` | 141.5 KB | 2013-10-22 21:32 | [View in Drive](https://drive.google.com/file/d/10XY5-7P7VhZygiHWrbNdvyxGGgu2XAjA/view) |
+| `FOX40-0105` | **Broadcast Graphic Element: Cell Phone Wings 2013** | `Broadcast Graphic` | 171.8 KB | 2013-10-11 03:26 | [View in Drive](https://drive.google.com/file/d/1BanLUdrYBLm8yEhjwMgZaxIHdv4lq5H0/view) |
+| `FOX40-0106` | **Broadcast Graphic Element: Captions 2013** | `Broadcast Graphic` | 141.5 KB | 2013-10-20 00:13 | [View in Drive](https://drive.google.com/file/d/11Fj8Yji42oa6bL9Hue2_zO3NvVNGPfsB/view) |
+| `FOX40-0107` | **Broadcast Graphic Element: Captions 2013** | `Broadcast Graphic` | 141.5 KB | 2013-10-20 00:13 | [View in Drive](https://drive.google.com/file/d/15hMaGps53Ta0An-bjPWCdvciOmRs6P-3/view) |
+| `FOX40-0108` | **Broadcast Graphic Element: Captions** | `Broadcast Graphic` | 141.5 KB | 2013-10-22 21:32 | [View in Drive](https://drive.google.com/file/d/10XY5-7P7VhZygiHWrbNdvyxGGgu2XAjA/view) |
 | `FOX40-0109` | **Station Theme & Sound Design: 027 - 22 Trust Dark Open.** | `Audio 48kHz` | 5.18 MB | 2013-10-31 19:05 | [View in Drive](https://drive.google.com/file/d/1sKTFbIZBDnpy_pRfwVzISeaC-ZXeH6-f/view) |
-| `FOX40-0110` | **Station Theme & Sound Design: 027 - 22 Trust Dark Open.** | `Audio 48kHz` | 5.18 MB | 2013-10-31 19:05 | [View in Drive](https://drive.google.com/file/d/1sKTFbIZBDnpy_pRfwVzISeaC-ZXeH6-f/view) |
-| `FOX40-0116` | **Broadcast Graphic Element: Courtesy Short** | `Graphic / Art` | 11.7 KB | 2014-02-19 05:14 | [View in Drive](https://drive.google.com/file/d/1W626aCi87NzqgPdAECku-R0wxNmRF5os/view) |
-| `FOX40-0118` | **Broadcast Graphic Element: FOX40 NEWS** | `Graphic / Art` | 51.5 KB | 2014-10-03 00:11 | [View in Drive](https://drive.google.com/file/d/1nJZmrusBrNbFvOx-6v6hiou7Duf0MmVG/view) |
+| `FOX40-0116` | **Broadcast Graphic Element: Courtesy Short** | `Broadcast Graphic` | 11.7 KB | 2014-02-19 05:14 | [View in Drive](https://drive.google.com/file/d/1W626aCi87NzqgPdAECku-R0wxNmRF5os/view) |
+| `FOX40-0118` | **Broadcast Graphic Element: FOX40 NEWS** | `Broadcast Graphic` | 51.5 KB | 2014-10-03 00:11 | [View in Drive](https://drive.google.com/file/d/1nJZmrusBrNbFvOx-6v6hiou7Duf0MmVG/view) |
 | `FOX40-0119` | **Station Theme & Sound Design: IG017_06_Bright Forecast_** | `Audio 48kHz` | 10.28 MB | 2014-10-03 00:11 | [View in Drive](https://drive.google.com/file/d/1dAkNnqFyKUuGZf8IKFqOx-zaP9lOUBxK/view) |
 | `FOX40-0120` | **Station Theme & Sound Design: 01 WHOOSHES** | `Audio 48kHz` | 5.87 MB | 2014-10-03 00:11 | [View in Drive](https://drive.google.com/file/d/1R5b8Su52adXuN455Jf5PyseJ8U_NRCOI/view) |
 | `FOX40-0121` | **Station Theme & Sound Design: AM Show Donut_9-30-14** | `Audio 48kHz` | 1.62 MB | 2014-10-03 00:11 | [View in Drive](https://drive.google.com/file/d/1n3bXRdzIu1VrtN8jGQOmuMnrVdxnUeJi/view) |
-| `FOX40-0126` | **Broadcast Graphic Element: Courtesy Medium** | `Graphic / Art` | 12.5 KB | 2014-10-17 22:32 | [View in Drive](https://drive.google.com/file/d/1Sih9bVtNfB_rDX5PNzsDnfFEeImDRj7R/view) |
-| `FOX40-0128` | **Broadcast Graphic Element: Courtesy Long** | `Graphic / Art` | 14.7 KB | 2014-11-01 03:58 | [View in Drive](https://drive.google.com/file/d/1E3u--a4wOtOjqjLXlc-vR3tuiFkClPtO/view) |
-| `FOX40-0129` | **Broadcast Graphic Element: Courtesy Long** | `Graphic / Art` | 14.7 KB | 2014-11-01 03:58 | [View in Drive](https://drive.google.com/file/d/1Qdo0ziLm3u3g5o248Bog3U7u2wprruJM/view) |
-| *...* | *[Plus 403 additional indexed assets in master_catalog.json]* | *Various* | *Various* | *Various* | *See Catalog* |
+| `FOX40-0126` | **Broadcast Graphic Element: Courtesy Medium** | `Broadcast Graphic` | 12.5 KB | 2014-10-17 22:32 | [View in Drive](https://drive.google.com/file/d/1Sih9bVtNfB_rDX5PNzsDnfFEeImDRj7R/view) |
+| `FOX40-0128` | **Broadcast Graphic Element: Courtesy Long** | `Broadcast Graphic` | 14.7 KB | 2014-11-01 03:58 | [View in Drive](https://drive.google.com/file/d/1E3u--a4wOtOjqjLXlc-vR3tuiFkClPtO/view) |
+| `FOX40-0129` | **Broadcast Graphic Element: Courtesy Long** | `Broadcast Graphic` | 14.7 KB | 2014-11-01 03:58 | [View in Drive](https://drive.google.com/file/d/1Qdo0ziLm3u3g5o248Bog3U7u2wprruJM/view) |
+| *...* | *[Plus 359 additional indexed assets in master_catalog.json]* | *Various* | *Various* | *Various* | *See Catalog* |
 
 ---
 
@@ -405,10 +433,11 @@ Every record in the machine-readable database `catalog/master_catalog.json` adhe
 ### 6.2 Data Field Dictionary
 | Field Name | Data Type | Requirement | Description / Controlled Vocabulary |
 | :--- | :--- | :---: | :--- |
-| `id` | `string` | Mandatory | Unique sequential archive identifier (`FOX40-0001` through `FOX40-1981`). |
+| `id` | `string` | Mandatory | Stable canonical archive identifier (e.g., `FOX40-0001` through `FOX40-1981`; preserved across deduplication and never renumbered). |
 | `title` | `string` | Mandatory | Curated, human-readable verified title describing the footage, figures, and event. |
 | `filename` | `string` | Mandatory | Original file name on the physical media disk. |
-| `orig_path` | `string` | Mandatory | Original relative filesystem path on `EDIT 06 MEDIA`. |
+| `orig_path` | `string` | Mandatory | Primary original relative filesystem path on `EDIT 06 MEDIA`. |
+| `alias_paths` | `array[string]` | Optional | Additional deduplicated workstation `orig_path` values referencing the same canonical `drive_id` (present on merged Tier 3 records). |
 | `drive_name` | `string` | Mandatory | Exact file name as uploaded and stored in Google Drive. |
 | `drive_id` | `string` | Mandatory | Immutable Google Drive file identifier (alphanumeric string). |
 | `drive_url` | `string` | Mandatory | Direct Google Drive web view URL (`https://drive.google.com/file/d/<drive_id>/view`). |
@@ -430,7 +459,8 @@ Every record in the machine-readable database `catalog/master_catalog.json` adhe
 ## 7. Interactive Catalog Portal Interface (`MASTER_CATALOG.html`)
 
 The interactive catalog deliverable (`catalog/MASTER_CATALOG.html`) is a standalone, client-side, zero-dependency HTML5 application providing modern, responsive exploration of the complete archive:
-1. **Live Search**: Instant substring filtering across Title, Filename, Description, Date, Drive ID, and Original Path with instant debounce.
+1. **Live Search**: Instant substring filtering across Title, Filename, Description, Date, Drive ID, Original Path, and `alias_paths` provenance with instant debounce.
+2. **Dynamic KPI Computation**: All header stat cards (total assets, broadcast video masters, total footprint in `GiB`/`GB`, Crown Jewels, uncompressed SDI reels) and the `All (N)` pagination option are computed dynamically from `ARCHIVE_DATA` inside `init()`.
 2. **Pill-Based Taxonomy Filtering**: One-click toggling for all 7 Content Pillars (`Sports`, `True Crime`, `Historic Disasters`, `Politics`, `Bloopers & Retro`, `Scenic Stock`, `Daily News`).
 3. **Tier Filtering**: Filter directly for `Tier 1: Crown Jewels` (30 items), `Tier 2: High Significance` (69 items), or `Tier 3: Daily / Stock`.
 4. **Special Quality Toggles**: Dedicated filter pills for `Uncompressed SDI Only`, `Apple ProRes 422`, and `4K Drone Aerials`.
@@ -445,16 +475,10 @@ The interactive catalog deliverable (`catalog/MASTER_CATALOG.html`) is a standal
 
 To independently verify the integrity of the catalog mappings, Google Drive links, and structural organization:
 
-1. **Verify JSON Integrity & Completeness**:
-   ```powershell
-   & "C:\Program Files\Python312\python.exe" -c "
-   import json
-   data = json.load(open(r'C:\Users\adam\.gemini\antigravity\scratch\fox40_broadcast_archive\catalog\master_catalog.json', 'r', encoding='utf-8'))
-   print(f'Total Items: {len(data)}')
-   assert len(data) == 1981
-   assert all(len(x['drive_id']) > 5 for x in data)
-   print('All 1,981 items valid with verified Google Drive IDs!')
-   "
+1. **Verify JSON Integrity, Deduplication & Drift Sync**:
+   ```bash
+   python3 scripts/sync_catalog.py --check
+   python3 tests/test_adversarial_empirical.py
    ```
 
 2. **Verify Google Drive File Availability via CLI**:

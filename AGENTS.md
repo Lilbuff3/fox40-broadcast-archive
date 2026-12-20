@@ -4,7 +4,7 @@ Shared by Claude Code (`CLAUDE.md` -> `@AGENTS.md`) and Antigravity.
 
 ## 1. Project Overview
 
-This repository manages the cataloging, restoration (`59.94 fps` optical field-bob deinterlacing via `bwdif=mode=1`), narration, thumbnail generation, and multi-channel publishing pipeline for the **FOX40 Broadcast Archive** (`1,500+` digitized broadcast files from 1973–2018, including `103` historical, sports, true-crime, and California wildfire master reels).
+This repository manages the cataloging, restoration (`59.94 fps` optical field-bob deinterlacing via `bwdif=mode=1`), narration, thumbnail generation, and multi-channel publishing pipeline for the **FOX40 Broadcast Archive** (`1,822` unique deduplicated broadcast assets totaling `447.78 GiB` / `480.80 GB`, including `30` Tier 1 Crown Jewels and `69` Tier 2 High Significance historical, sports, true-crime, and California wildfire master reels).
 
 All source `.mov` / `.mp4` broadcast reels and rendered `59.94 fps` master deliverables live on Google Drive (`FOX40_Broadcast_Archive`, root ID `16t_0OJihi6rkjzU24bkoj2WSsgphIVCx`).
 
@@ -62,32 +62,53 @@ Never revert to split-screens, red/orange clickbait circles over faces, or artif
 Use the `gdrive` CLI (`gdrive readonly ls <ID>`, `gdrive mutate upload <FILE> --parent <ID>`, `gdrive mutate update <FILE_ID> <LOCAL_FILE>`) to interact with Google Drive.
 
 ### Top-Level Archive Folders (Physical Ingest Structure)
+<!-- CATALOG_SYNC:START:AGENTS_TOP_LEVEL_FOLDERS -->
 | Folder Name | Google Drive ID | Verified Status | Contents & Purpose |
 | :--- | :--- | :---: | :--- |
-| **`FOX40_Broadcast_Archive` (Root)** | `16t_0OJihi6rkjzU24bkoj2WSsgphIVCx` | **Live** | Master archive container (`1,981` files, `471.21 GB`) |
+| **`FOX40_Broadcast_Archive` (Root)** | `16t_0OJihi6rkjzU24bkoj2WSsgphIVCx` | **Live** | Master archive container (`1,822` unique deduplicated files, `447.78 GiB` / `480.80 GB`) |
 | `00_Archive_Catalog_and_Strategy` | `1Akplvvz_2C5taqNyqntn25lZ86L6Q7bI` | **Live** | Catalogs, blueprints, ranking docs, posting packs |
-| `01_Documents_and_Scripts` | `1e60-kqb1vHWhSHEwmAqQOmCItiYhkwXM` | **Live** | Station brand styleguides, news scripts, presentations (5 files, 85.7 MB) |
-| `02_Graphics_and_Photos` | `1KLq_bL4hCNykDEhFEM3zG962vOxLyWCP` | **Live** | Lower thirds, bugs, logos, Sacramento Zoo photo archive (359 files, 1.13 GB) |
-| `03_Audio_and_Music` | `15U6_kIJ-xfGUrkEjKvwMKbJaPiZWvzWt` | **Live** | Stephen Arnold station sonic branding, news opens, stingers (38 files, 102.8 MB) |
-| `04_Project_Files` | `1reHoiMRGzf3QItKmml96fPDwtkjePPFq` | **Live** | FCPX, Premiere Pro, and Apple Motion project files (81 files, 8.57 MB) |
-| `05_Videos_Promos_and_Graphics` | `1jqEQ8Z16NlgiItvXP6occ_oP_ugj2uc8` | **Live** | Station opens, news packages, 1994 Northridge Quake (272 files, 112.18 GB) |
-| `06_Videos_Bloopers_and_Specials` | `1jA7TXGdzI9D5xYhW3hVEFX10vwi8d-bu` | **Live** | Dorothea Puente 1–7, Bloopers 1–3, Anniversary 2–7 (39 files, 33.79 GB) |
-| `07_Videos_News_and_Stories` | `1CrrSV9HIX34aqE20x579swGSsGEzlsSL` | **Live** | Mystery reels (Untitled 02–14), Camp Fire 4K drones (1,188 files, 323.83 GB) |
+| `01_Documents_and_Scripts` | `1e60-kqb1vHWhSHEwmAqQOmCItiYhkwXM` | **Live** | Station brand styleguides, news scripts, presentations (5 files, 85.68 MiB / 89.85 MB) |
+| `02_Graphics_and_Photos` | `1KLq_bL4hCNykDEhFEM3zG962vOxLyWCP` | **Live** | Lower thirds, bugs, logos, Sacramento Zoo photo archive (341 files, 1.13 GiB / 1.21 GB) |
+| `03_Audio_and_Music` | `15U6_kIJ-xfGUrkEjKvwMKbJaPiZWvzWt` | **Live** | Stephen Arnold station sonic branding, news opens, stingers (24 files, 71.28 MiB / 74.74 MB) |
+| `04_Project_Files` | `1reHoiMRGzf3QItKmml96fPDwtkjePPFq` | **Live** | FCPX, Premiere Pro, and Apple Motion project files (68 files, 7.46 MiB / 7.82 MB) |
+| `05_Videos_Promos_and_Graphics` | `1jqEQ8Z16NlgiItvXP6occ_oP_ugj2uc8` | **Live** | Station opens, news packages, 1994 Northridge Quake (224 files, 88.60 GiB / 95.13 GB) |
+| `06_Videos_Bloopers_and_Specials` | `1jA7TXGdzI9D5xYhW3hVEFX10vwi8d-bu` | **Live** | Dorothea Puente 1–7, Bloopers 1–3, Anniversary 2–7 (39 files, 52.88 GiB / 56.78 GB) |
+| `07_Videos_News_and_Stories` | `1CrrSV9HIX34aqE20x579swGSsGEzlsSL` | **Live** | Mystery reels (Untitled 02–14), Camp Fire 4K drones (1,121 files, 305.02 GiB / 327.51 GB) |
 | **`08_Ready_For_YouTube_and_TikTok`** | `1n0tFUP97IYcJkpYrFCSkQDTO-9YrHq00` | **Live** | Master deliverables, 15 Wave 1 clips, channel branding |
 | `├── 00_Channel_Branding_Banners_and_Logos` | `1lo6Zd206o-Px5KgJOgfklvkpLQjNlcA_` | **Live** | Avatars, banners & YouTube channel page mockups |
 | `├── 01_Master_Tape_Vault_Narrated_Shorts_and_Thumbs` | `1-OLu5WxkQIEDov_pwGEL-NYYDzVX7N01` | **Live** | `@DeadstockTapes` 5 narrated 59.94fps MP4s, VCR OSD thumbs & covers |
 | `└── 02_Unaired_Case_Files_Narrated_Shorts_and_Thumbs` | `1GgaNg0HI578MvUlrY5Tmd0JZZgD712QO` | **Live** | `@UnairedCaseFiles` 5 narrated 59.94fps MP4s, VCR OSD thumbs & covers |
+<!-- CATALOG_SYNC:END:AGENTS_TOP_LEVEL_FOLDERS -->
 
-### Curated Editorial Virtual Vaults (Catalog Taxonomy)
-The 1,981 physical assets are organized into 8 curated virtual vaults in `catalog/master_catalog.json`:
-1. `Vault_00_Production_Elements_and_Projects` (418 assets) — Station graphics, audio beds, project timelines
-2. `Vault_01_True_Crime_Investigative` (61 assets) — Dorothea Puente (7 reels), Jaycee Dugard discovery, NorCal Rapist, Mario Garcia
-3. `Vault_02_Sports_Legends_and_Nostalgia` (96 assets) — 1989 Jordan practice, Kings Motta/Reynolds/Tisdale, 2002 WCF, sneaker riots
-4. `Vault_03_Historic_Disasters_and_Environment` (50 assets) — 2018 Camp Fire drone flights (7 reels), 1994 Northridge Earthquake
-5. `Vault_04_California_and_National_Politics` (73 assets) — 2003 Recall Eve (Davis/Schwarzenegger), Feinstein, Pete Wilson, Buttigieg
-6. `Vault_05_Station_History_Bloopers_and_Retro_TV` (43 assets) — Newsroom bloopers (3 reels), 50th Anniversary specials
-7. `Vault_06_Scenic_Stock_and_B_Roll` (78 assets) — Sacramento skyline, Tower Bridge, agricultural b-roll
-8. `Vault_07_Daily_Broadcast_News_Archive` (1,162 assets) — Comprehensive 2018–2020 daily local news packages
+### Curated Editorial Virtual Vaults & Technical Formats (Catalog Taxonomy)
+<!-- CATALOG_SYNC:START:AGENTS_CURATED_VAULTS_AND_FORMATS -->
+The **1,822** unique deduplicated assets (**447.78 GiB** / **480.80 GB**, `480,801,428,756` bytes; **1,383** broadcast video masters) are organized into 8 curated virtual vaults and 9 technical formats in `catalog/master_catalog.json`:
+
+| Curated Vault | Assets | Storage (GiB / GB) | Tier 1 | Tier 2 | Tier 3 |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `Vault_00_Production_Elements_and_Projects` | 373 | 0.44 GiB / 0.47 GB | 0 | 0 | 373 |
+| `Vault_01_True_Crime_Investigative` | 57 | 40.79 GiB / 43.80 GB | 12 | 8 | 37 |
+| `Vault_02_Sports_Legends_and_Nostalgia` | 101 | 27.23 GiB / 29.23 GB | 8 | 4 | 89 |
+| `Vault_03_Historic_Disasters_and_Environment` | 47 | 28.13 GiB / 30.20 GB | 7 | 2 | 38 |
+| `Vault_04_California_and_National_Politics` | 69 | 31.39 GiB / 33.70 GB | 0 | 31 | 38 |
+| `Vault_05_Station_History_Bloopers_and_Retro_TV` | 45 | 48.63 GiB / 52.21 GB | 3 | 23 | 19 |
+| `Vault_06_Scenic_Stock_and_B_Roll` | 78 | 6.64 GiB / 7.13 GB | 0 | 1 | 77 |
+| `Vault_07_Daily_Broadcast_News_Archive` | 1,052 | 264.54 GiB / 284.04 GB | 0 | 0 | 1,052 |
+| **Total** | **1,822** | **447.78 GiB / 480.80 GB** | **30** | **69** | **1,723** |
+
+| Technical Format | Assets | Storage (GiB / GB) |
+| :--- | ---: | ---: |
+| `1080i Broadcast` | 1,293 | 324.24 GiB / 348.15 GB |
+| `Broadcast Graphic` | 278 | 0.32 GiB / 0.34 GB |
+| `Apple ProRes 422` | 75 | 90.80 GiB / 97.50 GB |
+| `Project File` | 68 | 0.01 GiB / 0.01 GB |
+| `High-Res Photo` | 63 | 0.81 GiB / 0.87 GB |
+| `Audio 48kHz` | 25 | 2.23 GiB / 2.39 GB |
+| `Uncompressed 8-bit YUV` | 8 | 15.90 GiB / 17.07 GB |
+| `4K Drone` | 7 | 13.40 GiB / 14.38 GB |
+| `Document` | 5 | 0.08 GiB / 0.09 GB |
+| **Total** | **1,822** | **447.78 GiB / 480.80 GB** |
+<!-- CATALOG_SYNC:END:AGENTS_CURATED_VAULTS_AND_FORMATS -->
 
 
 ### Launch Wave 1 Deliverable Drive IDs (`08_Ready_For_YouTube_and_TikTok`)
