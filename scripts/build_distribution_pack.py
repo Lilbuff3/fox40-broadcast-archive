@@ -1,7 +1,9 @@
 import os
+import re
 import subprocess
 import sys
 import json
+import tempfile
 from pathlib import Path
 
 import shutil
@@ -11,13 +13,17 @@ FFMPEG_CMD = shutil.which("ffmpeg") or r"C:\ProgramData\chocolatey\bin\ffmpeg.ex
 FFPROBE_CMD = shutil.which("ffprobe") or r"C:\ProgramData\chocolatey\bin\ffprobe.exe"
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = REPO_ROOT / "catalog" / "launch_wave1_manifest.json"
-STAGING_DIR = Path(r"C:\Users\adam\AppData\Local\Temp\fox40_wave1_staging")
+MASTER_CATALOG_PATH = REPO_ROOT / "catalog" / "master_catalog.json"
+DERIVATIVES_INDEX_PATH = REPO_ROOT / "catalog" / "derivatives_index.json"
+DEFAULT_STAGING_DIR = (
+    Path(r"C:\Users\adam\AppData\Local\Temp\fox40_wave1_staging")
+    if os.name == "nt"
+    else Path(tempfile.gettempdir()) / "fox40_wave1_staging"
+)
+STAGING_DIR = Path(os.environ.get("FOX40_STAGING_DIR", str(DEFAULT_STAGING_DIR)))
 RAW_DIR = STAGING_DIR / "raw"
 OUT_DIR = STAGING_DIR / "ready_mp4"
 DRIVE_DEST_FOLDER = "1n0tFUP97IYcJkpYrFCSkQDTO-9YrHq00"  # 08_Ready_For_YouTube_and_TikTok
-
-RAW_DIR.mkdir(parents=True, exist_ok=True)
-OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Curated Wave 1 Reels covering NBA/Jordan, 2000s Kings, 49ers, 1980s/90s Retro TV, and True Crime
 WAVE1_JOBS = [
@@ -296,6 +302,104 @@ def convert_clip(src_path, out_spec):
     return out_path if ok else None
 
 
+def parse_uploaded_drive_id(upload_stdout):
+    """Extract a Google Drive file ID from `gdrive mutate upload` output."""
+    if not upload_stdout:
+        return None
+    try:
+        parsed = json.loads(upload_stdout)
+        if isinstance(parsed, dict):
+            for key in ("id", "file_id", "drive_id"):
+                if parsed.get(key):
+                    return str(parsed[key])
+    except Exception:
+        pass
+    for pattern in (
+        r"(?:id|ID|Id)\s*[:=]\s*([A-Za-z0-9_-]{20,})",
+        r"/file/d/([A-Za-z0-9_-]{20,})",
+        r"\b([A-Za-z0-9_-]{25,})\b",
+    ):
+        match = re.search(pattern, upload_stdout)
+        if match:
+            return match.group(1)
+    return None
+
+
+def lookup_parent_catalog_id(parent_drive_id, catalog_path=MASTER_CATALOG_PATH):
+    """Look up the canonical catalog_id (e.g. FOX40-0014) for a raw master drive_id."""
+    if not Path(catalog_path).exists():
+        return None
+    catalog = json.loads(Path(catalog_path).read_text(encoding="utf-8"))
+    for entry in catalog:
+        if entry.get("drive_id") == parent_drive_id:
+            return entry.get("id")
+    return None
+
+
+def record_derivative(
+    derivative_drive_id,
+    filename,
+    parent_drive_id,
+    parent_raw_name=None,
+    job_slug=None,
+    mode=None,
+    resolution=None,
+    fps=59.94,
+    duration_sec=None,
+    catalog_path=MASTER_CATALOG_PATH,
+    index_path=DERIVATIVES_INDEX_PATH,
+):
+    """Upsert an uploaded pre-rendered derivative in catalog/derivatives_index.json."""
+    if not derivative_drive_id:
+        raise ValueError("derivative_drive_id is required to record a derivative")
+
+    parent_catalog_id = lookup_parent_catalog_id(parent_drive_id, catalog_path=catalog_path)
+    if not parent_catalog_id:
+        raise ValueError(
+            f"Parent drive_id '{parent_drive_id}' not found in {catalog_path}"
+        )
+
+    index_file = Path(index_path)
+    entries = []
+    if index_file.exists():
+        entries = json.loads(index_file.read_text(encoding="utf-8"))
+
+    record = {
+        "derivative_drive_id": derivative_drive_id,
+        "filename": filename,
+        "parent_catalog_id": parent_catalog_id,
+        "parent_drive_id": parent_drive_id,
+    }
+    if parent_raw_name:
+        record["parent_raw_name"] = parent_raw_name
+    if job_slug:
+        record["job_slug"] = job_slug
+    if mode:
+        record["mode"] = mode
+    if resolution:
+        record["resolution"] = resolution
+    if fps is not None:
+        record["fps"] = fps
+    if duration_sec is not None:
+        record["duration_sec"] = round(float(duration_sec), 3)
+
+    updated = False
+    for i, existing in enumerate(entries):
+        if (
+            existing.get("derivative_drive_id") == derivative_drive_id
+            or existing.get("filename") == filename
+        ):
+            entries[i] = record
+            updated = True
+            break
+    if not updated:
+        entries.append(record)
+
+    index_file.parent.mkdir(parents=True, exist_ok=True)
+    index_file.write_text(json.dumps(entries, indent=2) + "\n", encoding="utf-8")
+    return record
+
+
 def verify_mp4(mp4_path):
     cmd = [
         FFPROBE_CMD, "-v", "error",
@@ -315,16 +419,19 @@ def verify_mp4(mp4_path):
     return False
 
 
-
 def upload_to_drive(mp4_path):
     cmd = [GDRIVE_CMD, "mutate", "upload", str(mp4_path), "--parent", DRIVE_DEST_FOLDER]
     ok, out = run_cmd(cmd, f"Uploading {mp4_path.name} to 08_Ready_For_YouTube_and_TikTok")
     if ok:
         print(f"    {out.strip()}")
-    return ok
+        return True, parse_uploaded_drive_id(out)
+    return False, None
 
 
 def main():
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+
     # Ensure gdrive is initialized
     subprocess.run([GDRIVE_CMD, "--version"], capture_output=True)
 
@@ -338,7 +445,21 @@ def main():
         for out_spec in job["outputs"]:
             mp4_path = convert_clip(raw_path, out_spec)
             if mp4_path and verify_mp4(mp4_path):
-                upload_to_drive(mp4_path)
+                ok, uploaded_id = upload_to_drive(mp4_path)
+                if ok and uploaded_id:
+                    resolution = "1080x1920" if out_spec["mode"] == "9x16_vertical" else "1920x1080"
+                    duration_sec = float(out_spec["t"]) if out_spec.get("t") else None
+                    record_derivative(
+                        derivative_drive_id=uploaded_id,
+                        filename=out_spec["name"],
+                        parent_drive_id=job["drive_id"],
+                        parent_raw_name=job["raw_name"],
+                        job_slug=job["slug"],
+                        mode=out_spec["mode"],
+                        resolution=resolution,
+                        fps=59.94,
+                        duration_sec=duration_sec,
+                    )
                 generated_files.append(mp4_path.name)
 
         # Remove large raw file after converting its outputs to keep disk clean

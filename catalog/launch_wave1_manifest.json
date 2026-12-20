@@ -1,72 +1,391 @@
 [
   {
     "id": "MTV_01",
-    "title": "1989 Michael Jordan Uncut Practice | B-Roll & Breds",
-    "mp4": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\01_Master_Tape_Vault_Launch\\MTV_01_1989_Michael_Jordan_Uncut_Practice_5994fps.mp4",
-    "yt_thumb": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\01_Master_Tape_Vault_Launch\\MTV_01_YT_Thumb_1280x720.jpg",
-    "vert_cover": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\01_Master_Tape_Vault_Launch\\MTV_01_Vertical_Cover_1080x1920.jpg"
+    "channel": "Deadstock Tapes",
+    "franchise": "B-Roll & Breds",
+    "title": "Michael Jordan Uncut 1989 Practice | B-Roll & Breds",
+    "mp4": "ready_to_post/01_Master_Tape_Vault_Launch/MTV_01_1989_Michael_Jordan_Uncut_Practice_5994fps.mp4",
+    "yt_thumb": "assets/thumbnails/deadstock_tapes/MTV_01_YT_Thumb_1280x720.jpg",
+    "yt_thumb_drive_id": "1oZQJvyE_aFWUoUQKtt9ieHfBO3a6_xL1",
+    "vert_cover": "assets/thumbnails/deadstock_tapes/MTV_01_Vertical_Cover_1080x1920.jpg",
+    "vert_cover_drive_id": "1Jkw4RbtujajidS9pfDv2lcgVEI2X_6eh",
+    "sources": [
+      {
+        "catalog_id": "FOX40-0014",
+        "source_drive_id": "1bBHLUU0QnRcwxtIFvFLHEJr58zW-0HF4",
+        "derivative_drive_id": "1r_CHsukl4CL50hEl19wlgOzMh31Ko6-_",
+        "tier": "Tier 1: Crown Jewels",
+        "curated_vault": "Vault_02_Sports_Legends_and_Nostalgia",
+        "franchise": "B-Roll & Breds"
+      }
+    ],
+    "formats": {
+      "short_9x16": {
+        "relative_path": "ready_to_post/01_Master_Tape_Vault_Launch/MTV_01_1989_Michael_Jordan_Uncut_Practice_5994fps.mp4",
+        "drive_id": "1y8IJNn8PJj7er0UUbA6RCUXAboGoG704",
+        "resolution": "1080x1920",
+        "fps": 59.94,
+        "duration_sec": 43.043
+      },
+      "longform_16x9": {
+        "relative_path": "ready_to_post/01_Master_Tape_Vault_Launch/MTV_01_1989_Michael_Jordan_Uncut_Practice_16x9_5994fps.mp4",
+        "drive_id": null,
+        "resolution": null,
+        "fps": null,
+        "duration_sec": null
+      }
+    }
   },
   {
     "id": "MTV_02",
-    "title": "2002 WCF Kobe & Shaq Locker Room | The Tunnel Tape",
-    "mp4": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\01_Master_Tape_Vault_Launch\\MTV_02_2002_Kobe_Bryant_Shaq_vs_Kings_WCF_5994fps.mp4",
-    "yt_thumb": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\01_Master_Tape_Vault_Launch\\MTV_02_YT_Thumb_1280x720.jpg",
-    "vert_cover": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\01_Master_Tape_Vault_Launch\\MTV_02_Vertical_Cover_1080x1920.jpg"
+    "channel": "Deadstock Tapes",
+    "franchise": "The Tunnel Tape",
+    "title": "Kobe & Shaq Raw 2002 WCF Lockers | The Tunnel Tape",
+    "mp4": "ready_to_post/01_Master_Tape_Vault_Launch/MTV_02_2002_Kobe_Bryant_Shaq_vs_Kings_WCF_5994fps.mp4",
+    "yt_thumb": "assets/thumbnails/deadstock_tapes/MTV_02_YT_Thumb_1280x720.jpg",
+    "yt_thumb_drive_id": "1ZS69YXZdDKwhR55qutoE9RtjZBh7FwoH",
+    "vert_cover": "assets/thumbnails/deadstock_tapes/MTV_02_Vertical_Cover_1080x1920.jpg",
+    "vert_cover_drive_id": "1tlqDr7qeyYH9KBmmyMphFxcdeC9yLxBr",
+    "sources": [
+      {
+        "catalog_id": "FOX40-0029",
+        "source_drive_id": "1q5sBG3EPAq7LPCitDoSoDPdsNkYaxNYh",
+        "tier": "Tier 1: Crown Jewels",
+        "curated_vault": "Vault_02_Sports_Legends_and_Nostalgia",
+        "franchise": "The Tunnel Tape"
+      }
+    ],
+    "formats": {
+      "short_9x16": {
+        "relative_path": "ready_to_post/01_Master_Tape_Vault_Launch/MTV_02_2002_Kobe_Bryant_Shaq_vs_Kings_WCF_5994fps.mp4",
+        "drive_id": "1tGDWgSp-4ZeZUpFoJ8IDmIEiKSsXF-Hk",
+        "resolution": "1080x1920",
+        "fps": 59.94,
+        "duration_sec": 44.611
+      },
+      "longform_16x9": {
+        "relative_path": "ready_to_post/01_Master_Tape_Vault_Launch/MTV_02_2002_Kobe_Bryant_Shaq_vs_Kings_WCF_16x9_5994fps.mp4",
+        "drive_id": null,
+        "resolution": null,
+        "fps": null,
+        "duration_sec": null
+      }
+    }
   },
   {
     "id": "MTV_03",
-    "title": "1990s Terry Bradshaw Studio Blooper | The Raw Feed",
-    "mp4": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\01_Master_Tape_Vault_Launch\\MTV_03_1990s_FOX_NFL_Sunday_Bradshaw_Howie_Long_5994fps.mp4",
-    "yt_thumb": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\01_Master_Tape_Vault_Launch\\MTV_03_YT_Thumb_1280x720.jpg",
-    "vert_cover": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\01_Master_Tape_Vault_Launch\\MTV_03_Vertical_Cover_1080x1920.jpg"
+    "channel": "Deadstock Tapes",
+    "franchise": "The Raw Feed",
+    "title": "Howie Long & Bradshaw Off-Air | The Raw Feed",
+    "mp4": "ready_to_post/01_Master_Tape_Vault_Launch/MTV_03_1990s_FOX_NFL_Sunday_Bradshaw_Howie_Long_5994fps.mp4",
+    "yt_thumb": "assets/thumbnails/deadstock_tapes/MTV_03_YT_Thumb_1280x720.jpg",
+    "yt_thumb_drive_id": "1AImCkDe1rx6y6hN6K4UNg5m71yMAUIj7",
+    "vert_cover": "assets/thumbnails/deadstock_tapes/MTV_03_Vertical_Cover_1080x1920.jpg",
+    "vert_cover_drive_id": "1_-0yVLbsjFe2qdZ43FMezins6lsEY_G-",
+    "sources": [
+      {
+        "catalog_id": "FOX40-0095",
+        "source_drive_id": "1XkgAN8rxcF1fwPU14oPctQ85oRb7ke0b",
+        "tier": "Tier 2: High Significance",
+        "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
+        "franchise": "The Raw Feed"
+      }
+    ],
+    "formats": {
+      "short_9x16": {
+        "relative_path": "ready_to_post/01_Master_Tape_Vault_Launch/MTV_03_1990s_FOX_NFL_Sunday_Bradshaw_Howie_Long_5994fps.mp4",
+        "drive_id": "1yJQk_wz_f4sDHrzDaIrh7tAG6Ot590ak",
+        "resolution": "1080x1920",
+        "fps": 59.94,
+        "duration_sec": 45.145
+      },
+      "longform_16x9": {
+        "relative_path": "ready_to_post/01_Master_Tape_Vault_Launch/MTV_03_1990s_FOX_NFL_Sunday_Bradshaw_Howie_Long_16x9_5994fps.mp4",
+        "drive_id": null,
+        "resolution": null,
+        "fps": null,
+        "duration_sec": null
+      }
+    }
   },
   {
     "id": "MTV_04",
-    "title": "2000 Air Jordan 11 Mall Stampede | B-Roll & Breds",
-    "mp4": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\01_Master_Tape_Vault_Launch\\MTV_04_2000_Air_Jordan_XI_XVI_Foot_Locker_Mall_Riot_5994fps.mp4",
-    "yt_thumb": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\01_Master_Tape_Vault_Launch\\MTV_04_YT_Thumb_1280x720.jpg",
-    "vert_cover": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\01_Master_Tape_Vault_Launch\\MTV_04_Vertical_Cover_1080x1920.jpg"
+    "channel": "Deadstock Tapes",
+    "franchise": "B-Roll & Breds",
+    "title": "Air Jordan 11 Mall Riot (2000) | B-Roll & Breds",
+    "mp4": "ready_to_post/01_Master_Tape_Vault_Launch/MTV_04_2000_Air_Jordan_XI_XVI_Foot_Locker_Mall_Riot_5994fps.mp4",
+    "yt_thumb": "assets/thumbnails/deadstock_tapes/MTV_04_YT_Thumb_1280x720.jpg",
+    "yt_thumb_drive_id": "13uihhkz4WHG_rHm_jmQKoiYGBDGIZwwo",
+    "vert_cover": "assets/thumbnails/deadstock_tapes/MTV_04_Vertical_Cover_1080x1920.jpg",
+    "vert_cover_drive_id": "139KJ_mAX1XVxtwUiix5LVCHnFMvAANns",
+    "sources": [
+      {
+        "catalog_id": "FOX40-0030",
+        "source_drive_id": "1lob1KkNCXPYUimcM2MKU30_gYMZI-sAY",
+        "tier": "Tier 1: Crown Jewels",
+        "curated_vault": "Vault_02_Sports_Legends_and_Nostalgia",
+        "franchise": "B-Roll & Breds"
+      }
+    ],
+    "formats": {
+      "short_9x16": {
+        "relative_path": "ready_to_post/01_Master_Tape_Vault_Launch/MTV_04_2000_Air_Jordan_XI_XVI_Foot_Locker_Mall_Riot_5994fps.mp4",
+        "drive_id": "1DUzPUhkK88qAAUNAqR1NG9CpK9mrkGzz",
+        "resolution": "1080x1920",
+        "fps": 59.94,
+        "duration_sec": 44.111
+      },
+      "longform_16x9": {
+        "relative_path": "ready_to_post/01_Master_Tape_Vault_Launch/MTV_04_2000_Air_Jordan_XI_XVI_Foot_Locker_Mall_Riot_16x9_5994fps.mp4",
+        "drive_id": null,
+        "resolution": null,
+        "fps": null,
+        "duration_sec": null
+      }
+    }
   },
   {
     "id": "MTV_05",
-    "title": "1988 World Series Dodgers Dugout | The Tunnel Tape",
-    "mp4": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\01_Master_Tape_Vault_Launch\\MTV_05_1988_World_Series_As_Dodgers_and_80s_NFL_Gastineau_5994fps.mp4",
-    "yt_thumb": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\01_Master_Tape_Vault_Launch\\MTV_05_YT_Thumb_1280x720.jpg",
-    "vert_cover": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\01_Master_Tape_Vault_Launch\\MTV_05_Vertical_Cover_1080x1920.jpg"
+    "channel": "Deadstock Tapes",
+    "franchise": "The Tunnel Tape",
+    "title": "1988 World Series Uncut Dugout | The Tunnel Tape",
+    "mp4": "ready_to_post/01_Master_Tape_Vault_Launch/MTV_05_1988_World_Series_As_Dodgers_and_80s_NFL_Gastineau_5994fps.mp4",
+    "yt_thumb": "assets/thumbnails/deadstock_tapes/MTV_05_YT_Thumb_1280x720.jpg",
+    "yt_thumb_drive_id": "1a2-AeC1q9esD_05J0wHaME7FzyIEKcAU",
+    "vert_cover": "assets/thumbnails/deadstock_tapes/MTV_05_Vertical_Cover_1080x1920.jpg",
+    "vert_cover_drive_id": "1jrZClc5pHV0X_EMmYj5gCj-ypuS63Mao",
+    "sources": [
+      {
+        "catalog_id": "FOX40-0634",
+        "source_drive_id": "1qqMRQaaT-Wu-rB0JDS_6-FBYHK8AxNIy",
+        "tier": "Tier 3: Daily / Stock",
+        "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
+        "franchise": "The Tunnel Tape"
+      }
+    ],
+    "formats": {
+      "short_9x16": {
+        "relative_path": "ready_to_post/01_Master_Tape_Vault_Launch/MTV_05_1988_World_Series_As_Dodgers_and_80s_NFL_Gastineau_5994fps.mp4",
+        "drive_id": "1hfHvqgKbWHT2CaQoyIL_6rquFYmQylbg",
+        "resolution": "1080x1920",
+        "fps": 59.94,
+        "duration_sec": 43.076
+      },
+      "longform_16x9": {
+        "relative_path": "ready_to_post/01_Master_Tape_Vault_Launch/MTV_05_1988_World_Series_As_Dodgers_and_80s_NFL_Gastineau_16x9_5994fps.mp4",
+        "drive_id": null,
+        "resolution": null,
+        "fps": null,
+        "duration_sec": null
+      }
+    }
   },
   {
     "id": "UCF_01",
-    "title": "Dorothea Puente 1426 F St Dig | Case Files",
-    "mp4": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\02_Unaired_Case_Files_Launch\\UCF_01_1988_Dorothea_Puente_Trial_3D_Model_Body_Bags_5994fps.mp4",
-    "yt_thumb": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\02_Unaired_Case_Files_Launch\\UCF_01_YT_Thumb_1280x720.jpg",
-    "vert_cover": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\02_Unaired_Case_Files_Launch\\UCF_01_Vertical_Cover_1080x1920.jpg"
+    "channel": "Unaired Case Files",
+    "franchise": "Case Files",
+    "title": "Dorothea Puente 1988 Crime Scene | Case Files",
+    "mp4": "ready_to_post/02_Unaired_Case_Files_Launch/UCF_01_1988_Dorothea_Puente_Trial_3D_Model_Body_Bags_5994fps.mp4",
+    "yt_thumb": "assets/thumbnails/unaired_case_files/UCF_01_YT_Thumb_1280x720.jpg",
+    "yt_thumb_drive_id": "1DA-3yML-fyIxE9otb8MHvJNxt7L7Ws-u",
+    "vert_cover": "assets/thumbnails/unaired_case_files/UCF_01_Vertical_Cover_1080x1920.jpg",
+    "vert_cover_drive_id": "1g15FNzF95gulcbn0pObipl0pzT9FYTTB",
+    "sources": [
+      {
+        "catalog_id": "FOX40-0007",
+        "source_drive_id": "10T08RUfxWMBfV18ydgcpwZTjpd4V4F9O",
+        "tier": "Tier 1: Crown Jewels",
+        "curated_vault": "Vault_01_True_Crime_Investigative",
+        "franchise": "Case Files"
+      },
+      {
+        "catalog_id": "FOX40-0005",
+        "source_drive_id": "1Gjtc4Vy0sb5tKWnSSaNzvelmAS_PEBLv",
+        "tier": "Tier 1: Crown Jewels",
+        "curated_vault": "Vault_01_True_Crime_Investigative",
+        "franchise": "Case Files"
+      }
+    ],
+    "formats": {
+      "short_9x16": {
+        "relative_path": "ready_to_post/02_Unaired_Case_Files_Launch/UCF_01_1988_Dorothea_Puente_Trial_3D_Model_Body_Bags_5994fps.mp4",
+        "drive_id": "1TUxrZowf7kDhuucUjgYLqAInE-By0Rle",
+        "resolution": "1080x1920",
+        "fps": 59.94,
+        "duration_sec": 46.113
+      },
+      "longform_16x9": {
+        "relative_path": "ready_to_post/02_Unaired_Case_Files_Launch/UCF_01_1988_Dorothea_Puente_Trial_3D_Model_Body_Bags_16x9_5994fps.mp4",
+        "drive_id": null,
+        "resolution": null,
+        "fps": null,
+        "duration_sec": null
+      }
+    }
   },
   {
     "id": "UCF_02",
-    "title": "1991 Good Guys Hostage Siege SWAT | Case Files",
-    "mp4": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\02_Unaired_Case_Files_Launch\\UCF_02_1991_Sacramento_Good_Guys_Hostage_SWAT_Raid_5994fps.mp4",
-    "yt_thumb": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\02_Unaired_Case_Files_Launch\\UCF_02_YT_Thumb_1280x720.jpg",
-    "vert_cover": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\02_Unaired_Case_Files_Launch\\UCF_02_Vertical_Cover_1080x1920.jpg"
+    "channel": "Unaired Case Files",
+    "franchise": "Case Files",
+    "title": "1991 Good Guys Hostage SWAT Raid | Case Files",
+    "mp4": "ready_to_post/02_Unaired_Case_Files_Launch/UCF_02_1991_Sacramento_Good_Guys_Hostage_SWAT_Raid_5994fps.mp4",
+    "yt_thumb": "assets/thumbnails/unaired_case_files/UCF_02_YT_Thumb_1280x720.jpg",
+    "yt_thumb_drive_id": "1RNwIKkY5xMUmUhNERpzK_rtHsyEWOrcK",
+    "vert_cover": "assets/thumbnails/unaired_case_files/UCF_02_Vertical_Cover_1080x1920.jpg",
+    "vert_cover_drive_id": "1aVYIwOl1QYJfwLiAID-bKD0jR_TRFPlI",
+    "sources": [
+      {
+        "catalog_id": "FOX40-0058",
+        "source_drive_id": "1BFP3N8xKoHMYjOP9ihmerE7nafQQQSiU",
+        "tier": "Tier 2: High Significance",
+        "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
+        "franchise": "Case Files"
+      }
+    ],
+    "formats": {
+      "short_9x16": {
+        "relative_path": "ready_to_post/02_Unaired_Case_Files_Launch/UCF_02_1991_Sacramento_Good_Guys_Hostage_SWAT_Raid_5994fps.mp4",
+        "drive_id": "11KCIn8yTK9Yrf8kTqPyMnlRxzG8B_hnM",
+        "resolution": "1080x1920",
+        "fps": 59.94,
+        "duration_sec": 45.128
+      },
+      "longform_16x9": {
+        "relative_path": "ready_to_post/02_Unaired_Case_Files_Launch/UCF_02_1991_Sacramento_Good_Guys_Hostage_SWAT_Raid_16x9_5994fps.mp4",
+        "drive_id": null,
+        "resolution": null,
+        "fps": null,
+        "duration_sec": null
+      }
+    }
   },
   {
     "id": "UCF_03",
-    "title": "2002 Jane Doe Border Operation | Case Files",
-    "mp4": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\02_Unaired_Case_Files_Launch\\UCF_03_2002_Jane_Doe_Dumpster_Forensic_Clay_Bust_5994fps.mp4",
-    "yt_thumb": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\02_Unaired_Case_Files_Launch\\UCF_03_YT_Thumb_1280x720.jpg",
-    "vert_cover": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\02_Unaired_Case_Files_Launch\\UCF_03_Vertical_Cover_1080x1920.jpg"
+    "channel": "Unaired Case Files",
+    "franchise": "Case Files",
+    "title": "Unsolved 2002 Jane Doe Cold Case | Case Files",
+    "mp4": "ready_to_post/02_Unaired_Case_Files_Launch/UCF_03_2002_Jane_Doe_Dumpster_Forensic_Clay_Bust_5994fps.mp4",
+    "yt_thumb": "assets/thumbnails/unaired_case_files/UCF_03_YT_Thumb_1280x720.jpg",
+    "yt_thumb_drive_id": "1qEKk0rrpxcz3it9Y-qm1viKLnlUCkIsp",
+    "vert_cover": "assets/thumbnails/unaired_case_files/UCF_03_Vertical_Cover_1080x1920.jpg",
+    "vert_cover_drive_id": "1GUGAbVnO6GnWDh8qXzXG9q1pAzHouz_O",
+    "sources": [
+      {
+        "catalog_id": "FOX40-0054",
+        "source_drive_id": "15wtFghVlNPq75Gv3i-wmY9aRCELxufPT",
+        "tier": "Tier 2: High Significance",
+        "curated_vault": "Vault_01_True_Crime_Investigative",
+        "franchise": "Case Files"
+      }
+    ],
+    "formats": {
+      "short_9x16": {
+        "relative_path": "ready_to_post/02_Unaired_Case_Files_Launch/UCF_03_2002_Jane_Doe_Dumpster_Forensic_Clay_Bust_5994fps.mp4",
+        "drive_id": "1Fm7tPOr2fS4m3yT_DPhCTEsUy9c1h7oz",
+        "resolution": "1080x1920",
+        "fps": 59.94,
+        "duration_sec": 47.114
+      },
+      "longform_16x9": {
+        "relative_path": "ready_to_post/02_Unaired_Case_Files_Launch/UCF_03_2002_Jane_Doe_Dumpster_Forensic_Clay_Bust_16x9_5994fps.mp4",
+        "drive_id": null,
+        "resolution": null,
+        "fps": null,
+        "duration_sec": null
+      }
+    }
   },
   {
     "id": "UCF_04",
-    "title": "1999 Synagogue Arson Wave Standoff | Case Files",
-    "mp4": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\02_Unaired_Case_Files_Launch\\UCF_04_1999_Sacramento_Synagogue_Arson_Terror_Case_5994fps.mp4",
-    "yt_thumb": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\02_Unaired_Case_Files_Launch\\UCF_04_YT_Thumb_1280x720.jpg",
-    "vert_cover": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\02_Unaired_Case_Files_Launch\\UCF_04_Vertical_Cover_1080x1920.jpg"
+    "channel": "Unaired Case Files",
+    "franchise": "Case Files",
+    "title": "1999 Sacramento Arson ATF Manhunt | Case Files",
+    "mp4": "ready_to_post/02_Unaired_Case_Files_Launch/UCF_04_1999_Sacramento_Synagogue_Arson_Terror_Case_5994fps.mp4",
+    "yt_thumb": "assets/thumbnails/unaired_case_files/UCF_04_YT_Thumb_1280x720.jpg",
+    "yt_thumb_drive_id": "1hQeGhBf236uhAOH5OpfoVPOupSOo_uEx",
+    "vert_cover": "assets/thumbnails/unaired_case_files/UCF_04_Vertical_Cover_1080x1920.jpg",
+    "vert_cover_drive_id": "1aRL8xDBlIZya5IYyfBQIATv78i7uOcfn",
+    "sources": [
+      {
+        "catalog_id": "FOX40-0678",
+        "source_drive_id": "13OxqgxMhAaZOY6bJA4HEr0x-kU8x2eMq",
+        "tier": "Tier 3: Daily / Stock",
+        "curated_vault": "Vault_03_Historic_Disasters_and_Environment",
+        "franchise": "Case Files"
+      },
+      {
+        "catalog_id": "FOX40-0679",
+        "source_drive_id": "1Iru6hozKK7epNRTVMs1Ecattn15jCrk_",
+        "tier": "Tier 3: Daily / Stock",
+        "curated_vault": "Vault_01_True_Crime_Investigative",
+        "franchise": "Case Files"
+      }
+    ],
+    "formats": {
+      "short_9x16": {
+        "relative_path": "ready_to_post/02_Unaired_Case_Files_Launch/UCF_04_1999_Sacramento_Synagogue_Arson_Terror_Case_5994fps.mp4",
+        "drive_id": "1BTgYHaUc6-DTkvh8VAquQ8xN0SMVMcjA",
+        "resolution": "1080x1920",
+        "fps": 59.94,
+        "duration_sec": 45.112
+      },
+      "longform_16x9": {
+        "relative_path": "ready_to_post/02_Unaired_Case_Files_Launch/UCF_04_1999_Sacramento_Synagogue_Arson_Terror_Case_16x9_5994fps.mp4",
+        "drive_id": null,
+        "resolution": null,
+        "fps": null,
+        "duration_sec": null
+      }
+    }
   },
   {
     "id": "UCF_05",
-    "title": "2018 Camp Fire Paradise Drone Flight | Case Files",
-    "mp4": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\02_Unaired_Case_Files_Launch\\UCF_05_California_Megafire_Carr_Inferno_DC10_Drop_Paradise_Drone_5994fps.mp4",
-    "yt_thumb": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\02_Unaired_Case_Files_Launch\\UCF_05_YT_Thumb_1280x720.jpg",
-    "vert_cover": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_launch_wave1_build\\ready_to_post\\02_Unaired_Case_Files_Launch\\UCF_05_Vertical_Cover_1080x1920.jpg"
+    "channel": "Unaired Case Files",
+    "franchise": "Case Files",
+    "title": "California Megafire DC-10 & Drone | Case Files",
+    "mp4": "ready_to_post/02_Unaired_Case_Files_Launch/UCF_05_California_Megafire_Carr_Inferno_DC10_Drop_Paradise_Drone_5994fps.mp4",
+    "yt_thumb": "assets/thumbnails/unaired_case_files/UCF_05_YT_Thumb_1280x720.jpg",
+    "yt_thumb_drive_id": "1dyHFnloYnIpPI91ePU3c_qpG0vS3MhJW",
+    "vert_cover": "assets/thumbnails/unaired_case_files/UCF_05_Vertical_Cover_1080x1920.jpg",
+    "vert_cover_drive_id": "1cH_Yk3ock8lLzYTUID-Gb-7lqWoKFyZV",
+    "sources": [
+      {
+        "catalog_id": "FOX40-0626",
+        "source_drive_id": "1R-sH0emn3N-iqhtQxpKNKlDbnyLofc-y",
+        "tier": "Tier 3: Daily / Stock",
+        "curated_vault": "Vault_03_Historic_Disasters_and_Environment",
+        "franchise": "Case Files"
+      },
+      {
+        "catalog_id": "FOX40-1616",
+        "source_drive_id": "1JbCHTThau814vAAto_WR-cQCCXJHUDZd",
+        "tier": "Tier 3: Daily / Stock",
+        "curated_vault": "Vault_03_Historic_Disasters_and_Environment",
+        "franchise": "Case Files"
+      },
+      {
+        "catalog_id": "FOX40-0021",
+        "source_drive_id": "1M1RGpWo7wMpLCg1bFvmZPpo-otnT7vZ8",
+        "tier": "Tier 1: Crown Jewels",
+        "curated_vault": "Vault_03_Historic_Disasters_and_Environment",
+        "franchise": "Case Files"
+      }
+    ],
+    "formats": {
+      "short_9x16": {
+        "relative_path": "ready_to_post/02_Unaired_Case_Files_Launch/UCF_05_California_Megafire_Carr_Inferno_DC10_Drop_Paradise_Drone_5994fps.mp4",
+        "drive_id": "11cHTLZrqLQESAFAvnS_ZW70MORq-99IY",
+        "resolution": "1080x1920",
+        "fps": 59.94,
+        "duration_sec": 48.165
+      },
+      "longform_16x9": {
+        "relative_path": "ready_to_post/02_Unaired_Case_Files_Launch/UCF_05_California_Megafire_Carr_Inferno_DC10_Drop_Paradise_Drone_16x9_5994fps.mp4",
+        "drive_id": null,
+        "resolution": null,
+        "fps": null,
+        "duration_sec": null
+      }
+    }
   }
 ]

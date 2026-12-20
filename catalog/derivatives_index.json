@@ -1,0 +1,47 @@
+[
+  {
+    "derivative_drive_id": "1r_CHsukl4CL50hEl19wlgOzMh31Ko6-_",
+    "filename": "01B_1989_Michael_Jordan_Full_Reel_Motta_and_MJ_16x9_Master_60fps.mp4",
+    "parent_catalog_id": "FOX40-0014",
+    "parent_drive_id": "1bBHLUU0QnRcwxtIFvFLHEJr58zW-0HF4",
+    "parent_raw_name": "FOR_AMY_2__Untitled_03_6039347.mov",
+    "job_slug": "01_1989_Michael_Jordan_vs_Kings",
+    "mode": "16x9_master",
+    "resolution": "1920x1080",
+    "fps": 59.94,
+    "duration_sec": 89.1
+  },
+  {
+    "derivative_drive_id": "16GOdNLSbiB90Xm6qhBobqG7H8nWDbIn7",
+    "filename": "02A_2004_Kings_Bibby_vs_Pistons_16x9_Master_60fps.mp4",
+    "parent_catalog_id": "FOX40-0701",
+    "parent_drive_id": "1rdjYjWSegAETU0IqAwxMQ18ZVC3pGxXq",
+    "parent_raw_name": "FOR_KATIE__Untitled_05_8082294.mov",
+    "job_slug": "02_2004_Kings_Bibby_PowderBlue_vs_Pistons",
+    "mode": "16x9_master",
+    "resolution": "1920x1080",
+    "fps": 59.94
+  },
+  {
+    "derivative_drive_id": "1J09rulWONxIc817tHDlWzuwcNa9p7TJ-",
+    "filename": "03A_2000s_Kings_vs_76ers_Iverson_16x9_Master_60fps.mp4",
+    "parent_catalog_id": "FOX40-0011",
+    "parent_drive_id": "1w_bKc1LgWf49Of5teVCRpS2SJ4BK_rMD",
+    "parent_raw_name": "FOR_KATIE__Untitled_02_8082282.mov",
+    "job_slug": "03_2000s_Kings_vs_76ers_Allen_Iverson",
+    "mode": "16x9_master",
+    "resolution": "1920x1080",
+    "fps": 59.94
+  },
+  {
+    "derivative_drive_id": "173vUmZCtQb2q_hf2arrR5eEXxDC96jUm",
+    "filename": "04A_49ers_Steve_Mariucci_Press_Conf_16x9_Master_60fps.mp4",
+    "parent_catalog_id": "FOX40-0669",
+    "parent_drive_id": "1wJBQ1XI-shRLHTajO4TjHDeyc8XgWNCy",
+    "parent_raw_name": "FOR_KATIE__Untitled_08_7759698.mov",
+    "job_slug": "04_49ers_Coach_Steve_Mariucci",
+    "mode": "16x9_master",
+    "resolution": "1920x1080",
+    "fps": 59.94
+  }
+]
