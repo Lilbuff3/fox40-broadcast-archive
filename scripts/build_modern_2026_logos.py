@@ -1,6 +1,11 @@
 import pathlib
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+try:
+    from wave1_packaging import build_ucf_logo_v1_combined
+except ImportError:
+    from scripts.wave1_packaging import build_ucf_logo_v1_combined
+
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT_DIR = REPO_ROOT / "assets" / "branding"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -129,47 +134,14 @@ def build_mtv_logo_v2_dual_spool():
 
 def build_ucf_logo_v1_viewfinder():
     """
-    Modern 2026 Trend 1: Stark Editorial Duotone + Negative Space ('The Redacted Viewfinder')
-    Pitch Black (#08090C) + Bone White (#F4F1EA) + Forensic Signal Red (#EF4444)
+    Delegates to the canonical combined Viewfinder + Redacted 'U' logo builder so
+    Modern2026_UnairedCaseFiles_Logo_V1_Viewfinder.png is never overwritten with the legacy icon.
     """
-    W = 1000 * SS
-    im = Image.new("RGBA", (W, W), (8, 9, 12, 255))
-    draw = ImageDraw.Draw(im)
-
-    bone = (244, 241, 234, 255)
-    crimson = (239, 68, 68, 255)
-    dark = (8, 9, 12, 255)
-
-    # 4 Bold Geometric Viewfinder / Evidence Frame Corner Brackets
-    b_len = 170 * SS
-    b_thick = 48 * SS
-    m = 190 * SS
-
-    # Top-Left bracket
-    draw.rectangle([m, m, m + b_len, m + b_thick], fill=bone)
-    draw.rectangle([m, m, m + b_thick, m + b_len], fill=bone)
-
-    # Bottom-Left bracket
-    draw.rectangle([m, W - m - b_thick, m + b_len, W - m], fill=bone)
-    draw.rectangle([m, W - m - b_len, m + b_thick, W - m], fill=bone)
-
-    # Bottom-Right bracket
-    draw.rectangle([W - m - b_len, W - m - b_thick, W - m, W - m], fill=bone)
-    draw.rectangle([W - m - b_thick, W - m - b_len, W - m, W - m], fill=bone)
-
-    # Top-Right: Instead of a static bracket, a bold glowing Signal Crimson REC Circle!
-    rec_r = 68 * SS
-    rcx, rcy = W - m - rec_r, m + rec_r
-    draw.ellipse([rcx - rec_r, rcy - rec_r, rcx + rec_r, rcy + rec_r], fill=crimson)
-
-    # Center Negative-Space Hook: Two redacted document bars, with the lower bar in Crimson and sliced by a forensic magnifier/slash angle
-    draw_rounded_rect(draw, [310 * SS, 405 * SS, 690 * SS, 485 * SS], radius=16 * SS, fill=bone)
-    draw_rounded_rect(draw, [310 * SS, 525 * SS, 595 * SS, 605 * SS], radius=16 * SS, fill=crimson)
-
-    out = im.resize((1000, 1000), Image.Resampling.LANCZOS).convert("RGB")
-    p = OUT_DIR / "Modern2026_UnairedCaseFiles_Logo_V1_Viewfinder.png"
-    out.save(p, quality=96)
-    return p
+    v2_path = OUT_DIR / "Modern2026_UnairedCaseFiles_Logo_V2_RedactedU.png"
+    v1_path = OUT_DIR / "Modern2026_UnairedCaseFiles_Logo_V1_Viewfinder.png"
+    if not v2_path.exists():
+        build_ucf_logo_v2_monogram()
+    return build_ucf_logo_v1_combined(v2_path=v2_path, out_path=v1_path)
 
 
 def build_ucf_logo_v2_monogram():
@@ -336,8 +308,8 @@ def build_comparison_board(paths):
 
 
 if __name__ == "__main__":
-    p3 = build_ucf_logo_v1_viewfinder()
     p4 = build_ucf_logo_v2_monogram()
+    p3 = build_ucf_logo_v1_viewfinder()
     print("Generated modern 2026 Unaired Case Files logos in assets/branding/:")
     for f in (p3, p4):
         print(" ->", f)

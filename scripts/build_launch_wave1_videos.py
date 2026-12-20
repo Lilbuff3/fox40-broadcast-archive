@@ -7,9 +7,26 @@ import shutil
 import subprocess
 import sys
 import time
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-import edge_tts
+try:
+    import edge_tts
+except ImportError:
+    edge_tts = None
+
+try:
+    from wave1_packaging import (
+        WAVE1_PACKAGING_BY_ID,
+        apply_vcr_osd_and_corner_hook,
+        build_vertical_cover_1080x1920,
+        extract_natural_full_frame_16x9,
+    )
+except ImportError:
+    from scripts.wave1_packaging import (
+        WAVE1_PACKAGING_BY_ID,
+        apply_vcr_osd_and_corner_hook,
+        build_vertical_cover_1080x1920,
+        extract_natural_full_frame_16x9,
+    )
 
 GDRIVE_BIN = shutil.which("gdrive") or "gdrive"
 FFMPEG_BIN = shutil.which("ffmpeg") or r"C:\ProgramData\chocolatey\bin\ffmpeg.exe"
@@ -47,11 +64,11 @@ VIDEOS = [
         "thumb_circle": (640, 340, 175),
         "thumb_seg_idx": 0,
         "thumb_offset_sec": 6.0,
-        "thumb_ts": 20.8,
-        "thumb_focus_y": 0.35,
-        "thumb_tc": "TC 02:14:89:23",
-        "thumb_hook": "UNAIRED 1989",
-        "thumb_hook_rgb": (255, 228, 0),
+        "thumb_ts": WAVE1_PACKAGING_BY_ID["MTV_01"]["yt_ts"],
+        "thumb_focus_y": WAVE1_PACKAGING_BY_ID["MTV_01"]["yt_fy"],
+        "thumb_tc": WAVE1_PACKAGING_BY_ID["MTV_01"]["tc"],
+        "thumb_hook": WAVE1_PACKAGING_BY_ID["MTV_01"]["hook"],
+        "thumb_hook_rgb": WAVE1_PACKAGING_BY_ID["MTV_01"]["hook_rgb"],
         "out_name": "MTV_01_1989_Michael_Jordan_Uncut_Practice_5994fps.mp4",
         "narration": (
             "Unseen 1989 master tape. Before Michael Jordan won a single NBA championship, "
@@ -97,11 +114,11 @@ VIDEOS = [
         "thumb_circle": (700, 320, 175),
         "thumb_seg_idx": 0,
         "thumb_offset_sec": 7.5,
-        "thumb_ts": 5.0,
-        "thumb_focus_y": 0.25,
-        "thumb_tc": "TC 05:28:02:08",
-        "thumb_hook": "2002 LOCKERS",
-        "thumb_hook_rgb": (255, 228, 0),
+        "thumb_ts": WAVE1_PACKAGING_BY_ID["MTV_02"]["yt_ts"],
+        "thumb_focus_y": WAVE1_PACKAGING_BY_ID["MTV_02"]["yt_fy"],
+        "thumb_tc": WAVE1_PACKAGING_BY_ID["MTV_02"]["tc"],
+        "thumb_hook": WAVE1_PACKAGING_BY_ID["MTV_02"]["hook"],
+        "thumb_hook_rgb": WAVE1_PACKAGING_BY_ID["MTV_02"]["hook_rgb"],
         "out_name": "MTV_02_2002_Kobe_Bryant_Shaq_vs_Kings_WCF_5994fps.mp4",
         "narration": (
             "May 2002. Inside the locker room during the most controversial playoff series in NBA history. "
@@ -152,11 +169,11 @@ VIDEOS = [
         "thumb_circle": (640, 340, 180),
         "thumb_seg_idx": 0,
         "thumb_offset_sec": 12.0,
-        "thumb_ts": 34.0,
-        "thumb_focus_y": 0.28,
-        "thumb_tc": "TC 11:12:95:04",
-        "thumb_hook": "OFF THE AIR",
-        "thumb_hook_rgb": (255, 228, 0),
+        "thumb_ts": WAVE1_PACKAGING_BY_ID["MTV_03"]["yt_ts"],
+        "thumb_focus_y": WAVE1_PACKAGING_BY_ID["MTV_03"]["yt_fy"],
+        "thumb_tc": WAVE1_PACKAGING_BY_ID["MTV_03"]["tc"],
+        "thumb_hook": WAVE1_PACKAGING_BY_ID["MTV_03"]["hook"],
+        "thumb_hook_rgb": WAVE1_PACKAGING_BY_ID["MTV_03"]["hook_rgb"],
         "out_name": "MTV_03_1990s_FOX_NFL_Sunday_Bradshaw_Howie_Long_5994fps.mp4",
         "narration": (
             "Hidden inside an unlabeled 1990s news tape, we discovered an exclusive behind-the-scenes "
@@ -207,11 +224,11 @@ VIDEOS = [
         "thumb_circle": (600, 380, 180),
         "thumb_seg_idx": 0,
         "thumb_offset_sec": 5.0,
-        "thumb_ts": 23.0,
-        "thumb_focus_y": 0.45,
-        "thumb_tc": "TC 12:23:00:11",
-        "thumb_hook": "$160 RIOT",
-        "thumb_hook_rgb": (255, 228, 0),
+        "thumb_ts": WAVE1_PACKAGING_BY_ID["MTV_04"]["yt_ts"],
+        "thumb_focus_y": WAVE1_PACKAGING_BY_ID["MTV_04"]["yt_fy"],
+        "thumb_tc": WAVE1_PACKAGING_BY_ID["MTV_04"]["tc"],
+        "thumb_hook": WAVE1_PACKAGING_BY_ID["MTV_04"]["hook"],
+        "thumb_hook_rgb": WAVE1_PACKAGING_BY_ID["MTV_04"]["hook_rgb"],
         "out_name": "MTV_04_2000_Air_Jordan_XI_XVI_Foot_Locker_Mall_Riot_5994fps.mp4",
         "narration": (
             "Before sneaker apps and online raffles, buying a pair of Air Jordans meant surviving "
@@ -262,11 +279,11 @@ VIDEOS = [
         "thumb_circle": (620, 360, 175),
         "thumb_seg_idx": 0,
         "thumb_offset_sec": 14.0,
-        "thumb_ts": 11.0,
-        "thumb_focus_y": 0.38,
-        "thumb_tc": "TC 10:15:88:01",
-        "thumb_hook": "1988 TUNNEL",
-        "thumb_hook_rgb": (255, 228, 0),
+        "thumb_ts": WAVE1_PACKAGING_BY_ID["MTV_05"]["yt_ts"],
+        "thumb_focus_y": WAVE1_PACKAGING_BY_ID["MTV_05"]["yt_fy"],
+        "thumb_tc": WAVE1_PACKAGING_BY_ID["MTV_05"]["tc"],
+        "thumb_hook": WAVE1_PACKAGING_BY_ID["MTV_05"]["hook"],
+        "thumb_hook_rgb": WAVE1_PACKAGING_BY_ID["MTV_05"]["hook_rgb"],
         "out_name": "MTV_05_1988_World_Series_As_Dodgers_and_80s_NFL_Gastineau_5994fps.mp4",
         "narration": (
             "Two legendary 1980s sports moments preserved on a single broadcast master reel. "
@@ -313,11 +330,11 @@ VIDEOS = [
         "thumb_circle": (640, 380, 190),
         "thumb_seg_idx": 0,
         "thumb_offset_sec": 6.5,
-        "thumb_ts": 8.0,
-        "thumb_focus_y": 0.45,
-        "thumb_tc": "TC 11:11:88:07",
-        "thumb_hook": "7 BODIES FOUND",
-        "thumb_hook_rgb": (255, 220, 0),
+        "thumb_ts": WAVE1_PACKAGING_BY_ID["UCF_01"]["yt_ts"],
+        "thumb_focus_y": WAVE1_PACKAGING_BY_ID["UCF_01"]["yt_fy"],
+        "thumb_tc": WAVE1_PACKAGING_BY_ID["UCF_01"]["tc"],
+        "thumb_hook": WAVE1_PACKAGING_BY_ID["UCF_01"]["hook"],
+        "thumb_hook_rgb": WAVE1_PACKAGING_BY_ID["UCF_01"]["hook_rgb"],
         "out_name": "UCF_01_1988_Dorothea_Puente_Trial_3D_Model_Body_Bags_5994fps.mp4",
         "narration": (
             "November 1988, Sacramento, California. Behind the white picket fence of 1426 F Street, "
@@ -375,11 +392,11 @@ VIDEOS = [
         "thumb_circle": (640, 360, 185),
         "thumb_seg_idx": 1,
         "thumb_offset_sec": 8.0,
-        "thumb_ts": 38.0,
-        "thumb_focus_y": 0.45,
-        "thumb_tc": "TC 04:04:91:21",
-        "thumb_hook": "41 HOSTAGES",
-        "thumb_hook_rgb": (255, 220, 0),
+        "thumb_ts": WAVE1_PACKAGING_BY_ID["UCF_02"]["yt_ts"],
+        "thumb_focus_y": WAVE1_PACKAGING_BY_ID["UCF_02"]["yt_fy"],
+        "thumb_tc": WAVE1_PACKAGING_BY_ID["UCF_02"]["tc"],
+        "thumb_hook": WAVE1_PACKAGING_BY_ID["UCF_02"]["hook"],
+        "thumb_hook_rgb": WAVE1_PACKAGING_BY_ID["UCF_02"]["hook_rgb"],
         "out_name": "UCF_02_1991_Sacramento_Good_Guys_Hostage_SWAT_Raid_5994fps.mp4",
         "narration": (
             "April fourth, 1991. Four heavily armed gunmen walk into a Good Guys electronics store in "
@@ -430,11 +447,11 @@ VIDEOS = [
         "thumb_circle": (740, 360, 175),
         "thumb_seg_idx": 2,
         "thumb_offset_sec": 6.0,
-        "thumb_ts": 12.0,
-        "thumb_focus_y": 0.42,
-        "thumb_tc": "TC 01:19:02:14",
-        "thumb_hook": "JANE DOE TAPE",
-        "thumb_hook_rgb": (255, 220, 0),
+        "thumb_ts": WAVE1_PACKAGING_BY_ID["UCF_03"]["yt_ts"],
+        "thumb_focus_y": WAVE1_PACKAGING_BY_ID["UCF_03"]["yt_fy"],
+        "thumb_tc": WAVE1_PACKAGING_BY_ID["UCF_03"]["tc"],
+        "thumb_hook": WAVE1_PACKAGING_BY_ID["UCF_03"]["hook"],
+        "thumb_hook_rgb": WAVE1_PACKAGING_BY_ID["UCF_03"]["hook_rgb"],
         "out_name": "UCF_03_2002_Jane_Doe_Dumpster_Forensic_Clay_Bust_5994fps.mp4",
         "narration": (
             "January 2002. When a woman's body was discovered inside a commercial dumpster with no "
@@ -486,11 +503,11 @@ VIDEOS = [
         "thumb_circle": (640, 350, 185),
         "thumb_seg_idx": 1,
         "thumb_offset_sec": 5.0,
-        "thumb_ts": 24.0,
-        "thumb_focus_y": 0.42,
-        "thumb_tc": "TC 06:18:99:03",
-        "thumb_hook": "3 ARSON FIRES",
-        "thumb_hook_rgb": (255, 220, 0),
+        "thumb_ts": WAVE1_PACKAGING_BY_ID["UCF_04"]["yt_ts"],
+        "thumb_focus_y": WAVE1_PACKAGING_BY_ID["UCF_04"]["yt_fy"],
+        "thumb_tc": WAVE1_PACKAGING_BY_ID["UCF_04"]["tc"],
+        "thumb_hook": WAVE1_PACKAGING_BY_ID["UCF_04"]["hook"],
+        "thumb_hook_rgb": WAVE1_PACKAGING_BY_ID["UCF_04"]["hook_rgb"],
         "out_name": "UCF_04_1999_Sacramento_Synagogue_Arson_Terror_Case_5994fps.mp4",
         "narration": (
             "Before dawn on June eighteenth, 1999, three Jewish synagogues across Sacramento were "
@@ -549,11 +566,11 @@ VIDEOS = [
         "thumb_circle": (640, 350, 185),
         "thumb_seg_idx": 2,
         "thumb_offset_sec": 5.5,
-        "thumb_ts": 28.5,
-        "thumb_focus_y": 0.48,
-        "thumb_tc": "TC 07:28:18:10",
-        "thumb_hook": "DC-10 DROP",
-        "thumb_hook_rgb": (255, 220, 0),
+        "thumb_ts": WAVE1_PACKAGING_BY_ID["UCF_05"]["yt_ts"],
+        "thumb_focus_y": WAVE1_PACKAGING_BY_ID["UCF_05"]["yt_fy"],
+        "thumb_tc": WAVE1_PACKAGING_BY_ID["UCF_05"]["tc"],
+        "thumb_hook": WAVE1_PACKAGING_BY_ID["UCF_05"]["hook"],
+        "thumb_hook_rgb": WAVE1_PACKAGING_BY_ID["UCF_05"]["hook_rgb"],
         "out_name": "UCF_05_California_Megafire_Carr_Inferno_DC10_Drop_Paradise_Drone_5994fps.mp4",
         "narration": (
             "Raw broadcast and aerial master reels from Northern California's deadliest megafires. "
@@ -807,150 +824,40 @@ def render_final_short(vid_spec, concat_mp4, vo_mp3, ass_path, out_mp4):
     run_cmd(cmd, f"Rendering final narrated 59.94fps Short {out_mp4.name}")
 
 
-def get_font(name, size):
-    paths = {
-        "impact": r"C:\Windows\Fonts\impact.ttf",
-        "black": r"C:\Windows\Fonts\ariblk.ttf",
-        "bold": r"C:\Windows\Fonts\arialbd.ttf",
-        "regular": r"C:\Windows\Fonts\arial.ttf",
-        "mono": r"C:\Windows\Fonts\consolab.ttf",
-        "lucida": r"C:\Windows\Fonts\lucon.ttf",
-    }
-    p = paths.get(name, paths["bold"])
-    if not pathlib.Path(p).exists():
-        p = paths["bold"]
-    return ImageFont.truetype(p, size)
-
-
-def extract_natural_full_frame_16x9(mp4_path, ts_sec, focus_y=0.38):
-    """
-    Extracts a single 100% authentic, native-gamma 4:3 broadcast still (1080x810)
-    from our 59.94fps master MP4 at ts_sec, and crops cleanly to 16:9 (1280x720)
-    with ZERO artificial contrast/saturation/skin-smoothing filters (Contrast=1.0).
-    """
-    tmp_jpg = INTER_DIR / f"_tmp_nat_{mp4_path.stem}_{ts_sec:.1f}.jpg"
-    cmd = [
-        FFMPEG_BIN, "-y", "-hide_banner", "-loglevel", "error",
-        "-ss", f"{ts_sec:.2f}", "-i", str(mp4_path),
-        "-vf", "crop=1080:810:0:420",
-        "-frames:v", "1", "-q:v", "2",
-        str(tmp_jpg),
-    ]
-    subprocess.run(cmd, check=True)
-    im = Image.open(tmp_jpg).convert("RGB")
-    tmp_jpg.unlink(missing_ok=True)
-
-    # Crop 1080x810 (4:3) -> 1080x608 (16:9) using vertical focus_y, then scale to 1280x720
-    src_w, src_h = im.size
-    target_h = 608
-    y0 = int((src_h - target_h) * focus_y)
-    y0 = max(0, min(src_h - target_h, y0))
-    cropped = im.crop((0, y0, src_w, y0 + target_h))
-    return cropped.resize((1280, 720), Image.Resampling.LANCZOS)
-
-
-def apply_vcr_osd_and_corner_hook(canvas, tc_str, hook_text, hook_rgb=(255, 228, 0), sub_mode="PLAY"):
-    """
-    Applies the authentic 90s Betacam SP / VCR On-Screen Display (OSD) graphics:
-    - Top-left: 'PLAY ▶' + 'TC ...' in Lucida Console 44pt with hard black OSD shadow.
-    - Bottom-left: 2-3 word max condensed block hook in broadcast yellow with hard black stroke & drop shadow.
-    - Zero split-screen lines, zero modern pill badges, unobstructed subject & bottom-right corner clear.
-    """
-    W, H = canvas.size
-    overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    odraw = ImageDraw.Draw(overlay)
-
-    # Smooth 2D corner cushion (zero hard vertical or horizontal edges)
-    for y in range(220):
-        ty = 1.0 - (y / 220.0)
-        for x in range(560):
-            tx = 1.0 - (x / 560.0)
-            a = int(115 * ((tx * ty) ** 1.4))
-            if a > 0:
-                odraw.point((x, y), fill=(0, 0, 0, a))
-
-    # Full-width smooth bottom gradient (bottom 210px)
-    for y in range(510, H):
-        ty = (y - 510) / (H - 510)
-        alpha = int(150 * (ty ** 1.5))
-        odraw.line([(0, y), (W, y)], fill=(4, 6, 8, alpha))
-
-    base = Image.alpha_composite(canvas.convert("RGBA"), overlay)
-    draw = ImageDraw.Draw(base)
-
-    # 1. Top-Left VCR / Betacam OSD ('PLAY ▶' + 'TC ...')
-    f_osd = get_font("lucida", 44)
-    osd_x, osd_y = 52, 42
-
-    for dx, dy in [(4, 4), (3, 3), (-2, -2), (2, -2), (-2, 2)]:
-        draw.text((osd_x + dx, osd_y + dy), sub_mode, fill=(0, 0, 0, 240), font=f_osd)
-    draw.text((osd_x, osd_y), sub_mode, fill=(246, 246, 246, 255), font=f_osd)
-
-    # Geometric VCR Play Triangle ▶
-    bbox_play = draw.textbbox((osd_x, osd_y), sub_mode, font=f_osd)
-    tri_x = bbox_play[2] + 22
-    tri_y = osd_y + 6
-    tri_pts_shadow = [(tri_x + 4, tri_y + 4), (tri_x + 4, tri_y + 36), (tri_x + 32, tri_y + 20)]
-    tri_pts = [(tri_x, tri_y), (tri_x, tri_y + 32), (tri_x + 28, tri_y + 16)]
-    draw.polygon(tri_pts_shadow, fill=(0, 0, 0, 240))
-    draw.polygon(tri_pts, fill=(246, 246, 246, 255))
-
-    # Line 2: SMPTE timecode
-    tc_y = osd_y + 56
-    for dx, dy in [(4, 4), (3, 3), (-2, -2), (2, -2), (-2, 2)]:
-        draw.text((osd_x + dx, tc_y + dy), tc_str, fill=(0, 0, 0, 240), font=f_osd)
-    draw.text((osd_x, tc_y), tc_str, fill=(246, 246, 246, 255), font=f_osd)
-
-    # 2. Bottom-Left 2-3 Word Condensed Block Hook
-    f_hook = get_font("impact", 118)
-    hx, hy = 52, 558
-
-    # Hard retro block drop shadow (+9px, +9px)
-    draw.text(
-        (hx + 9, hy + 9),
-        hook_text,
-        fill=(0, 0, 0, 255),
-        font=f_hook,
-        stroke_width=8,
-        stroke_fill=(0, 0, 0, 255),
-    )
-    # Main condensed yellow block text with crisp black outline
-    draw.text(
-        (hx, hy),
-        hook_text,
-        fill=hook_rgb + (255,),
-        font=f_hook,
-        stroke_width=6,
-        stroke_fill=(0, 0, 0, 255),
-    )
-
-    return base.convert("RGB")
-
-
 def generate_thumbnails(vid_spec, final_short_path, yt_thumb_path, vert_cover_path):
-    ts = vid_spec.get("thumb_ts", vid_spec.get("thumb_offset_sec", 5.0))
-    fy = vid_spec.get("thumb_focus_y", 0.38)
-    tc = vid_spec.get("thumb_tc", "TC 00:00:00:00")
-    hook = vid_spec.get("thumb_hook", vid_spec.get("thumb_hook_main", "UNAIRED"))
-    hook_rgb = vid_spec.get("thumb_hook_rgb", (255, 228, 0) if vid_spec["brand"] == "Deadstock Tapes" else (255, 220, 0))
+    pkg = WAVE1_PACKAGING_BY_ID[vid_spec["id"]]
 
     # 1. Generate 1280x720 YouTube Thumbnail (100% natural gamma broadcast still)
-    frame = extract_natural_full_frame_16x9(final_short_path, ts, focus_y=fy)
-    thumb = apply_vcr_osd_and_corner_hook(frame, tc, hook, hook_rgb=hook_rgb)
+    frame = extract_natural_full_frame_16x9(
+        final_short_path,
+        pkg["yt_ts"],
+        focus_y=pkg["yt_fy"],
+        tmp_dir=INTER_DIR,
+        ffmpeg_bin=FFMPEG_BIN,
+    )
+    thumb = apply_vcr_osd_and_corner_hook(frame, pkg["tc"], pkg["hook"], hook_rgb=pkg["hook_rgb"])
     thumb.save(yt_thumb_path, quality=95)
 
     # Sync to repository assets/thumbnails directory
-    repo_thumb_dir = THUMB_DT_DIR if vid_spec["brand"] == "Deadstock Tapes" else THUMB_UCF_DIR
+    repo_thumb_dir = THUMB_DT_DIR if pkg["channel"] == "deadstock_tapes" else THUMB_UCF_DIR
     shutil.copy2(yt_thumb_path, repo_thumb_dir / yt_thumb_path.name)
 
-    # 2. Extract 1080x1920 Vertical Cover directly from rendered Short at t=2.0s
-    cmd2 = [
-        FFMPEG_BIN, "-y", "-hide_banner", "-loglevel", "error",
-        "-ss", "2.0", "-i", str(final_short_path),
-        "-frames:v", "1", "-q:v", "2",
-        str(vert_cover_path),
-    ]
-    run_cmd(cmd2, f"Extracting 1080x1920 Vertical Cover for {vid_spec['id']}")
+    # 2. Generate custom 1080x1920 Vertical Cover via shared packaging builder
+    vc = build_vertical_cover_1080x1920(
+        final_short_path,
+        pkg["vc_ts"],
+        pkg["ch_tag"],
+        pkg["headline"],
+        pkg["sub_meta"],
+        pkg["tc"],
+        pkg["hook"],
+        pkg["accent_rgb"],
+        pkg["hook_rgb"],
+        pkg["sub_rgb"],
+        tmp_dir=INTER_DIR,
+        ffmpeg_bin=FFMPEG_BIN,
+    )
+    vc.save(vert_cover_path, quality=95)
     shutil.copy2(vert_cover_path, repo_thumb_dir / vert_cover_path.name)
 
 

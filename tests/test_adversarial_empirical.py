@@ -3,6 +3,7 @@ Adversarial Stress-Testing & Empirical Verification Test Suite
 FOX40 Broadcast Archive - Milestone 5
 """
 
+import ast
 import json
 import os
 import pathlib
@@ -13,6 +14,37 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = REPO_ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from wave1_packaging import (
+    HOOK_FG_STROKE_WIDTH,
+    HOOK_FONT_SIZE,
+    HOOK_POS,
+    HOOK_SHADOW_OFFSET,
+    HOOK_SHADOW_STROKE_WIDTH,
+    SMPTE_SEARCH_RE,
+    SMPTE_TIMECODE_RE,
+    WAVE1_PACKAGING,
+    get_font,
+)
+
+PACKAGING_SCRIPTS = [
+    SCRIPTS_DIR / "wave1_packaging.py",
+    SCRIPTS_DIR / "build_launch_wave1_videos.py",
+    SCRIPTS_DIR / "rebuild_best_practice_thumbs_and_pages.py",
+    SCRIPTS_DIR / "build_modern_2026_logos.py",
+]
+
+THUMBNAIL_RENDER_FUNCS = {
+    "extract_natural_4x3_frame",
+    "extract_natural_full_frame_16x9",
+    "apply_vcr_osd_and_corner_hook",
+    "build_vertical_cover_1080x1920",
+    "generate_thumbnails",
+    "build_all_10_thumbs_and_vertical_covers",
+}
 READY_TO_POST = pathlib.Path(r"C:\Users\adam\AppData\Local\Temp\fox40_launch_wave1_build\ready_to_post")
 FFPROBE_BIN = shutil.which("ffprobe") or r"C:\ProgramData\chocolatey\bin\ffprobe.exe"
 FFMPEG_BIN = shutil.which("ffmpeg") or r"C:\ProgramData\chocolatey\bin\ffmpeg.exe"
@@ -150,38 +182,25 @@ def test_thumbnails():
     dt_dir = REPO_ROOT / "assets" / "thumbnails" / "deadstock_tapes"
     ucf_dir = REPO_ROOT / "assets" / "thumbnails" / "unaired_case_files"
     
-    thumb_specs = [
-        ("MTV_01", dt_dir / "MTV_01_YT_Thumb_1280x720.jpg", "UNAIRED 1989"),
-        ("MTV_02", dt_dir / "MTV_02_YT_Thumb_1280x720.jpg", "2002 LOCKERS"),
-        ("MTV_03", dt_dir / "MTV_03_YT_Thumb_1280x720.jpg", "OFF THE AIR"),
-        ("MTV_04", dt_dir / "MTV_04_YT_Thumb_1280x720.jpg", "$160 RIOT"),
-        ("MTV_05", dt_dir / "MTV_05_YT_Thumb_1280x720.jpg", "1988 TUNNEL"),
-        ("UCF_01", ucf_dir / "UCF_01_YT_Thumb_1280x720.jpg", "7 BODIES FOUND"),
-        ("UCF_02", ucf_dir / "UCF_02_YT_Thumb_1280x720.jpg", "41 HOSTAGES"),
-        ("UCF_03", ucf_dir / "UCF_03_YT_Thumb_1280x720.jpg", "JANE DOE TAPE"),
-        ("UCF_04", ucf_dir / "UCF_04_YT_Thumb_1280x720.jpg", "3 ARSON FIRES"),
-        ("UCF_05", ucf_dir / "UCF_05_YT_Thumb_1280x720.jpg", "DC-10 DROP"),
-    ]
-    
-    cover_files = [
-        dt_dir / "MTV_01_Vertical_Cover_1080x1920.jpg",
-        dt_dir / "MTV_02_Vertical_Cover_1080x1920.jpg",
-        dt_dir / "MTV_03_Vertical_Cover_1080x1920.jpg",
-        dt_dir / "MTV_04_Vertical_Cover_1080x1920.jpg",
-        dt_dir / "MTV_05_Vertical_Cover_1080x1920.jpg",
-        ucf_dir / "UCF_01_Vertical_Cover_1080x1920.jpg",
-        ucf_dir / "UCF_02_Vertical_Cover_1080x1920.jpg",
-        ucf_dir / "UCF_03_Vertical_Cover_1080x1920.jpg",
-        ucf_dir / "UCF_04_Vertical_Cover_1080x1920.jpg",
-        ucf_dir / "UCF_05_Vertical_Cover_1080x1920.jpg",
-    ]
+    thumb_specs = []
+    cover_files = []
+    for item in WAVE1_PACKAGING:
+        ch_dir = dt_dir if item["channel"] == "deadstock_tapes" else ucf_dir
+        thumb_specs.append((item["id"], ch_dir / item["yt_thumb_name"], item["hook"], item["tc"]))
+        cover_files.append(ch_dir / item["vert_cover_name"])
     
     all_passed = True
-    results = {"thumbnails": [], "covers": [], "badge_clearance": []}
+    results = {
+        "thumbnails": [],
+        "covers": [],
+        "smpte_timecodes": [],
+        "badge_clearance": [],
+        "script_audits": [],
+    }
     
     # 1. Verify dimensions
     print("Checking 10 YouTube Thumbnails in assets/thumbnails/ (1280x720)...")
-    for vid, tf, hook in thumb_specs:
+    for vid, tf, hook, tc in thumb_specs:
         if not tf.exists():
             print(f"FAIL: Thumbnail does not exist: {tf}")
             all_passed = False
@@ -210,71 +229,132 @@ def test_thumbnails():
             print(f"[{status}] {cf.name}: {w}x{h}")
             results["covers"].append({"file": cf.name, "size": [w, h], "status": status})
 
-    # 2. Duration badge clearance (x > 1180, y > 650)
-    print("\nCalculating Mathematical Clearance for YouTube Duration Badge Zone (x > 1180, y > 650)...")
-    # Load impact font
-    font_path = r"C:\Windows\Fonts\impact.ttf"
-    font = ImageFont.truetype(font_path, 118)
+    # 2. Validate canonical SMPTE timecodes from shared metadata table
+    print("\nValidating 10 Canonical SMPTE Timecodes from wave1_packaging.py (^TC \\d{2}:[0-5]\\d:[0-5]\\d:\\d{2}$)...")
+    for vid, tf, hook, tc in thumb_specs:
+        is_valid_tc = SMPTE_TIMECODE_RE.match(tc) is not None
+        if not is_valid_tc:
+            all_passed = False
+        status = "PASS" if is_valid_tc else "FAIL"
+        print(f"[{status}] {vid}: '{tc}'")
+        results["smpte_timecodes"].append({"vid": vid, "tc": tc, "status": status})
+
+    # 3. Duration badge clearance (x >= 1180, y >= 650) and 720p vertical bounds (y <= 720)
+    print("\nCalculating Mathematical X & Y Clearance for YouTube Duration Badge Zone (x >= 1180, y >= 650)...")
+    font = get_font("impact", HOOK_FONT_SIZE)
     dummy_img = Image.new("RGB", (1280, 720))
     dummy_draw = ImageDraw.Draw(dummy_img)
+    shadow_pos = (HOOK_POS[0] + HOOK_SHADOW_OFFSET[0], HOOK_POS[1] + HOOK_SHADOW_OFFSET[1])
     
-    for vid, tf, hook in thumb_specs:
-        # Stroke width 8 with drop shadow offset (+9, +9)
-        bbox = dummy_draw.textbbox((52, 558), hook, font=font, stroke_width=8)
-        # Bbox with +9px shadow
-        shadow_x2 = bbox[2] + 9
-        shadow_y2 = bbox[3] + 9
+    for vid, tf, hook, tc in thumb_specs:
+        fg_bbox = dummy_draw.textbbox(HOOK_POS, hook, font=font, stroke_width=HOOK_FG_STROKE_WIDTH)
+        shadow_bbox = dummy_draw.textbbox(shadow_pos, hook, font=font, stroke_width=HOOK_SHADOW_STROKE_WIDTH)
+        fg_x2, fg_y2 = fg_bbox[2], fg_bbox[3]
+        shadow_x2, shadow_y2 = shadow_bbox[2], shadow_bbox[3]
+        max_x2 = max(fg_x2, shadow_x2)
+        max_y2 = max(fg_y2, shadow_y2)
         
-        # Duration badge zone: x >= 1180, y >= 650
-        clearance_px = 1180 - shadow_x2
-        is_clear = (shadow_x2 < 1180)
+        clearance_x_px = 1180 - max_x2
+        clearance_y_frame_px = 720 - max_y2
+        is_x_clear = (shadow_x2 < 1180 and fg_x2 < 1180)
+        is_y_in_bounds = (shadow_y2 <= 720 and fg_y2 <= 720)
+        overlaps_badge_zone = (max_x2 >= 1180 and max_y2 >= 650)
+        is_clear = is_x_clear and is_y_in_bounds and not overlaps_badge_zone
         
         if not is_clear:
             all_passed = False
             
         status = "PASS" if is_clear else "FAIL"
-        print(f"[{status}] {vid}: Hook='{hook}' -> x2={shadow_x2}px | Badge Zone clearance: {clearance_px}px (min safe > 0)")
+        print(
+            f"[{status}] {vid}: Hook='{hook}' -> fg_x2={fg_x2}px shadow_x2={shadow_x2}px (x_clear={clearance_x_px}px) "
+            f"| fg_y2={fg_y2}px shadow_y2={shadow_y2}px (y_margin={clearance_y_frame_px}px)"
+        )
         results["badge_clearance"].append({
             "vid": vid,
             "hook": hook,
+            "fg_stroke_width": HOOK_FG_STROKE_WIDTH,
+            "shadow_stroke_width": HOOK_SHADOW_STROKE_WIDTH,
+            "fg_x2": fg_x2,
+            "fg_y2": fg_y2,
             "hook_x2": shadow_x2,
+            "hook_y2": shadow_y2,
             "badge_start_x": 1180,
-            "clearance_pixels": clearance_px,
+            "badge_start_y": 650,
+            "clearance_pixels": clearance_x_px,
+            "vertical_frame_margin_pixels": clearance_y_frame_px,
+            "overlaps_badge_zone": overlaps_badge_zone,
             "status": status
         })
 
-    # 3. Code inspection for artificial filters in build_launch_wave1_videos.py
-    print("\nAsserting zero contrast-boost or circle drawing code in build_launch_wave1_videos.py...")
-    build_script = (REPO_ROOT / "scripts" / "build_launch_wave1_videos.py").read_text(encoding="utf-8")
-    
-    has_contrast = "ImageEnhance.Contrast" in build_script
-    has_sharpness = "ImageEnhance.Sharpness" in build_script
-    has_color = "ImageEnhance.Color" in build_script
-    has_ellipse = re.search(r'draw\.ellipse\(|draw\.arc\(', build_script) is not None
-    
-    if has_contrast:
-        print("FAIL: ImageEnhance.Contrast found in build_launch_wave1_videos.py")
-        all_passed = False
-    else:
-        print("[PASS] Zero ImageEnhance.Contrast calls in build_launch_wave1_videos.py")
-        
-    if has_sharpness:
-        print("FAIL: ImageEnhance.Sharpness found in build_launch_wave1_videos.py")
-        all_passed = False
-    else:
-        print("[PASS] Zero ImageEnhance.Sharpness calls in build_launch_wave1_videos.py")
-        
-    if has_color:
-        print("FAIL: ImageEnhance.Color found in build_launch_wave1_videos.py")
-        all_passed = False
-    else:
-        print("[PASS] Zero ImageEnhance.Color calls in build_launch_wave1_videos.py")
-        
-    if has_ellipse:
-        print("FAIL: draw.ellipse / draw.arc found in build_launch_wave1_videos.py")
-        all_passed = False
-    else:
-        print("[PASS] Zero highlight circle drawing calls in build_launch_wave1_videos.py")
+    # 4. Code inspection across all active packaging scripts and the shared module
+    print("\nAuditing all active packaging scripts for banned ImageEnhance filters, invalid SMPTE timecodes, and thumbnail face circles...")
+    banned_filters = (
+        "ImageEnhance.Contrast",
+        "ImageEnhance.Sharpness",
+        "ImageEnhance.Color",
+    )
+
+    def _is_thumbnail_render_func(func_name):
+        lower = func_name.lower()
+        return (
+            func_name in THUMBNAIL_RENDER_FUNCS
+            or "thumb" in lower
+            or "vcr_osd" in lower
+            or "vertical_cover" in lower
+        )
+
+    for script_path in PACKAGING_SCRIPTS:
+        script_name = script_path.name
+        if not script_path.exists():
+            print(f"FAIL: Packaging script missing: {script_path}")
+            all_passed = False
+            results["script_audits"].append({"script": script_name, "status": "FAIL", "error": "missing"})
+            continue
+
+        src = script_path.read_text(encoding="utf-8")
+        found_filters = [f for f in banned_filters if f in src]
+
+        invalid_tcs = []
+        for tc_match in SMPTE_SEARCH_RE.findall(src):
+            normalized_tc = re.sub(r"\s+", " ", tc_match.strip())
+            if SMPTE_TIMECODE_RE.match(normalized_tc) is None:
+                invalid_tcs.append(normalized_tc)
+
+        thumb_circle_calls = []
+        tree = ast.parse(src, filename=str(script_path))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.FunctionDef) and _is_thumbnail_render_func(node.name):
+                for sub in ast.walk(node):
+                    if isinstance(sub, ast.Call) and isinstance(sub.func, ast.Attribute):
+                        if sub.func.attr in ("ellipse", "arc"):
+                            thumb_circle_calls.append(f"{node.name}:L{sub.lineno}:.{sub.func.attr}()")
+
+        script_ok = (not found_filters) and (not invalid_tcs) and (not thumb_circle_calls)
+        if not script_ok:
+            all_passed = False
+
+        if found_filters:
+            print(f"FAIL: {script_name} contains banned filters: {', '.join(found_filters)}")
+        else:
+            print(f"[PASS] {script_name}: Zero banned ImageEnhance filters")
+
+        if invalid_tcs:
+            print(f"FAIL: {script_name} contains invalid SMPTE timecodes: {', '.join(invalid_tcs)}")
+        else:
+            print(f"[PASS] {script_name}: Zero invalid SMPTE timecodes")
+
+        if thumb_circle_calls:
+            print(f"FAIL: {script_name} draws ellipse/arc in thumbnail functions: {', '.join(thumb_circle_calls)}")
+        else:
+            print(f"[PASS] {script_name}: Zero ellipse/arc calls in thumbnail rendering functions")
+
+        results["script_audits"].append({
+            "script": script_name,
+            "banned_filters": found_filters,
+            "invalid_timecodes": invalid_tcs,
+            "thumbnail_circle_calls": thumb_circle_calls,
+            "status": "PASS" if script_ok else "FAIL",
+        })
         
     print(f"\nSuite 2 Overall: {'PASS' if all_passed else 'FAIL'}")
     return all_passed, results
@@ -404,6 +484,7 @@ def test_py_compile():
         REPO_ROOT / "scripts" / "build_modern_2026_logos.py",
         REPO_ROOT / "scripts" / "inspect_bloopers_and_fire.py",
         REPO_ROOT / "scripts" / "rebuild_best_practice_thumbs_and_pages.py",
+        REPO_ROOT / "scripts" / "wave1_packaging.py",
     ]
     
     all_passed = True
