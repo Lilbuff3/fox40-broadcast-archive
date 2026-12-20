@@ -133,15 +133,16 @@ alimiter=limit=0.95[aout]
 - **Infinite Hang Prevention:** **Zero `apad` filter** on the voiceover input. The legacy bug where `apad` combined with `amix=duration=first` caused FFmpeg to pad audio infinitely is eliminated.
 - **Peak Limiting (`alimiter=limit=0.95`):** Restricts peak signal to -0.45 dBFS, guaranteeing zero digital inter-sample clipping when crowd cheers coincide with voiceover consonants.
 
-### 4.2 Single-Channel Betacam SP Stereo Remapping
+### 4.2 Pre-Render Mezzanine Normalization & Selective Betacam SP Stereo Remapping
 
-In `scripts/build_distribution_pack.py`, raw news camera reels (where reporter mic was recorded exclusively to Channel 1 of Betacam SP tapes) are remapped to dual-channel stereo:
+All vault masters are standardized once in the pre-render mezzanine ingest stage (`scripts/ingest_mezzanine_audio.py`) via lossless video stream-copy (`-c:v copy` into QuickTime `.mov`) and two-pass EBU R128 loudness normalization (`-16.0 LUFS` integrated, `-1.5 dBTP` true peak) into a single verified 48 kHz 24-bit stereo PCM (`pcm_s24le`) track:
 
-```text
--af "aresample=48000,pan=stereo|c0=c0|c1=c0"
-```
+- **Native Stereo Reels:** Preserved intact with full L/R stereo separation (`aformat=channel_layouts=stereo`).
+- **Verified Single-Channel Betacam SP Tapes:** Only when per-channel probing confirms one channel is dead (`<= -70 dB`) is the active channel duplicated to both stereo channels (`pan=stereo|c0=c0|c1=c0` or `c0=c1|c1=c1`).
+- **Multi-Stream XDCAM Reels:** All `codec_type == "audio"` streams are audited so active secondary tracks (`0:a:1+`) are recovered and merged into stereo (or centered if a single active mono track exists).
+- **Zero-Audio Drone Reels (`DJI_*`):** Synthesize a duration-matched 48 kHz stereo silent track (`anullsrc=r=48000:cl=stereo`).
 
-This prevents single-ear playback in mobile headphones by copying channel 0 into both channels 0 and 1.
+Downstream renderers (`scripts/build_launch_wave1_videos.py` and `scripts/build_distribution_pack.py`) resolve verified mezzanine Drive IDs from `catalog/vault_75_audit_results.json` by default, pass native stereo cleanly via `-af "aresample=48000"`, and retain safe fallback handling for un-ingested raw files (including mono centering and silent-source synthesis).
 
 ### 4.3 Neural Voiceover & Dynamic Captioning
 

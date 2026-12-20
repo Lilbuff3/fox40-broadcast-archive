@@ -1,17 +1,26 @@
+import argparse
 import os
 import subprocess
 import sys
 import json
+import tempfile
 from pathlib import Path
 
 import shutil
+
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mezzanine_utils import probe_audio_summary, resolve_source_asset
 
 GDRIVE_CMD = shutil.which("gdrive") or "gdrive"
 FFMPEG_CMD = shutil.which("ffmpeg") or r"C:\ProgramData\chocolatey\bin\ffmpeg.exe"
 FFPROBE_CMD = shutil.which("ffprobe") or r"C:\ProgramData\chocolatey\bin\ffprobe.exe"
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = REPO_ROOT / "catalog" / "launch_wave1_manifest.json"
-STAGING_DIR = Path(r"C:\Users\adam\AppData\Local\Temp\fox40_wave1_staging")
+STAGING_DIR = Path(
+    os.environ.get("FOX40_STAGING_DIR")
+    or (r"C:\Users\adam\AppData\Local\Temp\fox40_wave1_staging" if os.name == "nt" else str(Path(tempfile.gettempdir()) / "fox40_wave1_staging"))
+)
 RAW_DIR = STAGING_DIR / "raw"
 OUT_DIR = STAGING_DIR / "ready_mp4"
 DRIVE_DEST_FOLDER = "1n0tFUP97IYcJkpYrFCSkQDTO-9YrHq00"  # 08_Ready_For_YouTube_and_TikTok
@@ -271,22 +280,50 @@ def convert_clip(src_path, out_spec):
 
     vf = build_filter(out_spec["mode"], out_spec.get("label"))
     title = resolve_compliant_title(src_path.stem, out_spec["name"])
+    audio_info = probe_audio_summary(src_path, ffprobe_bin=FFPROBE_CMD)
+    has_audio = audio_info["audio_stream_count"] > 0
+    in_channels = audio_info["channels"]
+
     cmd = [FFMPEG_CMD, "-y", "-hide_banner", "-loglevel", "error"]
     if out_spec.get("ss"):
         cmd.extend(["-ss", str(out_spec["ss"])])
     cmd.extend(["-i", str(src_path)])
+
+    if not has_audio:
+        # Safe fallback for un-ingested raw zero-audio sources
+        cmd.extend(["-f", "lavfi"])
+        if out_spec.get("t"):
+            cmd.extend(["-t", str(out_spec["t"])])
+        elif audio_info["duration_sec"] > 0.0:
+            ss_val = float(out_spec.get("ss") or 0.0)
+            rem = max(0.1, audio_info["duration_sec"] - ss_val)
+            cmd.extend(["-t", f"{rem:.3f}"])
+        cmd.extend(["-i", "anullsrc=r=48000:cl=stereo"])
+
     if out_spec.get("t"):
         cmd.extend(["-t", str(out_spec["t"])])
 
+    if not has_audio:
+        audio_args = ["-af", "aresample=48000", "-map", "0:v:0", "-map", "1:a:0"]
+        if not out_spec.get("t") and audio_info["duration_sec"] <= 0.0:
+            audio_args.append("-shortest")
+    elif in_channels == 1:
+        # Safe fallback for un-ingested raw mono sources
+        audio_args = ["-af", "aresample=48000,pan=stereo|c0=c0|c1=c0", "-map", "0:v:0", "-map", "0:a:0"]
+    else:
+        # Mezzanine and native stereo sources: keep native L/R stereo intact
+        audio_args = ["-af", "aresample=48000", "-map", "0:v:0", "-map", "0:a:0"]
+
     cmd.extend([
         "-vf", vf,
-        "-af", "aresample=48000,pan=stereo|c0=c0|c1=c0",
+        *audio_args,
         "-r", "60000/1001",
         "-c:v", "libx264",
         "-preset", "veryfast",
         "-crf", "19",
         "-c:a", "aac",
         "-b:a", "256k",
+        "-ar", "48000",
         "-ac", "2",
         "-metadata", f"title={title}",
         "-movflags", "+faststart",
@@ -325,13 +362,22 @@ def upload_to_drive(mp4_path):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="FOX40 Broadcast Archive - Wave 1 Distribution Pack Builder")
+    parser.add_argument("--use-raw", action="store_true", help="Bypass verified mezzanine assets and download raw vault masters directly")
+    args = parser.parse_args()
+
     # Ensure gdrive is initialized
     subprocess.run([GDRIVE_CMD, "--version"], capture_output=True)
 
     generated_files = []
     for job in WAVE1_JOBS:
-        raw_path = RAW_DIR / job["raw_name"]
-        if not download_from_drive(job["drive_id"], raw_path):
+        src_drive_id, src_name, is_mezz = resolve_source_asset(
+            job["drive_id"], job["raw_name"], prefer_mezzanine=not args.use_raw
+        )
+        if is_mezz:
+            print(f"[+] Using verified mezzanine asset {src_name} ({src_drive_id})")
+        raw_path = RAW_DIR / src_name
+        if not download_from_drive(src_drive_id, raw_path):
             print(f"[!] Skipping job {job['slug']} due to download failure")
             continue
 

@@ -21,7 +21,17 @@
     "creation_time": "2019-10-19T22:00:23.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_01_FOX40_LIBRARIES__748_9730_01_9345707.jpg",
-    "elapsed_sec": 3.9
+    "elapsed_sec": 3.9,
+    "raw_drive_id": "1HMtw6FAOS1FIgrE6KQwkca6GF6Ysdbkx",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOX40_LIBRARIES__748_9730_01_9345707__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null,
+    "quarantine_reevaluation": "pending_multi_stream_ingest"
   },
   "14xlz3sBbAD7lAzjjO25K7Q_K1IqcepbK": {
     "index": 3,
@@ -45,7 +55,17 @@
     "creation_time": "2019-10-19T22:00:17.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_03_FOX40_LIBRARIES__748_9727_01_9345689.jpg",
-    "elapsed_sec": 6.2
+    "elapsed_sec": 6.2,
+    "raw_drive_id": "14xlz3sBbAD7lAzjjO25K7Q_K1IqcepbK",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOX40_LIBRARIES__748_9727_01_9345689__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null,
+    "quarantine_reevaluation": "pending_multi_stream_ingest"
   },
   "15RlbkpsWt8D6Hc6GUow3esqL1PVftRk0": {
     "index": 4,
@@ -69,7 +89,17 @@
     "creation_time": "2019-10-19T22:00:31.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_04_FOX40_LIBRARIES__748_9733_01_9345726.jpg",
-    "elapsed_sec": 8.2
+    "elapsed_sec": 8.2,
+    "raw_drive_id": "15RlbkpsWt8D6Hc6GUow3esqL1PVftRk0",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOX40_LIBRARIES__748_9733_01_9345726__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null,
+    "quarantine_reevaluation": "pending_multi_stream_ingest"
   },
   "1cbr23cMNI7_kYkwh0zt08g6637SP2UQA": {
     "index": 2,
@@ -93,7 +123,17 @@
     "creation_time": "2019-10-19T22:00:15.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_02_FOX40_LIBRARIES__748_9726_01_9345670.jpg",
-    "elapsed_sec": 9.1
+    "elapsed_sec": 9.1,
+    "raw_drive_id": "1cbr23cMNI7_kYkwh0zt08g6637SP2UQA",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOX40_LIBRARIES__748_9726_01_9345670__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null,
+    "quarantine_reevaluation": "pending_multi_stream_ingest"
   },
   "1SdSCFfk_LC1gn1eAmADh_OzmeIGcOSJW": {
     "index": 5,
@@ -117,7 +157,16 @@
     "creation_time": "2018-08-29T19:14:03.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_05_FOR_KATIE__LONNIE_STANDUP1_7384011.jpg",
-    "elapsed_sec": 8.1
+    "elapsed_sec": 8.1,
+    "raw_drive_id": "1SdSCFfk_LC1gn1eAmADh_OzmeIGcOSJW",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__LONNIE_STANDUP1_7384011__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1F1ezRTiqfw1w3Qadtwar2SGJ_tAVY_3C": {
     "index": 6,
@@ -141,7 +190,17 @@
     "creation_time": "2019-10-19T22:00:50.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_06_FOX40_LIBRARIES__748_9739_01_9345752.jpg",
-    "elapsed_sec": 7.4
+    "elapsed_sec": 7.4,
+    "raw_drive_id": "1F1ezRTiqfw1w3Qadtwar2SGJ_tAVY_3C",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOX40_LIBRARIES__748_9739_01_9345752__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null,
+    "quarantine_reevaluation": "pending_multi_stream_ingest"
   },
   "1DSIbyh0UIQdF8jcjLVEKEZAhdOZdHpF-": {
     "index": 7,
@@ -165,7 +224,17 @@
     "creation_time": "2019-10-19T22:00:18.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_07_FOX40_LIBRARIES__748_9728_01_9345693.jpg",
-    "elapsed_sec": 8.0
+    "elapsed_sec": 8.0,
+    "raw_drive_id": "1DSIbyh0UIQdF8jcjLVEKEZAhdOZdHpF-",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOX40_LIBRARIES__748_9728_01_9345693__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null,
+    "quarantine_reevaluation": "pending_multi_stream_ingest"
   },
   "1IoZmmpjqyXL2Y-UKpR8GIBVqhETTnm2Q": {
     "index": 9,
@@ -189,7 +258,16 @@
     "creation_time": "2018-08-29T18:59:28.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_09_FOR_KATIE__ROWENA_STANDUP2_7383999.jpg",
-    "elapsed_sec": 7.1
+    "elapsed_sec": 7.1,
+    "raw_drive_id": "1IoZmmpjqyXL2Y-UKpR8GIBVqhETTnm2Q",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__ROWENA_STANDUP2_7383999__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1_nQgh6cXs0EEANkzSUcBNjVxvD2t20cn": {
     "index": 10,
@@ -213,7 +291,16 @@
     "creation_time": "2018-08-29T19:14:35.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_10_FOR_KATIE__LONNIE_STANDUP_2_7384013.jpg",
-    "elapsed_sec": 7.9
+    "elapsed_sec": 7.9,
+    "raw_drive_id": "1_nQgh6cXs0EEANkzSUcBNjVxvD2t20cn",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__LONNIE_STANDUP_2_7384013__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "19RUSQra0BD8UQmK9jUsKA1nWiS2S93EF": {
     "index": 12,
@@ -237,7 +324,17 @@
     "creation_time": "2019-10-19T22:00:37.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_12_FOX40_LIBRARIES__748_9735_01_9345736.jpg",
-    "elapsed_sec": 7.4
+    "elapsed_sec": 7.4,
+    "raw_drive_id": "19RUSQra0BD8UQmK9jUsKA1nWiS2S93EF",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOX40_LIBRARIES__748_9735_01_9345736__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null,
+    "quarantine_reevaluation": "pending_multi_stream_ingest"
   },
   "1UBVGMr4tywsdMfzZoM0tBYkUT8Uadxy4": {
     "index": 13,
@@ -261,7 +358,16 @@
     "creation_time": "2018-08-29T18:40:00.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_13_FOR_KATIE__LONNIE_1994_7383986.jpg",
-    "elapsed_sec": 9.7
+    "elapsed_sec": 9.7,
+    "raw_drive_id": "1UBVGMr4tywsdMfzZoM0tBYkUT8Uadxy4",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__LONNIE_1994_7383986__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1KApyZeC6Z0U4L5soza0kpCkIkvmHCGSh": {
     "index": 8,
@@ -285,7 +391,16 @@
     "creation_time": "2018-08-29T19:17:24.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_08_FOR_KATIE__LONNIE_STANDUP4_7384017.jpg",
-    "elapsed_sec": 22.4
+    "elapsed_sec": 22.4,
+    "raw_drive_id": "1KApyZeC6Z0U4L5soza0kpCkIkvmHCGSh",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__LONNIE_STANDUP4_7384017__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1agBrQyTONEp54dAAI0Logr2zV-ILE1w1": {
     "index": 11,
@@ -309,7 +424,17 @@
     "creation_time": "2019-10-19T22:00:24.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_11_FOX40_LIBRARIES__748_9731_01_9345712.jpg",
-    "elapsed_sec": 15.4
+    "elapsed_sec": 15.4,
+    "raw_drive_id": "1agBrQyTONEp54dAAI0Logr2zV-ILE1w1",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOX40_LIBRARIES__748_9731_01_9345712__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null,
+    "quarantine_reevaluation": "pending_multi_stream_ingest"
   },
   "1yGaYE9HllZmjvFBwCq1P-50xqCvbrPHN": {
     "index": 14,
@@ -333,7 +458,17 @@
     "creation_time": "2019-10-19T22:00:12.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_14_FOX40_LIBRARIES__748_9725_01_9345668.jpg",
-    "elapsed_sec": 7.5
+    "elapsed_sec": 7.5,
+    "raw_drive_id": "1yGaYE9HllZmjvFBwCq1P-50xqCvbrPHN",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOX40_LIBRARIES__748_9725_01_9345668__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null,
+    "quarantine_reevaluation": "pending_multi_stream_ingest"
   },
   "138bhxcjSqorE5GDeYF4YvyVrOwRYA17P": {
     "index": 15,
@@ -357,7 +492,16 @@
     "creation_time": "2018-08-29T18:48:33.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_15_FOR_KATIE__ROWENA_2008_7383993.jpg",
-    "elapsed_sec": 7.3
+    "elapsed_sec": 7.3,
+    "raw_drive_id": "138bhxcjSqorE5GDeYF4YvyVrOwRYA17P",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__ROWENA_2008_7383993__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1tdcUcfzLkwE845kQvvEi6xgQFMkcegeT": {
     "index": 18,
@@ -381,7 +525,17 @@
     "creation_time": "2019-10-19T22:00:40.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_18_FOX40_LIBRARIES__748_9736_01_9345737.jpg",
-    "elapsed_sec": 12.2
+    "elapsed_sec": 12.2,
+    "raw_drive_id": "1tdcUcfzLkwE845kQvvEi6xgQFMkcegeT",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOX40_LIBRARIES__748_9736_01_9345737__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null,
+    "quarantine_reevaluation": "pending_multi_stream_ingest"
   },
   "1RJy9CtermzEi6l_CIrz0D3WGaXUgGUcR": {
     "index": 16,
@@ -405,7 +559,17 @@
     "creation_time": "2019-10-19T22:00:47.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_16_FOX40_LIBRARIES__748_9738_01_9345747.jpg",
-    "elapsed_sec": 14.8
+    "elapsed_sec": 14.8,
+    "raw_drive_id": "1RJy9CtermzEi6l_CIrz0D3WGaXUgGUcR",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOX40_LIBRARIES__748_9738_01_9345747__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null,
+    "quarantine_reevaluation": "pending_multi_stream_ingest"
   },
   "1b4CHGYzZQnGrVgnEYOtMloGymI8lliWa": {
     "index": 19,
@@ -429,7 +593,16 @@
     "creation_time": null,
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_19_Old_desktop_stuff__BHDN_SE-006MO_FL__SPECIAL_AGENT__ONLY_1_CHARGE.jpg",
-    "elapsed_sec": 11.4
+    "elapsed_sec": 11.4,
+    "raw_drive_id": "1b4CHGYzZQnGrVgnEYOtMloGymI8lliWa",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "Old_desktop_stuff__BHDN_SE-006MO_FL__SPECIAL_AGENT__ONLY_1_CHARGE_SO_FAR__MORE_MA_CNNA-ST1-100000000562e5b2_120_0_9223106__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1rWjYWCAuSAsrStpUWz3feYvw5trtige4": {
     "index": 17,
@@ -453,7 +626,17 @@
     "creation_time": "2019-10-19T22:00:20.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_17_FOX40_LIBRARIES__748_9729_01_9345699.jpg",
-    "elapsed_sec": 20.5
+    "elapsed_sec": 20.5,
+    "raw_drive_id": "1rWjYWCAuSAsrStpUWz3feYvw5trtige4",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOX40_LIBRARIES__748_9729_01_9345699__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null,
+    "quarantine_reevaluation": "pending_multi_stream_ingest"
   },
   "1nukriCR9w_N78owyQYW7uHWd6S0hf0by": {
     "index": 21,
@@ -477,7 +660,17 @@
     "creation_time": "2019-10-19T22:00:43.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_21_FOX40_LIBRARIES__748_9737_01_9345742.jpg",
-    "elapsed_sec": 12.2
+    "elapsed_sec": 12.2,
+    "raw_drive_id": "1nukriCR9w_N78owyQYW7uHWd6S0hf0by",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOX40_LIBRARIES__748_9737_01_9345742__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null,
+    "quarantine_reevaluation": "pending_multi_stream_ingest"
   },
   "1lSnXpLz12wu2vmFIfaRiKiIpQdBstHTw": {
     "index": 20,
@@ -501,7 +694,17 @@
     "creation_time": "2019-10-19T22:00:26.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_20_FOX40_LIBRARIES__748_9732_01_9345717.jpg",
-    "elapsed_sec": 15.9
+    "elapsed_sec": 15.9,
+    "raw_drive_id": "1lSnXpLz12wu2vmFIfaRiKiIpQdBstHTw",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOX40_LIBRARIES__748_9732_01_9345717__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null,
+    "quarantine_reevaluation": "pending_multi_stream_ingest"
   },
   "1Yihb8Va48l-lsUuCij-3uALbKGgQ6fdj": {
     "index": 23,
@@ -525,7 +728,16 @@
     "creation_time": "2018-07-11T19:34:52.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_23_FOR_AMY_2__anniversarytest_6890290.jpg",
-    "elapsed_sec": 14.1
+    "elapsed_sec": 14.1,
+    "raw_drive_id": "1Yihb8Va48l-lsUuCij-3uALbKGgQ6fdj",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__anniversarytest_6890290__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1ZO3Hwz9D4o87g8rJsSViQG65e8RKWtmz": {
     "index": 25,
@@ -549,7 +761,17 @@
     "creation_time": "2019-10-19T22:00:32.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_25_FOX40_LIBRARIES__748_9734_01_9345731.jpg",
-    "elapsed_sec": 12.4
+    "elapsed_sec": 12.4,
+    "raw_drive_id": "1ZO3Hwz9D4o87g8rJsSViQG65e8RKWtmz",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOX40_LIBRARIES__748_9734_01_9345731__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null,
+    "quarantine_reevaluation": "pending_multi_stream_ingest"
   },
   "1UnzmfwKXHscDIRyM880bIfd4z4KnediJ": {
     "index": 24,
@@ -573,7 +795,16 @@
     "creation_time": "2019-01-08T22:51:19.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_24_FOR_KATIE__Zanardi_Crash_8092929.jpg",
-    "elapsed_sec": 19.4
+    "elapsed_sec": 19.4,
+    "raw_drive_id": "1UnzmfwKXHscDIRyM880bIfd4z4KnediJ",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__Zanardi_Crash_8092929__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1vMOHN8qvmrNCFK82DbiPp5TjU5NqY8M7": {
     "index": 22,
@@ -597,7 +828,16 @@
     "creation_time": "2018-08-29T18:56:24.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_22_FOR_KATIE__ROWENA_STANDUP1_7383997.jpg",
-    "elapsed_sec": 30.0
+    "elapsed_sec": 30.0,
+    "raw_drive_id": "1vMOHN8qvmrNCFK82DbiPp5TjU5NqY8M7",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__ROWENA_STANDUP1_7383997__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1Q2KI8PaeHG_rRbSXcJvsoF-AtaRQ4Ywu": {
     "index": 26,
@@ -621,7 +861,16 @@
     "creation_time": "2018-08-29T19:03:48.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_26_FOR_KATIE__FOX_KIDS_CLUB_7384004.jpg",
-    "elapsed_sec": 19.1
+    "elapsed_sec": 19.1,
+    "raw_drive_id": "1Q2KI8PaeHG_rRbSXcJvsoF-AtaRQ4Ywu",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__FOX_KIDS_CLUB_7384004__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1bZ_pLzBjSwUKCQG7k6cr5BNCHkvLGZI7": {
     "index": 29,
@@ -645,7 +894,16 @@
     "creation_time": "2018-11-27T23:05:33.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_29_FOR_AMY_2__JERRY_BROWN_RALLY_92_7984487.jpg",
-    "elapsed_sec": 25.0
+    "elapsed_sec": 25.0,
+    "raw_drive_id": "1bZ_pLzBjSwUKCQG7k6cr5BNCHkvLGZI7",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__JERRY_BROWN_RALLY_92_7984487__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1ty91xb7EAHHY80s75-t6Z4LkQx5iiQGg": {
     "index": 28,
@@ -669,7 +927,16 @@
     "creation_time": "2018-08-01T00:27:32.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_28_FOR_KATIE__Fire_File_Video_2_7094999.jpg",
-    "elapsed_sec": 35.5
+    "elapsed_sec": 35.5,
+    "raw_drive_id": "1ty91xb7EAHHY80s75-t6Z4LkQx5iiQGg",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__Fire_File_Video_2_7094999__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "15KFANaZsS4DAeSjg_VCdffsCWlARGjtV": {
     "index": 27,
@@ -693,7 +960,16 @@
     "creation_time": "2018-08-01T00:25:24.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_27_FOR_KATIE__Hazmat_File_Vid_7094997.jpg",
-    "elapsed_sec": 44.6
+    "elapsed_sec": 44.6,
+    "raw_drive_id": "15KFANaZsS4DAeSjg_VCdffsCWlARGjtV",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__Hazmat_File_Vid_7094997__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1npbilbzWiT-CxU-yLgZPxtkz1_dwuswz": {
     "index": 30,
@@ -717,7 +993,16 @@
     "creation_time": "2018-08-29T19:15:24.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_30_FOR_KATIE__LONNIE_STANDUP3_7384015.jpg",
-    "elapsed_sec": 43.5
+    "elapsed_sec": 43.5,
+    "raw_drive_id": "1npbilbzWiT-CxU-yLgZPxtkz1_dwuswz",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__LONNIE_STANDUP3_7384015__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1nKRm16B9N00t8kcQyGkBAxOAb_GmjDW9": {
     "index": 31,
@@ -741,7 +1026,16 @@
     "creation_time": "2018-07-11T21:11:55.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_31_FOR_AMY_2__ANNIVERSARY7_6890419.jpg",
-    "elapsed_sec": 29.3
+    "elapsed_sec": 29.3,
+    "raw_drive_id": "1nKRm16B9N00t8kcQyGkBAxOAb_GmjDW9",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__ANNIVERSARY7_6890419__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1qqMRQaaT-Wu-rB0JDS_6-FBYHK8AxNIy": {
     "index": 32,
@@ -765,7 +1059,16 @@
     "creation_time": "2018-08-31T03:26:45.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_32_FOR_KATIE__DODGERS_7400152.jpg",
-    "elapsed_sec": 42.5
+    "elapsed_sec": 42.5,
+    "raw_drive_id": "1qqMRQaaT-Wu-rB0JDS_6-FBYHK8AxNIy",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__DODGERS_7400152__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1zuMlwYPVTTeeQ3y6EP40IKeZQGwWnmyD": {
     "index": 33,
@@ -789,7 +1092,16 @@
     "creation_time": "2018-08-15T18:50:29.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_33_FOR_AMY_2__PUENTE4_7228687.jpg",
-    "elapsed_sec": 42.1
+    "elapsed_sec": 42.1,
+    "raw_drive_id": "1zuMlwYPVTTeeQ3y6EP40IKeZQGwWnmyD",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__PUENTE4_7228687__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "13caFEGac0xN7fLInBjucqex5_pSlDBEW": {
     "index": 34,
@@ -813,7 +1125,16 @@
     "creation_time": "2018-07-26T18:14:11.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_34_FOR_AMY_2__KRISTINA2_7037729.jpg",
-    "elapsed_sec": 39.8
+    "elapsed_sec": 39.8,
+    "raw_drive_id": "13caFEGac0xN7fLInBjucqex5_pSlDBEW",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__KRISTINA2_7037729__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1o6jX10qx4EM00n22GXqw55pVRPMhfMbM": {
     "index": 35,
@@ -837,7 +1158,16 @@
     "creation_time": "2018-11-27T23:12:14.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_35_FOR_AMY_2__JERRY_BROWN_1992_7984500.jpg",
-    "elapsed_sec": 53.3
+    "elapsed_sec": 53.3,
+    "raw_drive_id": "1o6jX10qx4EM00n22GXqw55pVRPMhfMbM",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__JERRY_BROWN_1992_7984500__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1q5sBG3EPAq7LPCitDoSoDPdsNkYaxNYh": {
     "index": 39,
@@ -861,7 +1191,16 @@
     "creation_time": "2018-08-31T03:22:15.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_39_FOR_KATIE__KINGS_2002_7400145.jpg",
-    "elapsed_sec": 33.8
+    "elapsed_sec": 33.8,
+    "raw_drive_id": "1q5sBG3EPAq7LPCitDoSoDPdsNkYaxNYh",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__KINGS_2002_7400145__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1lob1KkNCXPYUimcM2MKU30_gYMZI-sAY": {
     "index": 38,
@@ -885,7 +1224,16 @@
     "creation_time": "2018-11-27T22:26:25.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_38_FOR_AMY_2__NIKE_MALL_RIOT_7984457.jpg",
-    "elapsed_sec": 69.9
+    "elapsed_sec": 69.9,
+    "raw_drive_id": "1lob1KkNCXPYUimcM2MKU30_gYMZI-sAY",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__NIKE_MALL_RIOT_7984457__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1Iru6hozKK7epNRTVMs1Ecattn15jCrk_": {
     "index": 37,
@@ -909,7 +1257,16 @@
     "creation_time": "2018-10-27T21:58:02.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_37_FOR_KATIE__Synagoge_fire_suspect_for_Doug_7856473.jpg",
-    "elapsed_sec": 81.1
+    "elapsed_sec": 81.1,
+    "raw_drive_id": "1Iru6hozKK7epNRTVMs1Ecattn15jCrk_",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__Synagoge_fire_suspect_for_Doug_7856473__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "18reWXsFFzl-04xPtsR9pzTpDxBL-4QqJ": {
     "index": 40,
@@ -933,7 +1290,16 @@
     "creation_time": "2018-08-29T18:51:55.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_40_FOR_KATIE__MORE_ROWENA_2008_7383995.jpg",
-    "elapsed_sec": 34.2
+    "elapsed_sec": 34.2,
+    "raw_drive_id": "18reWXsFFzl-04xPtsR9pzTpDxBL-4QqJ",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__MORE_ROWENA_2008_7383995__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "12lTAVnlQp_jBB4NjEYu5mH-x3AfD9ckk": {
     "index": 36,
@@ -957,7 +1323,16 @@
     "creation_time": "2018-11-27T23:01:23.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_36_FOR_AMY_2__FEINSTEIN_1991_7984480.jpg",
-    "elapsed_sec": 110.8
+    "elapsed_sec": 110.8,
+    "raw_drive_id": "12lTAVnlQp_jBB4NjEYu5mH-x3AfD9ckk",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__FEINSTEIN_1991_7984480__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1eXoJCJFx_Xtis1Q_qi7PcKI9iOOyyg3Y": {
     "index": 42,
@@ -981,7 +1356,16 @@
     "creation_time": "2018-08-29T18:03:21.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_42_FOR_KATIE__BLIND_MAN_SEES_7383962.jpg",
-    "elapsed_sec": 56.9
+    "elapsed_sec": 56.9,
+    "raw_drive_id": "1eXoJCJFx_Xtis1Q_qi7PcKI9iOOyyg3Y",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__BLIND_MAN_SEES_7383962__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "10Q0r4fNtuPtVQ8HVa0yiNCiMLUyXG7vQ": {
     "index": 43,
@@ -1005,7 +1389,16 @@
     "creation_time": "2018-07-26T18:10:21.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_43_FOR_AMY_2__KRISTINA_7037725.jpg",
-    "elapsed_sec": 58.2
+    "elapsed_sec": 58.2,
+    "raw_drive_id": "10Q0r4fNtuPtVQ8HVa0yiNCiMLUyXG7vQ",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__KRISTINA_7037725__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "13OxqgxMhAaZOY6bJA4HEr0x-kU8x2eMq": {
     "index": 41,
@@ -1029,7 +1422,16 @@
     "creation_time": "2018-10-27T21:42:54.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_41_FOR_KATIE__Synagogue_fire_for_Doug_7856407.jpg",
-    "elapsed_sec": 90.3
+    "elapsed_sec": 90.3,
+    "raw_drive_id": "13OxqgxMhAaZOY6bJA4HEr0x-kU8x2eMq",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__Synagogue_fire_for_Doug_7856407__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1Gjtc4Vy0sb5tKWnSSaNzvelmAS_PEBLv": {
     "index": 45,
@@ -1053,7 +1455,16 @@
     "creation_time": "2018-08-15T18:46:11.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_45_FOR_AMY_2__PUENTE3_7228685.jpg",
-    "elapsed_sec": 58.3
+    "elapsed_sec": 58.3,
+    "raw_drive_id": "1Gjtc4Vy0sb5tKWnSSaNzvelmAS_PEBLv",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__PUENTE3_7228685__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1ezNNc6B5DGCENR5-eK0KdKmgegBw4L_D": {
     "index": 46,
@@ -1077,7 +1488,16 @@
     "creation_time": "2018-10-20T23:24:59.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_46_FOR_KATIE__COLUSA_MURDER_7786236.jpg",
-    "elapsed_sec": 57.0
+    "elapsed_sec": 57.0,
+    "raw_drive_id": "1ezNNc6B5DGCENR5-eK0KdKmgegBw4L_D",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__COLUSA_MURDER_7786236__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "10T08RUfxWMBfV18ydgcpwZTjpd4V4F9O": {
     "index": 44,
@@ -1101,7 +1521,16 @@
     "creation_time": "2018-08-15T18:52:40.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_44_FOR_AMY_2__PUENTE5_7228689.jpg",
-    "elapsed_sec": 117.0
+    "elapsed_sec": 117.0,
+    "raw_drive_id": "10T08RUfxWMBfV18ydgcpwZTjpd4V4F9O",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__PUENTE5_7228689__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "10q8ZAASZwM2CzFDXqoCjoo4QVPR68UEf": {
     "index": 47,
@@ -1125,7 +1554,16 @@
     "creation_time": "2018-08-15T19:13:45.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_47_FOR_AMY_2__PUENTE7_7228696.jpg",
-    "elapsed_sec": 80.3
+    "elapsed_sec": 80.3,
+    "raw_drive_id": "10q8ZAASZwM2CzFDXqoCjoo4QVPR68UEf",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__PUENTE7_7228696__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1EsERWN640LFV6XdFXoKbXKiNewbjx4qz": {
     "index": 48,
@@ -1149,7 +1587,16 @@
     "creation_time": "2018-08-29T18:40:58.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_48_FOR_KATIE__NORTHRIDGE_QUAKE_7383988.jpg",
-    "elapsed_sec": 93.8
+    "elapsed_sec": 93.8,
+    "raw_drive_id": "1EsERWN640LFV6XdFXoKbXKiNewbjx4qz",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__NORTHRIDGE_QUAKE_7383988__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1tMegfFysxSaYBPOuP-OYJ6P_kfZvepq_": {
     "index": 51,
@@ -1173,7 +1620,16 @@
     "creation_time": "2018-08-15T18:40:14.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_51_FOR_AMY_2__PUENTE2_7228680.jpg",
-    "elapsed_sec": 108.8
+    "elapsed_sec": 108.8,
+    "raw_drive_id": "1tMegfFysxSaYBPOuP-OYJ6P_kfZvepq_",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__PUENTE2_7228680__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1M1RGpWo7wMpLCg1bFvmZPpo-otnT7vZ8": {
     "index": 50,
@@ -1197,7 +1653,16 @@
     "creation_time": "2018-11-13T09:34:21.000000Z",
     "location": "+39.770090-121.586000+3.200",
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_50_Old_desktop_stuff__DJI_0013_9223096.jpg",
-    "elapsed_sec": 156.6
+    "elapsed_sec": 156.6,
+    "raw_drive_id": "1M1RGpWo7wMpLCg1bFvmZPpo-otnT7vZ8",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "Old_desktop_stuff__DJI_0013_9223096__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1_2RrHmcEkN-mIhZRxO1_TD7vM_piiD3g": {
     "index": 49,
@@ -1221,7 +1686,16 @@
     "creation_time": "2018-06-15T21:29:21.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_49_FOR_AMY_2__Robinson_Homicide_PKG_6642109.jpg",
-    "elapsed_sec": 172.1
+    "elapsed_sec": 172.1,
+    "raw_drive_id": "1_2RrHmcEkN-mIhZRxO1_TD7vM_piiD3g",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__Robinson_Homicide_PKG_6642109__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1a9IDUTyynlQJuu0m6dXFgRd29HO7f4OS": {
     "index": 52,
@@ -1245,7 +1719,16 @@
     "creation_time": "2018-08-29T19:05:25.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_52_FOR_KATIE__OLD_PROMOS_7384006.jpg",
-    "elapsed_sec": 150.7
+    "elapsed_sec": 150.7,
+    "raw_drive_id": "1a9IDUTyynlQJuu0m6dXFgRd29HO7f4OS",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__OLD_PROMOS_7384006__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1XTpZbxBOOdoSc_MiT1CH7Afg706YHJwL": {
     "index": 54,
@@ -1269,7 +1752,16 @@
     "creation_time": "2018-08-29T18:07:36.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_54_FOR_KATIE__HAITI_7383964.jpg",
-    "elapsed_sec": 174.6
+    "elapsed_sec": 174.6,
+    "raw_drive_id": "1XTpZbxBOOdoSc_MiT1CH7Afg706YHJwL",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__HAITI_7383964__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1TCdyECoROB2yjNUgYuNXduvo71YG2Fcl": {
     "index": 55,
@@ -1293,7 +1785,16 @@
     "creation_time": "2018-11-13T09:24:57.000000Z",
     "location": "+39.770645-121.585923+1.700",
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_55_Old_desktop_stuff__DJI_0012_9223097.jpg",
-    "elapsed_sec": 186.3
+    "elapsed_sec": 186.3,
+    "raw_drive_id": "1TCdyECoROB2yjNUgYuNXduvo71YG2Fcl",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "Old_desktop_stuff__DJI_0012_9223097__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1XkgAN8rxcF1fwPU14oPctQ85oRb7ke0b": {
     "index": 53,
@@ -1317,7 +1818,16 @@
     "creation_time": "2018-07-26T18:41:16.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_53_FOR_AMY_2__DONNA_7037749.jpg",
-    "elapsed_sec": 212.7
+    "elapsed_sec": 212.7,
+    "raw_drive_id": "1XkgAN8rxcF1fwPU14oPctQ85oRb7ke0b",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__DONNA_7037749__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1aFxKbEho1Q2iZkbIdMtSO4kHoWdKu8kS": {
     "index": 56,
@@ -1341,7 +1851,16 @@
     "creation_time": "2018-11-13T08:40:48.000000Z",
     "location": "+39.774813-121.595575+2.600",
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_56_Old_desktop_stuff__DJI_0010_9223093.jpg",
-    "elapsed_sec": 181.7
+    "elapsed_sec": 181.7,
+    "raw_drive_id": "1aFxKbEho1Q2iZkbIdMtSO4kHoWdKu8kS",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "Old_desktop_stuff__DJI_0010_9223093__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "12xY2zCB-UmMV0omHtY_VJ3z8PT_3AreN": {
     "index": 58,
@@ -1365,7 +1884,16 @@
     "creation_time": "2018-10-20T23:58:03.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_58_FOR_KATIE__Colusa_Murder_2_7788459.jpg",
-    "elapsed_sec": 195.8
+    "elapsed_sec": 195.8,
+    "raw_drive_id": "12xY2zCB-UmMV0omHtY_VJ3z8PT_3AreN",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__Colusa_Murder_2_7788459__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1IeqnqMprI4YhWx-ZRVtixzu8H9-ZhEtI": {
     "index": 57,
@@ -1389,7 +1917,16 @@
     "creation_time": "2018-08-29T18:21:04.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_57_FOR_KATIE__NIGHT_IN_JAIL_7383972.jpg",
-    "elapsed_sec": 220.3
+    "elapsed_sec": 220.3,
+    "raw_drive_id": "1IeqnqMprI4YhWx-ZRVtixzu8H9-ZhEtI",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_KATIE__NIGHT_IN_JAIL_7383972__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1XTQgJoyCHuJZq5A3Xphkdt-ZWFtSUwDL": {
     "index": 59,
@@ -1413,7 +1950,16 @@
     "creation_time": "2018-07-26T17:51:57.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_59_FOR_AMY_2__ROWENA_7037699.jpg",
-    "elapsed_sec": 240.4
+    "elapsed_sec": 240.4,
+    "raw_drive_id": "1XTQgJoyCHuJZq5A3Xphkdt-ZWFtSUwDL",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__ROWENA_7037699__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1WOXFMPb7TTILaKa6uMgLwqNv7yTqYkz1": {
     "index": 60,
@@ -1437,7 +1983,16 @@
     "creation_time": "2018-07-11T20:33:28.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_60_FOR_AMY_2__ANNIVERSARY4_6890338.jpg",
-    "elapsed_sec": 211.9
+    "elapsed_sec": 211.9,
+    "raw_drive_id": "1WOXFMPb7TTILaKa6uMgLwqNv7yTqYkz1",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__ANNIVERSARY4_6890338__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1V79zsjrdJl2BCiLNAeoQaIYIzGqW7AO5": {
     "index": 61,
@@ -1461,7 +2016,16 @@
     "creation_time": "2018-11-13T07:56:01.000000Z",
     "location": "+39.761580-121.605274+28.700",
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_61_Old_desktop_stuff__DJI_0008_9223098.jpg",
-    "elapsed_sec": 204.7
+    "elapsed_sec": 204.7,
+    "raw_drive_id": "1V79zsjrdJl2BCiLNAeoQaIYIzGqW7AO5",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "Old_desktop_stuff__DJI_0008_9223098__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1ZUM6GR4DeSijXhpUwOl23LGDJUS1pYlE": {
     "index": 62,
@@ -1485,7 +2049,16 @@
     "creation_time": "2019-09-29T22:34:34.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_62_FOX40_LIBRARIES__Pete_ALL_AUDIO_9266934.jpg",
-    "elapsed_sec": 250.3
+    "elapsed_sec": 250.3,
+    "raw_drive_id": "1ZUM6GR4DeSijXhpUwOl23LGDJUS1pYlE",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOX40_LIBRARIES__Pete_ALL_AUDIO_9266934__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1frPbOaFIUlvJiUYwuIJ6I-EjNjHI1MBt": {
     "index": 63,
@@ -1509,7 +2082,16 @@
     "creation_time": "2018-11-27T22:17:24.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_63_FOR_AMY_2__FEINSTEIN_2006_7984447.jpg",
-    "elapsed_sec": 225.3
+    "elapsed_sec": 225.3,
+    "raw_drive_id": "1frPbOaFIUlvJiUYwuIJ6I-EjNjHI1MBt",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__FEINSTEIN_2006_7984447__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1MgiVt8Ayd87oBs3Vz1v5PFkdvsZVVEQc": {
     "index": 65,
@@ -1533,7 +2115,16 @@
     "creation_time": "2018-06-15T21:32:03.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_65_FOR_AMY_2__Robinson_Homicide_VOSOT_6642111.jpg",
-    "elapsed_sec": 182.7
+    "elapsed_sec": 182.7,
+    "raw_drive_id": "1MgiVt8Ayd87oBs3Vz1v5PFkdvsZVVEQc",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__Robinson_Homicide_VOSOT_6642111__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1kYFeeEy7H9XcFLbuOGljcXXR4Rknqv8G": {
     "index": 64,
@@ -1557,7 +2148,17 @@
     "creation_time": "2019-09-29T22:36:50.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_64_FOX40_LIBRARIES__130_5951_01_9266876.jpg",
-    "elapsed_sec": 335.0
+    "elapsed_sec": 335.0,
+    "raw_drive_id": "1kYFeeEy7H9XcFLbuOGljcXXR4Rknqv8G",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOX40_LIBRARIES__130_5951_01_9266876__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null,
+    "quarantine_reevaluation": "pending_multi_stream_ingest"
   },
   "1t0N5EF3KaEDlccXdRIngO7-dmq6Zd6Xz": {
     "index": 66,
@@ -1581,7 +2182,16 @@
     "creation_time": "2018-07-26T18:58:07.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_66_FOR_AMY_2__DENNIS_7037765.jpg",
-    "elapsed_sec": 198.8
+    "elapsed_sec": 198.8,
+    "raw_drive_id": "1t0N5EF3KaEDlccXdRIngO7-dmq6Zd6Xz",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__DENNIS_7037765__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1wpjlK0c86REEG2ESohmgC-fIy7BWRUat": {
     "index": 67,
@@ -1605,7 +2215,16 @@
     "creation_time": "2018-11-13T08:09:29.000000Z",
     "location": "+39.760235-121.605173+1.500",
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_67_Old_desktop_stuff__DJI_0009_9223099.jpg",
-    "elapsed_sec": 208.4
+    "elapsed_sec": 208.4,
+    "raw_drive_id": "1wpjlK0c86REEG2ESohmgC-fIy7BWRUat",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "Old_desktop_stuff__DJI_0009_9223099__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1fL53Zo6jiyz0UQhkCvIioE7HSEz0j0gE": {
     "index": 68,
@@ -1629,7 +2248,16 @@
     "creation_time": "2018-07-11T21:02:02.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_68_FOR_AMY_2__ANNIVERSARY6_6890405.jpg",
-    "elapsed_sec": 273.4
+    "elapsed_sec": 273.4,
+    "raw_drive_id": "1fL53Zo6jiyz0UQhkCvIioE7HSEz0j0gE",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__ANNIVERSARY6_6890405__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "12N0x4W2xrHf6N_QViLkDH7MTyhF06-MT": {
     "index": 70,
@@ -1653,7 +2281,16 @@
     "creation_time": "2018-03-05T22:32:54.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_70_FOR_AMY_2__FOR_KAY_STOCKTON_OFFICER_INVOLVDED_SHOOTING_5764889.jpg",
-    "elapsed_sec": 247.5
+    "elapsed_sec": 247.5,
+    "raw_drive_id": "12N0x4W2xrHf6N_QViLkDH7MTyhF06-MT",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__FOR_KAY_STOCKTON_OFFICER_INVOLVDED_SHOOTING_5764889__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "15wtFghVlNPq75Gv3i-wmY9aRCELxufPT": {
     "index": 69,
@@ -1677,7 +2314,16 @@
     "creation_time": "2018-05-25T22:17:12.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_69_FOR_AMY_2__Facial_reconstruction_6448778.jpg",
-    "elapsed_sec": 329.3
+    "elapsed_sec": 329.3,
+    "raw_drive_id": "15wtFghVlNPq75Gv3i-wmY9aRCELxufPT",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__Facial_reconstruction_6448778__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1_7Fen7EdY8u4o6N6ZTj6XCdHwntfTVhv": {
     "index": 71,
@@ -1701,7 +2347,16 @@
     "creation_time": "2018-07-11T19:40:03.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_71_FOR_AMY_2__ANNIVERSARY2_6890300.jpg",
-    "elapsed_sec": 290.5
+    "elapsed_sec": 290.5,
+    "raw_drive_id": "1_7Fen7EdY8u4o6N6ZTj6XCdHwntfTVhv",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__ANNIVERSARY2_6890300__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1BUYPICGhLitIkxsKZKpjdEqOiuhLVzYg": {
     "index": 72,
@@ -1725,7 +2380,16 @@
     "creation_time": "2018-07-11T20:51:05.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_72_FOR_AMY_2__ANNIVERSARY5_6890391.jpg",
-    "elapsed_sec": 247.6
+    "elapsed_sec": 247.6,
+    "raw_drive_id": "1BUYPICGhLitIkxsKZKpjdEqOiuhLVzYg",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__ANNIVERSARY5_6890391__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1_EnPc1A_Sn7W-oWQPEqWEiZdHpAFqJYQ": {
     "index": 73,
@@ -1749,7 +2413,16 @@
     "creation_time": "2018-07-11T19:50:41.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_73_FOR_AMY_2__ANNIVERSARY3_6890314.jpg",
-    "elapsed_sec": 286.9
+    "elapsed_sec": 286.9,
+    "raw_drive_id": "1_EnPc1A_Sn7W-oWQPEqWEiZdHpAFqJYQ",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__ANNIVERSARY3_6890314__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1BFP3N8xKoHMYjOP9ihmerE7nafQQQSiU": {
     "index": 74,
@@ -1773,7 +2446,16 @@
     "creation_time": "2018-07-26T18:17:31.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_74_FOR_AMY_2__TERI_7037733.jpg",
-    "elapsed_sec": 349.8
+    "elapsed_sec": 349.8,
+    "raw_drive_id": "1BFP3N8xKoHMYjOP9ihmerE7nafQQQSiU",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__TERI_7037733__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   },
   "1zu-FORy5r8GMGjCJXIZm3XUrKM31Bwb5": {
     "index": 75,
@@ -1797,6 +2479,15 @@
     "creation_time": "2018-08-15T18:56:59.000000Z",
     "location": null,
     "contact_sheet": "C:\\Users\\adam\\AppData\\Local\\Temp\\fox40_blooper_fire_audit\\contacts_75\\contact_75_FOR_AMY_2__PUENTE6_7228691.jpg",
-    "elapsed_sec": 329.3
+    "elapsed_sec": 329.3,
+    "raw_drive_id": "1zu-FORy5r8GMGjCJXIZm3XUrKM31Bwb5",
+    "mezzanine_drive_id": null,
+    "mezzanine_drive_folder_id": null,
+    "mezzanine_filename": "FOR_AMY_2__PUENTE6_7228691__MEZZ_48k_24b_ST.mov",
+    "mezzanine_status": "pending_ingest",
+    "audio_stream_count": null,
+    "audio_streams_audit": [],
+    "audio_routing_mode": null,
+    "mezzanine_loudness": null
   }
 }
