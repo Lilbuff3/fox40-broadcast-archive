@@ -1,0 +1,307 @@
+{
+  "wave_name": "wave2_case_files",
+  "description": "Wave 2 Unaired Case Files — Top 5 unproduced Tier 1 Crown Jewels (Ranks 1, 3, 4, 5, and 8)",
+  "output_manifest": "catalog/wave2_case_files_manifest.json",
+  "default_work_subdir": "fox40_wave2_case_files_build",
+  "videos": [
+    {
+      "id": "UCF_06",
+      "brand": "Unaired Case Files",
+      "title": "2009 Jaycee Dugard Stepfather Tape | Case Files",
+      "voice": "en-US-ChristopherNeural",
+      "accent_hex": "EF4444",
+      "accent_rgb": [239, 68, 68],
+      "accent_ass": "&H004444EF",
+      "sub_hex": "EAB308",
+      "badge_text": "UNAIRED CASE FILES  |  CASE FILES",
+      "header_title": "2009 JAYCEE DUGARD DISCOVERY",
+      "header_sub": "AUG 27, 2009  •  CARL PROBYN EXCLUSIVE  •  2VUY MASTER",
+      "thumb_ts": 18.0,
+      "thumb_focus_y": 0.38,
+      "thumb_tc": "TC 08:27:09:18",
+      "thumb_hook": "18 YEARS LOST",
+      "thumb_hook_rgb": [255, 220, 0],
+      "out_name": "UCF_06_2009_Jaycee_Dugard_Carl_Probyn_Exclusive_5994fps.mp4",
+      "caption_highlights": [
+        "2009",
+        "1991",
+        "18 YEARS",
+        "EIGHTEEN",
+        "JAYCEE",
+        "DUGARD",
+        "PROBYN",
+        "GARRIDO",
+        "ANTIOCH",
+        "UNCOMPRESSED",
+        "ALIVE"
+      ],
+      "narration": "August twenty-seventh, 2009. Hours after Jaycee Lee Dugard was discovered alive in Antioch after eighteen years in captivity, FOX 40 cameras captured this raw, uncompressed studio master with her stepfather Carl Probyn. The sole eyewitness to her 1991 South Lake Tahoe abduction walks through his garden holding Jaycee's eleven-year-old school portrait with trembling hands, recounting nearly two decades of public suspicion and grief before senior correspondent Rowena Shaddox delivers the breaking field report. Follow Unaired Case Files for declassified crime archives.",
+      "segments": [
+        {
+          "catalog_id": "FOX40-0001",
+          "drive_id": "1cP1pOqrVx2fpuBKWd0y1hfJtR8tgvPR-",
+          "raw_name": "FOR_AMY_2__Untitled_06_6328893.mov",
+          "ss": 6.0,
+          "t": 15.0,
+          "keep_raw": true
+        },
+        {
+          "catalog_id": "FOX40-0001",
+          "drive_id": "1cP1pOqrVx2fpuBKWd0y1hfJtR8tgvPR-",
+          "raw_name": "FOR_AMY_2__Untitled_06_6328893.mov",
+          "ss": 42.0,
+          "t": 18.0,
+          "keep_raw": true
+        },
+        {
+          "catalog_id": "FOX40-0001",
+          "drive_id": "1cP1pOqrVx2fpuBKWd0y1hfJtR8tgvPR-",
+          "raw_name": "FOR_AMY_2__Untitled_06_6328893.mov",
+          "ss": 90.0,
+          "t": 14.0,
+          "keep_raw": false
+        }
+      ]
+    },
+    {
+      "id": "UCF_07",
+      "brand": "Unaired Case Files",
+      "title": "2009 Oscar Grant & Zodiac Cipher | Case Files",
+      "voice": "en-US-ChristopherNeural",
+      "accent_hex": "EF4444",
+      "accent_rgb": [239, 68, 68],
+      "accent_ass": "&H004444EF",
+      "sub_hex": "EAB308",
+      "badge_text": "UNAIRED CASE FILES  |  CASE FILES",
+      "header_title": "OSCAR GRANT & ZODIAC 340 CIPHER",
+      "header_sub": "JAN 2009  •  STATE CAPITOL & CRYPTOLOGY MASTER",
+      "thumb_ts": 22.0,
+      "thumb_focus_y": 0.42,
+      "thumb_tc": "TC 01:08:09:34",
+      "thumb_hook": "ZODIAC CIPHER",
+      "thumb_hook_rgb": [255, 220, 0],
+      "out_name": "UCF_07_2009_Oscar_Grant_Protests_and_Zodiac_340_Cipher_5994fps.mp4",
+      "caption_highlights": [
+        "2009",
+        "1969",
+        "2020",
+        "OSCAR",
+        "GRANT",
+        "BART",
+        "CAPITOL",
+        "ZODIAC",
+        "340-CIPHER",
+        "340",
+        "CIPHER",
+        "KILLER"
+      ],
+      "narration": "Two historic California investigations preserved on a single 2009 broadcast master reel. First, raw field footage from the California State Capitol steps as demonstrators march with Justice for Oscar Grant banners days after the New Year's Day BART shooting. Minutes later on the exact same tape, macro camera work zooms across a glowing CRT monitor displaying the Zodiac Killer's notorious 340-character cipher grid—a 1969 code that remained unbroken until 2020. Follow Unaired Case Files for declassified crime archives.",
+      "segments": [
+        {
+          "catalog_id": "FOX40-0010",
+          "drive_id": "1WNCd--jqt1A4xHBZdQp--F2OW3T3uuGU",
+          "raw_name": "FOR_AMY_2__Untitled_02_7037715.mov",
+          "ss": 22.0,
+          "t": 16.0,
+          "keep_raw": true
+        },
+        {
+          "catalog_id": "FOX40-0010",
+          "drive_id": "1WNCd--jqt1A4xHBZdQp--F2OW3T3uuGU",
+          "raw_name": "FOR_AMY_2__Untitled_02_7037715.mov",
+          "ss": 102.0,
+          "t": 16.0,
+          "keep_raw": true
+        },
+        {
+          "catalog_id": "FOX40-0010",
+          "drive_id": "1WNCd--jqt1A4xHBZdQp--F2OW3T3uuGU",
+          "raw_name": "FOR_AMY_2__Untitled_02_7037715.mov",
+          "ss": 120.0,
+          "t": 13.0,
+          "keep_raw": false
+        }
+      ]
+    },
+    {
+      "id": "UCF_08",
+      "brand": "Unaired Case Files",
+      "title": "2018 NorCal Rapist DNA Arrest | Case Files",
+      "voice": "en-US-ChristopherNeural",
+      "accent_hex": "EF4444",
+      "accent_rgb": [239, 68, 68],
+      "accent_ass": "&H004444EF",
+      "sub_hex": "EAB308",
+      "badge_text": "UNAIRED CASE FILES  |  CASE FILES",
+      "header_title": "NORCAL RAPIST DNA ARREST",
+      "header_sub": "SEP 21, 2018  •  ROY CHARLES WALLER  •  GENETIC GENEALOGY",
+      "thumb_ts": 14.0,
+      "thumb_focus_y": 0.38,
+      "thumb_tc": "TC 09:21:18:06",
+      "thumb_hook": "DNA ARREST",
+      "thumb_hook_rgb": [255, 220, 0],
+      "out_name": "UCF_08_2018_NorCal_Rapist_Roy_Waller_DNA_Arrest_5994fps.mp4",
+      "caption_highlights": [
+        "2018",
+        "1991",
+        "2006",
+        "NORCAL",
+        "RAPIST",
+        "ROY",
+        "WALLER",
+        "BERKELEY",
+        "GENETIC",
+        "GENEALOGY",
+        "DNA",
+        "SIX"
+      ],
+      "narration": "September twenty-first, 2018. For fifteen years between 1991 and 2006, the NorCal Rapist terrorized six Northern California counties before vanishing without a trace. This archival broadcast master documents the breakthrough arrest of UC Berkeley safety specialist Roy Charles Waller after investigators used forensic genetic genealogy—the same DNA technique that caught the Golden State Killer—to trace a family tree straight to his workplace. Follow Unaired Case Files for declassified crime archives.",
+      "segments": [
+        {
+          "catalog_id": "FOX40-0012",
+          "drive_id": "1sj9MxQoXPOoAbxK7QTtIg8rPVlCmXrjS",
+          "raw_name": "FOR_KATIE__NOR_CAL_RAPIST_7556682.mov",
+          "ss": 10.0,
+          "t": 15.0,
+          "keep_raw": true
+        },
+        {
+          "catalog_id": "FOX40-0012",
+          "drive_id": "1sj9MxQoXPOoAbxK7QTtIg8rPVlCmXrjS",
+          "raw_name": "FOR_KATIE__NOR_CAL_RAPIST_7556682.mov",
+          "ss": 45.0,
+          "t": 16.0,
+          "keep_raw": true
+        },
+        {
+          "catalog_id": "FOX40-0012",
+          "drive_id": "1sj9MxQoXPOoAbxK7QTtIg8rPVlCmXrjS",
+          "raw_name": "FOR_KATIE__NOR_CAL_RAPIST_7556682.mov",
+          "ss": 90.0,
+          "t": 14.0,
+          "keep_raw": false
+        }
+      ]
+    },
+    {
+      "id": "UCF_09",
+      "brand": "Unaired Case Files",
+      "title": "2005 Mario Garcia No-Body Trial | Case Files",
+      "voice": "en-US-ChristopherNeural",
+      "accent_hex": "EF4444",
+      "accent_rgb": [239, 68, 68],
+      "accent_ass": "&H004444EF",
+      "sub_hex": "EAB308",
+      "badge_text": "UNAIRED CASE FILES  |  CASE FILES",
+      "header_title": "MARIO GARCIA NO-BODY TRIAL",
+      "header_sub": "OCT 2005  •  CHRISTIE WILSON  •  THUNDER VALLEY CASINO",
+      "thumb_ts": 16.0,
+      "thumb_focus_y": 0.40,
+      "thumb_tc": "TC 10:15:05:12",
+      "thumb_hook": "NO-BODY TRIAL",
+      "thumb_hook_rgb": [255, 220, 0],
+      "out_name": "UCF_09_2005_Mario_Garcia_Christie_Wilson_No_Body_Trial_5994fps.mp4",
+      "caption_highlights": [
+        "2005",
+        "2020",
+        "CHRISTIE",
+        "WILSON",
+        "MARIO",
+        "GARCIA",
+        "THUNDER",
+        "VALLEY",
+        "CASINO",
+        "PLACER",
+        "NO-BODY",
+        "CONVICTED"
+      ],
+      "narration": "October 2005. Twenty-seven-year-old Christie Wilson walked out of Thunder Valley Casino alongside Mario Flavio Garcia and was never seen alive again. This original broadcast master preserves the casino surveillance footage, Placer County foothill canine searches, and the landmark courtroom battle that secured the county's first murder conviction without a victim's body—fifteen years before Wilson's remains were finally recovered in 2020. Follow Unaired Case Files for declassified crime archives.",
+      "segments": [
+        {
+          "catalog_id": "FOX40-0013",
+          "drive_id": "1-cuJvcvm5Jq5gPFk-thFAHeAD-068cRX",
+          "raw_name": "FOR_KATIE__MARIO_GARCIA_7326377.mov",
+          "ss": 15.0,
+          "t": 15.0,
+          "keep_raw": true
+        },
+        {
+          "catalog_id": "FOX40-0013",
+          "drive_id": "1-cuJvcvm5Jq5gPFk-thFAHeAD-068cRX",
+          "raw_name": "FOR_KATIE__MARIO_GARCIA_7326377.mov",
+          "ss": 65.0,
+          "t": 16.0,
+          "keep_raw": true
+        },
+        {
+          "catalog_id": "FOX40-0013",
+          "drive_id": "1-cuJvcvm5Jq5gPFk-thFAHeAD-068cRX",
+          "raw_name": "FOR_KATIE__MARIO_GARCIA_7326377.mov",
+          "ss": 130.0,
+          "t": 15.0,
+          "keep_raw": false
+        }
+      ]
+    },
+    {
+      "id": "UCF_10",
+      "brand": "Unaired Case Files",
+      "title": "2000 Curtis Dean Anderson Tape | Case Files",
+      "voice": "en-US-ChristopherNeural",
+      "accent_hex": "EF4444",
+      "accent_rgb": [239, 68, 68],
+      "accent_ass": "&H004444EF",
+      "sub_hex": "EAB308",
+      "badge_text": "UNAIRED CASE FILES  |  CASE FILES",
+      "header_title": "CURTIS DEAN ANDERSON CASE",
+      "header_sub": "FEB 2000  •  XIANA FAIRCHILD  •  VALLEJO TASK FORCE",
+      "thumb_ts": 15.0,
+      "thumb_focus_y": 0.40,
+      "thumb_tc": "TC 02:15:00:08",
+      "thumb_hook": "VALLEJO CASE",
+      "thumb_hook_rgb": [255, 220, 0],
+      "out_name": "UCF_10_2000_Curtis_Dean_Anderson_Xiana_Fairchild_Case_5994fps.mp4",
+      "caption_highlights": [
+        "1999",
+        "2000",
+        "1988",
+        "CURTIS",
+        "DEAN",
+        "ANDERSON",
+        "XIANA",
+        "FAIRCHILD",
+        "VALLEJO",
+        "AMBER",
+        "SWARTZ",
+        "SERIAL"
+      ],
+      "narration": "February 2000, Vallejo, California. After seven-year-old Xiana Fairchild vanished on her walk to school in December 1999, investigators launched an intensive Northern California manhunt. This original ProRes broadcast master preserves the community search briefings, police task force updates, and courtroom proceedings against serial predator Curtis Dean Anderson—the kidnapper convicted of Xiana's murder who later confessed on his deathbed to the 1988 abduction of Amber Swartz. Follow Unaired Case Files for declassified crime archives.",
+      "segments": [
+        {
+          "catalog_id": "FOX40-0023",
+          "drive_id": "1Uzg5Olv1n36v3GBn5z5-fDuDg5XMTGbv",
+          "raw_name": "FOR_KATIE__CURTIS_DEAN_ANDERSON_7326372.mov",
+          "ss": 12.0,
+          "t": 15.0,
+          "keep_raw": true
+        },
+        {
+          "catalog_id": "FOX40-0023",
+          "drive_id": "1Uzg5Olv1n36v3GBn5z5-fDuDg5XMTGbv",
+          "raw_name": "FOR_KATIE__CURTIS_DEAN_ANDERSON_7326372.mov",
+          "ss": 55.0,
+          "t": 16.0,
+          "keep_raw": true
+        },
+        {
+          "catalog_id": "FOX40-0023",
+          "drive_id": "1Uzg5Olv1n36v3GBn5z5-fDuDg5XMTGbv",
+          "raw_name": "FOR_KATIE__CURTIS_DEAN_ANDERSON_7326372.mov",
+          "ss": 105.0,
+          "t": 14.0,
+          "keep_raw": false
+        }
+      ]
+    }
+  ]
+}
