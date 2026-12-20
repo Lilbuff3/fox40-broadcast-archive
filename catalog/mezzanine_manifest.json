@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "profile_version": "mezzanine_v1_h264_intra_crf14_5994p",
+  "codec": "libx264",
+  "archive_footprint_gb": 471.21,
+  "updated_at": "2026-12-19T00:00:00+00:00",
+  "reels": {}
+}
