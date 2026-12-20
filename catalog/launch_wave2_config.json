@@ -1,0 +1,412 @@
+{
+  "schema_version": "2.0",
+  "wave": 2,
+  "channel": "Deadstock Tapes",
+  "generated_from_catalog": "catalog/master_catalog.json",
+  "prior_wave_manifests": [
+    "catalog/launch_wave1_manifest.json"
+  ],
+  "prior_franchise_counts": {
+    "B-Roll & Breds": 2,
+    "The Tunnel Tape": 2,
+    "The Raw Feed": 1
+  },
+  "quotas": {
+    "min_per_franchise": 2,
+    "min_raw_feed_wave2": 3
+  },
+  "deferred_tier1": {
+    "FOX40-0015": "Paired with FOX40-0011 (pre-rendered 60fps master 03A) in Wave 2; queued for Wave 3 Allen Iverson Part 2 to avoid redundant 76ers coverage."
+  },
+  "deliverables": [
+    {
+      "id": "MTV_06",
+      "channel": "Deadstock Tapes",
+      "franchise": "B-Roll & Breds",
+      "title": "2004 Kings Powder Blue vs Pistons | B-Roll & Breds",
+      "catalog_id": "FOX40-0701",
+      "catalog_ids": [
+        "FOX40-0701"
+      ],
+      "drive_source_id": "16GOdNLSbiB90Xm6qhBobqG7H8nWDbIn7",
+      "is_prerendered_master": true,
+      "prerendered_master_code": "02A",
+      "badge_text": "DEADSTOCK TAPES  |  B-ROLL & BREDS",
+      "header_title": "2004 KINGS POWDER BLUE THROWBACKS",
+      "header_sub": "MIKE BIBBY  \u2022  BEN WALLACE  \u2022  60FPS MASTER 02A",
+      "thumb_ts": 12.0,
+      "thumb_focus_y": 0.36,
+      "thumb_tc": "TC 03:01:05:02",
+      "thumb_hook": "POWDER BLUE",
+      "out_name": "MTV_06_2004_Kings_Powder_Blue_vs_Pistons_02A_5994fps.mp4",
+      "narration": "March 2005 inside ARCO Arena. The Sacramento Kings took the floor in retro powder-blue Royals throwback jerseys against the defending champion Detroit Pistons. Watch Mike Bibby running the offense against Chauncey Billups and Ben Wallace in crisp sixty frames per second, preserved directly from our FOX40 broadcast master. Follow Deadstock Tapes for uncut sports history.",
+      "segments": [
+        {
+          "catalog_id": "FOX40-0701",
+          "drive_id": "16GOdNLSbiB90Xm6qhBobqG7H8nWDbIn7",
+          "raw_name": "02A_2004_Kings_Bibby_vs_Pistons_16x9_Master_60fps.mp4",
+          "ss": 0.0,
+          "t": 22.0,
+          "is_prerendered_master": true,
+          "pre_deinterlaced_crop": "crop=1440:1080:240:0",
+          "keep_raw": true
+        },
+        {
+          "catalog_id": "FOX40-0701",
+          "drive_id": "16GOdNLSbiB90Xm6qhBobqG7H8nWDbIn7",
+          "raw_name": "02A_2004_Kings_Bibby_vs_Pistons_16x9_Master_60fps.mp4",
+          "ss": 22.0,
+          "t": 20.0,
+          "is_prerendered_master": true,
+          "pre_deinterlaced_crop": "crop=1440:1080:240:0",
+          "keep_raw": false
+        }
+      ]
+    },
+    {
+      "id": "MTV_07",
+      "channel": "Deadstock Tapes",
+      "franchise": "B-Roll & Breds",
+      "title": "2005 Powder Blue Kings Warmups | B-Roll & Breds",
+      "catalog_id": "FOX40-0028",
+      "catalog_ids": [
+        "FOX40-0028",
+        "FOX40-0002"
+      ],
+      "drive_source_id": "1lic3ys1BPfQl0T3ehsuiiaGi-5H2kQXv",
+      "is_prerendered_master": false,
+      "prerendered_master_code": null,
+      "badge_text": "DEADSTOCK TAPES  |  B-ROLL & BREDS",
+      "header_title": "2005 POWDER BLUE KINGS WARMUPS",
+      "header_sub": "ROYALS SHOOTING SHIRTS  \u2022  ARCO ARENA  \u2022  PRORES 422",
+      "thumb_ts": 8.0,
+      "thumb_focus_y": 0.34,
+      "thumb_tc": "TC 03:01:05:28",
+      "thumb_hook": "2005 THROWBACKS",
+      "out_name": "MTV_07_2005_Kings_Powder_Blue_Warmups_and_Pistons_Reel2_5994fps.mp4",
+      "narration": "Before tipoff at ARCO Arena in 2005, our courtside cameras rolled on the Sacramento Kings warming up in rare powder-blue Royals shooting shirts and matching sneakers. From pre-game layup lines straight into second-reel highlight action against Detroit, this raw ProRes master captures mid-2000s NBA jersey culture at sixty frames per second. Follow Deadstock Tapes.",
+      "segments": [
+        {
+          "catalog_id": "FOX40-0028",
+          "drive_id": "1lic3ys1BPfQl0T3ehsuiiaGi-5H2kQXv",
+          "raw_name": "FOR_KATIE__Untitled_04_8082290.mov",
+          "ss": 2.0,
+          "t": 20.0,
+          "is_prerendered_master": false,
+          "keep_raw": false
+        },
+        {
+          "catalog_id": "FOX40-0002",
+          "drive_id": "1DSeAMfSTcDYFjHSND-XYyrUlS8FvUzvm",
+          "raw_name": "FOR_KATIE__Untitled_06_8082298.mov",
+          "ss": 4.0,
+          "t": 22.0,
+          "is_prerendered_master": false,
+          "keep_raw": false
+        }
+      ]
+    },
+    {
+      "id": "MTV_08",
+      "channel": "Deadstock Tapes",
+      "franchise": "The Tunnel Tape",
+      "title": "Allen Iverson 76ers vs Kings | The Tunnel Tape",
+      "catalog_id": "FOX40-0011",
+      "catalog_ids": [
+        "FOX40-0011"
+      ],
+      "drive_source_id": "1J09rulWONxIc817tHDlWzuwcNa9p7TJ-",
+      "is_prerendered_master": true,
+      "prerendered_master_code": "03A",
+      "badge_text": "DEADSTOCK TAPES  |  THE TUNNEL TAPE",
+      "header_title": "ALLEN IVERSON COURTSIDE UNCUT",
+      "header_sub": "2000s 76ERS AT KINGS  \u2022  ARM SLEEVE  \u2022  60FPS MASTER 03A",
+      "thumb_ts": 10.0,
+      "thumb_focus_y": 0.32,
+      "thumb_tc": "TC 03:01:05:03",
+      "thumb_hook": "IVERSON UNCUT",
+      "out_name": "MTV_08_2000s_Allen_Iverson_76ers_vs_Kings_03A_5994fps.mp4",
+      "narration": "Peak Allen Iverson in Philadelphia black and white. Preserved on our pre-rendered sixty-frame broadcast master, watch The Answer emerge from the tunnel in his iconic arm sleeve and headband, slicing through the Kings defense with effortless crossovers and baseline drives. Follow Deadstock Tapes for raw courtside NBA history.",
+      "segments": [
+        {
+          "catalog_id": "FOX40-0011",
+          "drive_id": "1J09rulWONxIc817tHDlWzuwcNa9p7TJ-",
+          "raw_name": "03A_2000s_Kings_vs_76ers_Iverson_16x9_Master_60fps.mp4",
+          "ss": 0.0,
+          "t": 24.0,
+          "is_prerendered_master": true,
+          "pre_deinterlaced_crop": "crop=1440:1080:240:0",
+          "keep_raw": true
+        },
+        {
+          "catalog_id": "FOX40-0011",
+          "drive_id": "1J09rulWONxIc817tHDlWzuwcNa9p7TJ-",
+          "raw_name": "03A_2000s_Kings_vs_76ers_Iverson_16x9_Master_60fps.mp4",
+          "ss": 24.0,
+          "t": 20.0,
+          "is_prerendered_master": true,
+          "pre_deinterlaced_crop": "crop=1440:1080:240:0",
+          "keep_raw": false
+        }
+      ]
+    },
+    {
+      "id": "MTV_09",
+      "channel": "Deadstock Tapes",
+      "franchise": "The Tunnel Tape",
+      "title": "Kings Coaching Legends 2vuy | The Tunnel Tape",
+      "catalog_id": "FOX40-0027",
+      "catalog_ids": [
+        "FOX40-0027"
+      ],
+      "drive_source_id": "1rLgfQk9VuVzN6qYHrAzs9tWhkKy9qW-p",
+      "is_prerendered_master": false,
+      "prerendered_master_code": null,
+      "badge_text": "DEADSTOCK TAPES  |  THE TUNNEL TAPE",
+      "header_title": "KINGS COACHING LEGENDS (2VUY)",
+      "header_sub": "DICK MOTTA  \u2022  TISDALE #34  \u2022  ADELMAN & PEJA",
+      "thumb_ts": 14.0,
+      "thumb_focus_y": 0.35,
+      "thumb_tc": "TC 11:14:89:04",
+      "thumb_hook": "2VUY MASTER",
+      "out_name": "MTV_09_Kings_Coaching_Legends_Motta_Tisdale_Peja_2vuy_5994fps.mp4",
+      "narration": "Captured directly over SDI as a zero-loss uncompressed 2vuy studio master, this rare reel spans a decade of Sacramento Kings sideline history. Watch Hall of Fame coach Dick Motta pacing ARCO Arena, Jerry Reynolds on the floor, Wayman Tisdale working the post, and Rick Adelman running shooting drills with a young Peja Stojakovic. Follow Deadstock Tapes.",
+      "segments": [
+        {
+          "catalog_id": "FOX40-0027",
+          "drive_id": "1rLgfQk9VuVzN6qYHrAzs9tWhkKy9qW-p",
+          "raw_name": "FOR_AMY_2__Untitled_04_6039352.mov",
+          "ss": 10.0,
+          "t": 16.0,
+          "is_prerendered_master": false,
+          "keep_raw": true
+        },
+        {
+          "catalog_id": "FOX40-0027",
+          "drive_id": "1rLgfQk9VuVzN6qYHrAzs9tWhkKy9qW-p",
+          "raw_name": "FOR_AMY_2__Untitled_04_6039352.mov",
+          "ss": 48.0,
+          "t": 16.0,
+          "is_prerendered_master": false,
+          "keep_raw": true
+        },
+        {
+          "catalog_id": "FOX40-0027",
+          "drive_id": "1rLgfQk9VuVzN6qYHrAzs9tWhkKy9qW-p",
+          "raw_name": "FOR_AMY_2__Untitled_04_6039352.mov",
+          "ss": 88.0,
+          "t": 14.0,
+          "is_prerendered_master": false,
+          "keep_raw": false
+        }
+      ]
+    },
+    {
+      "id": "MTV_10",
+      "channel": "Deadstock Tapes",
+      "franchise": "The Tunnel Tape",
+      "title": "1980s 49ers Joe Montana Vault | The Tunnel Tape",
+      "catalog_id": "FOX40-0042",
+      "catalog_ids": [
+        "FOX40-0042"
+      ],
+      "drive_source_id": "1fL53Zo6jiyz0UQhkCvIioE7HSEz0j0gE",
+      "is_prerendered_master": false,
+      "prerendered_master_code": null,
+      "badge_text": "DEADSTOCK TAPES  |  THE TUNNEL TAPE",
+      "header_title": "1980s 49ERS CANDLESTICK VAULT",
+      "header_sub": "JOE MONTANA  \u2022  KEENA TURNER  \u2022  ANNIVERSARY6 REEL",
+      "thumb_ts": 11.0,
+      "thumb_focus_y": 0.34,
+      "thumb_tc": "TC 10:18:87:06",
+      "thumb_hook": "1980s 49ERS",
+      "out_name": "MTV_10_1980s_49ers_Joe_Montana_Keena_Turner_Anniversary6_5994fps.mp4",
+      "narration": "Hidden inside our FOX40 50th Anniversary reel six sits pure 1980s San Francisco 49ers dynasty locker-room tape from Candlestick Park. Watch linebacker Keena Turner in an uncut post-game scrum and vintage broadcast coverage of Joe Montana working through a mid-season slump on his way to NFL immortality. Restored at sixty frames per second. Follow Deadstock Tapes.",
+      "segments": [
+        {
+          "catalog_id": "FOX40-0042",
+          "drive_id": "1fL53Zo6jiyz0UQhkCvIioE7HSEz0j0gE",
+          "raw_name": "FOR_AMY_2__ANNIVERSARY6_6890405.mov",
+          "ss": 62.0,
+          "t": 22.0,
+          "is_prerendered_master": false,
+          "keep_raw": true
+        },
+        {
+          "catalog_id": "FOX40-0042",
+          "drive_id": "1fL53Zo6jiyz0UQhkCvIioE7HSEz0j0gE",
+          "raw_name": "FOR_AMY_2__ANNIVERSARY6_6890405.mov",
+          "ss": 108.0,
+          "t": 20.0,
+          "is_prerendered_master": false,
+          "keep_raw": false
+        }
+      ]
+    },
+    {
+      "id": "MTV_11",
+      "channel": "Deadstock Tapes",
+      "franchise": "The Raw Feed",
+      "title": "1990s Steve Mariucci Uncut | The Raw Feed",
+      "catalog_id": "FOX40-0669",
+      "catalog_ids": [
+        "FOX40-0669"
+      ],
+      "drive_source_id": "173vUmZCtQb2q_hf2arrR5eEXxDC96jUm",
+      "is_prerendered_master": true,
+      "prerendered_master_code": "04A",
+      "badge_text": "DEADSTOCK TAPES  |  THE RAW FEED",
+      "header_title": "STEVE MARIUCCI UNCUT PRESSER",
+      "header_sub": "LATE-90s SF 49ERS  \u2022  RAW FEED  \u2022  60FPS MASTER 04A",
+      "thumb_ts": 9.0,
+      "thumb_focus_y": 0.3,
+      "thumb_tc": "TC 11:08:98:04",
+      "thumb_hook": "RAW PRESSER",
+      "out_name": "MTV_11_1990s_49ers_Steve_Mariucci_Press_Conf_04A_5994fps.mp4",
+      "narration": "Before polished social media clips, NFL press conferences ran completely unedited on local satellite feeds. Watch late-nineties San Francisco 49ers head coach Steve Mariucci trading off-camera banter with beat reporters in crisp sixty frames per second, pulled straight from our pre-rendered 04A broadcast master. Follow Deadstock Tapes for The Raw Feed.",
+      "segments": [
+        {
+          "catalog_id": "FOX40-0669",
+          "drive_id": "173vUmZCtQb2q_hf2arrR5eEXxDC96jUm",
+          "raw_name": "04A_49ers_Steve_Mariucci_Press_Conf_16x9_Master_60fps.mp4",
+          "ss": 0.0,
+          "t": 22.0,
+          "is_prerendered_master": true,
+          "pre_deinterlaced_crop": "crop=1440:1080:240:0",
+          "keep_raw": true
+        },
+        {
+          "catalog_id": "FOX40-0669",
+          "drive_id": "173vUmZCtQb2q_hf2arrR5eEXxDC96jUm",
+          "raw_name": "04A_49ers_Steve_Mariucci_Press_Conf_16x9_Master_60fps.mp4",
+          "ss": 22.0,
+          "t": 20.0,
+          "is_prerendered_master": true,
+          "pre_deinterlaced_crop": "crop=1440:1080:240:0",
+          "keep_raw": false
+        }
+      ]
+    },
+    {
+      "id": "MTV_12",
+      "channel": "Deadstock Tapes",
+      "franchise": "The Raw Feed",
+      "title": "90s Sprewell vs Richmond Raw | The Raw Feed",
+      "catalog_id": "FOX40-0026",
+      "catalog_ids": [
+        "FOX40-0026"
+      ],
+      "drive_source_id": "1oZA_GrAS169hvffUYnuQa5ccHLl3frwQ",
+      "is_prerendered_master": false,
+      "prerendered_master_code": null,
+      "source_window": "18:28-21:06",
+      "badge_text": "DEADSTOCK TAPES  |  THE RAW FEED",
+      "header_title": "SPREWELL vs. RICHMOND (HIDDEN REEL)",
+      "header_sub": "1990s WARRIORS AT KINGS  \u2022  BLOOPER1 18:28-21:06",
+      "thumb_ts": 10.0,
+      "thumb_focus_y": 0.36,
+      "thumb_tc": "TC 18:28:95:15",
+      "thumb_hook": "HIDDEN NBA TAPE",
+      "out_name": "MTV_12_1990s_Sprewell_vs_Richmond_BLOOPER1_1828_2106_5994fps.mp4",
+      "narration": "Buried at the eighteen-minute twenty-eight-second mark of a twenty-one-minute newsroom blooper tape, we uncovered raw 1990s baseline camera footage of Golden State Warriors guard Latrell Sprewell battling Sacramento Kings legend Mitch Richmond at ARCO Arena. Pure natural arena audio, restored to sixty frames per second. Follow Deadstock Tapes.",
+      "segments": [
+        {
+          "catalog_id": "FOX40-0026",
+          "drive_id": "1oZA_GrAS169hvffUYnuQa5ccHLl3frwQ",
+          "raw_name": "FOR_KATIE__BLOOPER1_7290786.mov",
+          "ss": 1108.0,
+          "t": 22.0,
+          "source_range": "18:28-21:06",
+          "is_prerendered_master": false,
+          "keep_raw": true
+        },
+        {
+          "catalog_id": "FOX40-0026",
+          "drive_id": "1oZA_GrAS169hvffUYnuQa5ccHLl3frwQ",
+          "raw_name": "FOR_KATIE__BLOOPER1_7290786.mov",
+          "ss": 1152.0,
+          "t": 20.0,
+          "source_range": "18:28-21:06",
+          "is_prerendered_master": false,
+          "keep_raw": true
+        }
+      ]
+    },
+    {
+      "id": "MTV_13",
+      "channel": "Deadstock Tapes",
+      "franchise": "The Raw Feed",
+      "title": "80s FOX40 Anchor Outtakes Vol 1 | The Raw Feed",
+      "catalog_id": "FOX40-0024",
+      "catalog_ids": [
+        "FOX40-0026",
+        "FOX40-0024"
+      ],
+      "drive_source_id": "1_lCA24WFToBkaM8OHIC9y_N8_Z1_bRrh",
+      "is_prerendered_master": false,
+      "prerendered_master_code": null,
+      "badge_text": "DEADSTOCK TAPES  |  THE RAW FEED",
+      "header_title": "80s & 90s NEWSROOM OUTTAKES VOL. 1",
+      "header_sub": "BLOOPER1 & BLOOPER2  \u2022  CURATED 38s CUT",
+      "thumb_ts": 7.0,
+      "thumb_focus_y": 0.34,
+      "thumb_tc": "TC 10:02:91:18",
+      "thumb_hook": "LIVE MISHAP",
+      "out_name": "MTV_13_80s_90s_FOX40_Anchor_Outtakes_Blooper1_2_5994fps.mp4",
+      "narration": "When the red light went on in a 1990s local TV newsroom, anything could go wrong. Cut tightly from our original ProRes blooper masters, watch live desk cross-talk meltdowns and studio set collapses caught straight off the control-room feed in sixty frames per second. Follow Deadstock Tapes for The Raw Feed.",
+      "segments": [
+        {
+          "catalog_id": "FOX40-0026",
+          "drive_id": "1oZA_GrAS169hvffUYnuQa5ccHLl3frwQ",
+          "raw_name": "FOR_KATIE__BLOOPER1_7290786.mov",
+          "ss": 45.0,
+          "t": 18.0,
+          "is_prerendered_master": false,
+          "keep_raw": false
+        },
+        {
+          "catalog_id": "FOX40-0024",
+          "drive_id": "1_lCA24WFToBkaM8OHIC9y_N8_Z1_bRrh",
+          "raw_name": "FOR_KATIE__BLOOPER2_7290791.mov",
+          "ss": 120.0,
+          "t": 20.0,
+          "is_prerendered_master": false,
+          "keep_raw": false
+        }
+      ]
+    },
+    {
+      "id": "MTV_14",
+      "channel": "Deadstock Tapes",
+      "franchise": "The Raw Feed",
+      "title": "90s Newsroom Set Fails Vol 2 | The Raw Feed",
+      "catalog_id": "FOX40-0025",
+      "catalog_ids": [
+        "FOX40-0025"
+      ],
+      "drive_source_id": "1g_nzRBU5rPKW4fxXAq5enn7AcJEcUHud",
+      "is_prerendered_master": false,
+      "prerendered_master_code": null,
+      "badge_text": "DEADSTOCK TAPES  |  THE RAW FEED",
+      "header_title": "30-YEAR BLOOPER VAULT VOL. 2",
+      "header_sub": "BLOOPER3 MASTER  \u2022  CURATED 30s CUT",
+      "thumb_ts": 8.0,
+      "thumb_focus_y": 0.35,
+      "thumb_tc": "TC 10:15:94:22",
+      "thumb_hook": "SET COLLAPSE",
+      "out_name": "MTV_14_90s_Newsroom_Set_Fails_Blooper3_5994fps.mp4",
+      "narration": "Pulled from thirty years of FOX40 control-room tapes, reel three of the station blooper vault delivers live microwave link freeze-frames, broken teleprompters, and anchors completely losing it on the ten o'clock news. Tight thirty-second cut restored at sixty frames per second. Follow Deadstock Tapes.",
+      "segments": [
+        {
+          "catalog_id": "FOX40-0025",
+          "drive_id": "1g_nzRBU5rPKW4fxXAq5enn7AcJEcUHud",
+          "raw_name": "FOR_KATIE__BLOOPER3_7290801.mov",
+          "ss": 90.0,
+          "t": 30.0,
+          "is_prerendered_master": false,
+          "keep_raw": false
+        }
+      ]
+    }
+  ]
+}
