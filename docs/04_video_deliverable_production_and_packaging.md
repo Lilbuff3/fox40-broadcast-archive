@@ -121,27 +121,27 @@ drawbox=x=0:y=1230:w=1080:h=6:color=0x{accent}:t=fill
 Archival sports and crime reels frequently contain high-amplitude crowd noise, whistle peaks, or siren blasts. In `scripts/build_launch_wave1_videos.py`, we mix the archival ambient audio bed with neural documentary voiceover commentary using strict balancing:
 
 ```text
-[0:a]volume=0.28[a_orig];
-[1:a]aresample=48000,pan=stereo|c0=c0|c1=c0,volume=1.35[a_vo];
+[0:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,volume='if(lt(t,0.7),0.85,0.26)':eval=frame[a_orig];
+[1:a]aresample=48000,adelay=600|600,pan=stereo|c0=c0|c1=c0,volume=1.35[a_vo];
 [a_orig][a_vo]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,
 alimiter=limit=0.95[aout]
 ```
 
-- **Background Audio Ducking (`volume=0.28`):** Lowers ambient arena sound to -11 dB relative to original master, ensuring crowd noise and sneaker squeaks remain audible without competing with voiceover intelligibility.
+- **EBU R128 Loudness Normalization (`loudnorm=I=-16:TP=-1.5:LRA=11`):** Normalizes quiet archival reels (e.g. `-60.2 dB` / `-47.7 dB` ProRes masters) and clipping reels (`0.0 dB` max) to consistent `-16 LUFS` integrated / `-1.5 dBTP` true peak before fixed ducking, followed by `aresample=48000`.
+- **Background Audio Ducking (`volume='if(lt(t,0.7),0.85,0.26)':eval=frame`):** Lowers ambient arena sound after the 0.7s cold open so crowd noise and sneaker squeaks remain audible without competing with voiceover intelligibility.
 - **Voiceover Gain & Centering (`volume=1.35`, `pan=stereo|c0=c0|c1=c0`):** Centers the mono TTS voiceover across both channels with a +2.6 dB presence boost.
 - **`duration=first`:** Dictates that output stream length matches the fixed-length video audio bed exactly.
 - **Infinite Hang Prevention:** **Zero `apad` filter** on the voiceover input. The legacy bug where `apad` combined with `amix=duration=first` caused FFmpeg to pad audio infinitely is eliminated.
 - **Peak Limiting (`alimiter=limit=0.95`):** Restricts peak signal to -0.45 dBFS, guaranteeing zero digital inter-sample clipping when crowd cheers coincide with voiceover consonants.
 
-### 4.2 Single-Channel Betacam SP Stereo Remapping
+### 4.2 Dynamic Multi-Stream Audio Routing (`scripts/audio_utils.py`)
 
-In `scripts/build_distribution_pack.py`, raw news camera reels (where reporter mic was recorded exclusively to Channel 1 of Betacam SP tapes) are remapped to dual-channel stereo:
+Both `scripts/build_launch_wave1_videos.py` and `scripts/build_distribution_pack.py` use `scripts/audio_utils.py:resolve_audio_routing` to select the optimal FFmpeg audio map and filter chain from cached multi-stream catalog metadata or live FFprobe/volumedetect inspection:
 
-```text
--af "aresample=48000,pan=stereo|c0=c0|c1=c0"
-```
-
-This prevents single-ear playback in mobile headphones by copying channel 0 into both channels 0 and 1.
+- **True Stereo 2-Channel Masters:** Preserves independent left and right channels with `aresample=48000` (omits `pan=stereo|c0=c0|c1=c0`).
+- **Single-Channel Betacam SP Captures:** Applies `pan=stereo|c0=c0|c1=c0` (left-only) or `pan=stereo|c0=c1|c1=c1` (right-only) **only** when per-channel probing confirms one channel is below the `-70 dB` noise floor, preventing single-ear playback without collapsing true stereo reels.
+- **Multi-Track Mono XDCAM (`pcm_s16be`):** Filters active mono streams (`mean > -70 dB`); pans a single active mono track to stereo or merges two active mono tracks via `amerge=inputs=2`.
+- **Zero-Audio Sources (e.g., DJI Drone Reels):** Automatically synthesizes a 48 kHz stereo silent track via `anullsrc=r=48000:cl=stereo` unless an explicit ambient audio bed is supplied.
 
 ### 4.3 Neural Voiceover & Dynamic Captioning
 

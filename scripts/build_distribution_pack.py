@@ -2,22 +2,33 @@ import os
 import subprocess
 import sys
 import json
+import tempfile
 from pathlib import Path
 
 import shutil
 
+try:
+    from scripts import audio_utils
+except ImportError:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import audio_utils
+
 GDRIVE_CMD = shutil.which("gdrive") or "gdrive"
-FFMPEG_CMD = shutil.which("ffmpeg") or r"C:\ProgramData\chocolatey\bin\ffmpeg.exe"
-FFPROBE_CMD = shutil.which("ffprobe") or r"C:\ProgramData\chocolatey\bin\ffprobe.exe"
+FFMPEG_CMD = audio_utils.get_ffmpeg_bin()
+FFPROBE_CMD = audio_utils.get_ffprobe_bin()
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = REPO_ROOT / "catalog" / "launch_wave1_manifest.json"
-STAGING_DIR = Path(r"C:\Users\adam\AppData\Local\Temp\fox40_wave1_staging")
+STAGING_DIR = (
+    Path(r"C:\Users\adam\AppData\Local\Temp\fox40_wave1_staging")
+    if os.name == "nt"
+    else Path(tempfile.gettempdir()) / "fox40_wave1_staging"
+)
 RAW_DIR = STAGING_DIR / "raw"
 OUT_DIR = STAGING_DIR / "ready_mp4"
 DRIVE_DEST_FOLDER = "1n0tFUP97IYcJkpYrFCSkQDTO-9YrHq00"  # 08_Ready_For_YouTube_and_TikTok
-
-RAW_DIR.mkdir(parents=True, exist_ok=True)
-OUT_DIR.mkdir(parents=True, exist_ok=True)
+VAULT_AUDIT_CATALOG = audio_utils.load_vault_audit_catalog(
+    REPO_ROOT / "catalog" / "vault_75_audit_results.json"
+)
 
 # Curated Wave 1 Reels covering NBA/Jordan, 2000s Kings, 49ers, 1980s/90s Retro TV, and True Crime
 WAVE1_JOBS = [
@@ -263,36 +274,60 @@ def build_filter(mode, label=None):
     raise ValueError(f"Unknown mode: {mode}")
 
 
-def convert_clip(src_path, out_spec):
-    out_path = OUT_DIR / out_spec["name"]
+def convert_clip(src_path, out_spec, catalog_entry=None, audio_bed_path=None, out_dir=None):
+    target_dir = Path(out_dir) if out_dir is not None else OUT_DIR
+    target_dir.mkdir(parents=True, exist_ok=True)
+    out_path = target_dir / out_spec["name"]
     if out_path.exists() and out_path.stat().st_size > 100000:
         print(f"[+] Already converted: {out_path.name}")
         return out_path
 
     vf = build_filter(out_spec["mode"], out_spec.get("label"))
-    title = resolve_compliant_title(src_path.stem, out_spec["name"])
+    title = resolve_compliant_title(Path(src_path).stem, out_spec["name"])
+
+    if catalog_entry is None:
+        drive_id = out_spec.get("drive_id")
+        catalog_entry = (
+            VAULT_AUDIT_CATALOG.get(drive_id) if drive_id else None
+        ) or VAULT_AUDIT_CATALOG.get(Path(src_path).name)
+
+    duration_sec = float(out_spec["t"]) if out_spec.get("t") not in (None, "") else None
+    audio_route = audio_utils.resolve_audio_routing(
+        src_path,
+        catalog_entry=catalog_entry,
+        audio_bed_path=audio_bed_path,
+        duration_sec=duration_sec,
+        force_silent=bool(out_spec.get("silent_source", False)),
+        normalize_loudness=bool(out_spec.get("normalize_loudness", False)),
+        ffprobe_bin=FFPROBE_CMD,
+        ffmpeg_bin=FFMPEG_CMD,
+    )
+
     cmd = [FFMPEG_CMD, "-y", "-hide_banner", "-loglevel", "error"]
-    if out_spec.get("ss"):
+    if out_spec.get("ss") is not None:
         cmd.extend(["-ss", str(out_spec["ss"])])
     cmd.extend(["-i", str(src_path)])
-    if out_spec.get("t"):
+    if out_spec.get("t") is not None:
         cmd.extend(["-t", str(out_spec["t"])])
 
+    if audio_route.extra_inputs:
+        cmd.extend(audio_route.extra_inputs)
+    cmd.extend(audio_utils.build_ffmpeg_av_args(vf, audio_route))
+
     cmd.extend([
-        "-vf", vf,
-        "-af", "aresample=48000,pan=stereo|c0=c0|c1=c0",
         "-r", "60000/1001",
         "-c:v", "libx264",
         "-preset", "veryfast",
         "-crf", "19",
         "-c:a", "aac",
         "-b:a", "256k",
+        "-ar", "48000",
         "-ac", "2",
         "-metadata", f"title={title}",
         "-movflags", "+faststart",
         str(out_path),
     ])
-    ok, _ = run_cmd(cmd, f"Encoding {out_path.name}")
+    ok, _ = run_cmd(cmd, f"Encoding {out_path.name} (audio={audio_route.mode})")
     return out_path if ok else None
 
 
@@ -325,6 +360,8 @@ def upload_to_drive(mp4_path):
 
 
 def main():
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
     # Ensure gdrive is initialized
     subprocess.run([GDRIVE_CMD, "--version"], capture_output=True)
 
@@ -335,8 +372,12 @@ def main():
             print(f"[!] Skipping job {job['slug']} due to download failure")
             continue
 
+        catalog_entry = (
+            VAULT_AUDIT_CATALOG.get(job["drive_id"])
+            or VAULT_AUDIT_CATALOG.get(job["raw_name"])
+        )
         for out_spec in job["outputs"]:
-            mp4_path = convert_clip(raw_path, out_spec)
+            mp4_path = convert_clip(raw_path, out_spec, catalog_entry=catalog_entry)
             if mp4_path and verify_mp4(mp4_path):
                 upload_to_drive(mp4_path)
                 generated_files.append(mp4_path.name)
