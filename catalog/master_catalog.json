@@ -690,7 +690,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": 14,
     "composite_score": 7.5,
-    "description": "Uncut 1080p camera master raw tape (2.21 GB) of Pete Buttigieg Sacramento campaign town hall, speech, and press availability."
+    "description": "Uncut 1080p camera master raw tape (2.21 GB) of Pete Buttigieg Sacramento campaign town hall, speech, and press availability.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "Wave 2 Narrative Episode"
   },
   {
     "id": "FOX40-0034",
@@ -711,7 +714,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": 14,
     "composite_score": 7.5,
-    "description": "Isolated soundboard and microphone audio feeds (2.16 GB, 48kHz LPCM) of Pete Buttigieg Sacramento town hall address and Q&A."
+    "description": "Isolated soundboard and microphone audio feeds (2.16 GB, 48kHz LPCM) of Pete Buttigieg Sacramento town hall address and Q&A.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "Wave 2 Narrative Episode"
   },
   {
     "id": "FOX40-0035",
@@ -753,7 +759,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": 16,
     "composite_score": 7.5,
-    "description": "Archival news footage of Dianne Feinstein launching her historic 1992 US Senate bid following her San Francisco mayoralty."
+    "description": "Archival news footage of Dianne Feinstein launching her historic 1992 US Senate bid following her San Francisco mayoralty.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "Wave 2 Narrative Episode"
   },
   {
     "id": "FOX40-0037",
@@ -774,7 +783,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": 16,
     "composite_score": 7.5,
-    "description": "2.20 GB broadcast reel covering Sen. Feinstein 2006 campaign, policy debates, and press conferences in California."
+    "description": "2.20 GB broadcast reel covering Sen. Feinstein 2006 campaign, policy debates, and press conferences in California.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "Wave 2 Narrative Episode"
   },
   {
     "id": "FOX40-0038",
@@ -795,7 +807,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": 17,
     "composite_score": 7.3,
-    "description": "10.5-minute broadcast master filmed October 6, 2003 on the eve of the historic California recall election: Gov. Gray Davis final rallies, Tom McClintock \"Stop the Car Tax\", and election preparations."
+    "description": "10.5-minute broadcast master filmed October 6, 2003 on the eve of the historic California recall election: Gov. Gray Davis final rallies, Tom McClintock \"Stop the Car Tax\", and election preparations.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "Wave 2 Narrative Episode"
   },
   {
     "id": "FOX40-0039",
@@ -816,7 +831,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": 18,
     "composite_score": 7.3,
-    "description": "1980s KTXL News expansion, founding broadcast anchors, and coverage of major Northern California breaking events."
+    "description": "1980s KTXL News expansion, founding broadcast anchors, and coverage of major Northern California breaking events.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Wave 2 Narrative Episode"
   },
   {
     "id": "FOX40-0040",
@@ -837,7 +855,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": 18,
     "composite_score": 7.3,
-    "description": "Transition to digital tape, early nonlinear editing, new studio construction, and news helicopter aerials."
+    "description": "Transition to digital tape, early nonlinear editing, new studio construction, and news helicopter aerials.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Wave 2 Narrative Episode"
   },
   {
     "id": "FOX40-0041",
@@ -858,7 +879,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": 18,
     "composite_score": 7.3,
-    "description": "Retrospective master reel chronicling KTXL beginnings as Sacramento independent UHF station 40 in 1968, vintage transmitters, and early programming."
+    "description": "Retrospective master reel chronicling KTXL beginnings as Sacramento independent UHF station 40 in 1968, vintage transmitters, and early programming.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Wave 2 Narrative Episode"
   },
   {
     "id": "FOX40-0042",
@@ -879,7 +903,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": 18,
     "composite_score": 7.3,
-    "description": "Award-winning investigative series, Oroville Dam spillway crisis, Northern California fires, and Emmy-winning specials."
+    "description": "Award-winning investigative series, Oroville Dam spillway crisis, Northern California fires, and Emmy-winning specials.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Wave 2 Narrative Episode"
   },
   {
     "id": "FOX40-0043",
@@ -900,7 +927,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": 18,
     "composite_score": 7.3,
-    "description": "Affiliation switch to the Fox Broadcasting Company, prime-time hits, and evolution into modern investigative news."
+    "description": "Affiliation switch to the Fox Broadcasting Company, prime-time hits, and evolution into modern investigative news.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Wave 2 Narrative Episode"
   },
   {
     "id": "FOX40-0044",
@@ -921,7 +951,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": 18,
     "composite_score": 7.3,
-    "description": "Station golden anniversary gala compilation featuring living alumni anchors, producers, directors, and community leaders."
+    "description": "Station golden anniversary gala compilation featuring living alumni anchors, producers, directors, and community leaders.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Wave 2 Narrative Episode"
   },
   {
     "id": "FOX40-0045",
@@ -963,7 +996,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": 20,
     "composite_score": 7.2,
-    "description": "Rare local Fox Kids Club affiliate interstitial segment, local kid club members, vintage Fox Kids branding, classic Saturday morning broadcast artifact."
+    "description": "Rare local Fox Kids Club affiliate interstitial segment, local kid club members, vintage Fox Kids branding, classic Saturday morning broadcast artifact.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Wave 2 Narrative Episode"
   },
   {
     "id": "FOX40-0047",
@@ -1005,7 +1041,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": 21,
     "composite_score": 7.0,
-    "description": "Digitized composite reel of vintage channel 40 station identifications, movie teases, anchor team promos, synth bumpers, and retro motion graphics."
+    "description": "Digitized composite reel of vintage channel 40 station identifications, movie teases, anchor team promos, synth bumpers, and retro motion graphics.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Wave 2 Narrative Episode"
   },
   {
     "id": "FOX40-0049",
@@ -1047,7 +1086,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": 22,
     "composite_score": 6.9,
-    "description": "Early 1990s broadcast master of Governor Pete Wilson Capitol press conference with state flags and podium; Sacramento civic launch with Southwest Airlines executives; California State Senate floor in legislative session."
+    "description": "Early 1990s broadcast master of Governor Pete Wilson Capitol press conference with state flags and podium; Sacramento civic launch with Southwest Airlines executives; California State Senate floor in legislative session.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "Wave 2 Narrative Episode"
   },
   {
     "id": "FOX40-0051",
@@ -1089,7 +1131,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": 23,
     "composite_score": 6.8,
-    "description": "Vintage broadcast news reels of former California Governor Jerry Brown 1992 insurgent presidential campaign, $100 contribution limit speeches, and rallies."
+    "description": "Vintage broadcast news reels of former California Governor Jerry Brown 1992 insurgent presidential campaign, $100 contribution limit speeches, and rallies.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "Wave 2 Narrative Episode"
   },
   {
     "id": "FOX40-0053",
@@ -1110,7 +1155,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": 23,
     "composite_score": 6.8,
-    "description": "Grassroots rally footage of Jerry Brown speaking to cheering crowds in Sacramento during the 1992 Democratic presidential primary."
+    "description": "Grassroots rally footage of Jerry Brown speaking to cheering crowds in Sacramento during the 1992 Democratic presidential primary.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "Wave 2 Narrative Episode"
   },
   {
     "id": "FOX40-0054",
@@ -1173,7 +1221,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": 6.6,
-    "description": "2.27 GB career retrospective master honoring FOX 40 political editor and senior news anchor Dennis Shanahan."
+    "description": "2.27 GB career retrospective master honoring FOX 40 political editor and senior news anchor Dennis Shanahan.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Station-History Segment Source"
   },
   {
     "id": "FOX40-0057",
@@ -1194,7 +1245,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": 6.6,
-    "description": "2.27 GB career retrospective master honoring FOX 40 political editor and senior news anchor Dennis Shanahan."
+    "description": "2.27 GB career retrospective master honoring FOX 40 political editor and senior news anchor Dennis Shanahan.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Station-History Segment Source"
   },
   {
     "id": "FOX40-0058",
@@ -1215,7 +1269,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": 6.6,
-    "description": "3.91 GB career retrospective master tape celebrating longtime FOX 40 anchor and community fixture Teri Barna."
+    "description": "3.91 GB career retrospective master tape celebrating longtime FOX 40 anchor and community fixture Teri Barna.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Station-History Segment Source"
   },
   {
     "id": "FOX40-0059",
@@ -1236,7 +1293,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": 6.6,
-    "description": "2.27 GB career retrospective master honoring FOX 40 political editor and senior news anchor Dennis Shanahan."
+    "description": "2.27 GB career retrospective master honoring FOX 40 political editor and senior news anchor Dennis Shanahan.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Station-History Segment Source"
   },
   {
     "id": "FOX40-0060",
@@ -1257,7 +1317,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": 6.6,
-    "description": "1.99 GB retrospective master honoring award-winning investigative reporter Rowena Shaddox."
+    "description": "1.99 GB retrospective master honoring award-winning investigative reporter Rowena Shaddox.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Station-History Segment Source"
   },
   {
     "id": "FOX40-0061",
@@ -1278,7 +1341,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": 6.6,
-    "description": "1.99 GB retrospective master honoring award-winning investigative reporter Rowena Shaddox."
+    "description": "1.99 GB retrospective master honoring award-winning investigative reporter Rowena Shaddox.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Station-History Segment Source"
   },
   {
     "id": "FOX40-0062",
@@ -1299,7 +1365,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": 6.6,
-    "description": "2.27 GB career retrospective master honoring FOX 40 political editor and senior news anchor Dennis Shanahan."
+    "description": "2.27 GB career retrospective master honoring FOX 40 political editor and senior news anchor Dennis Shanahan.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Station-History Segment Source"
   },
   {
     "id": "FOX40-0063",
@@ -1320,7 +1389,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": 6.6,
-    "description": "1.99 GB retrospective master honoring award-winning investigative reporter Rowena Shaddox."
+    "description": "1.99 GB retrospective master honoring award-winning investigative reporter Rowena Shaddox.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Station-History Segment Source"
   },
   {
     "id": "FOX40-0064",
@@ -1341,7 +1413,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": 6.6,
-    "description": "1.99 GB retrospective master honoring award-winning investigative reporter Rowena Shaddox."
+    "description": "1.99 GB retrospective master honoring award-winning investigative reporter Rowena Shaddox.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Station-History Segment Source"
   },
   {
     "id": "FOX40-0065",
@@ -1362,7 +1437,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": 6.6,
-    "description": "1.99 GB retrospective master honoring award-winning investigative reporter Rowena Shaddox."
+    "description": "1.99 GB retrospective master honoring award-winning investigative reporter Rowena Shaddox.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Station-History Segment Source"
   },
   {
     "id": "FOX40-0066",
@@ -1383,7 +1461,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": 6.6,
-    "description": "2.27 GB career retrospective master honoring FOX 40 political editor and senior news anchor Dennis Shanahan."
+    "description": "2.27 GB career retrospective master honoring FOX 40 political editor and senior news anchor Dennis Shanahan.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Station-History Segment Source"
   },
   {
     "id": "FOX40-0067",
@@ -1404,7 +1485,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.6,
-    "description": "3.71 GB uncut multi-camera studio interview with freshman US Representative Josh Harder after flipping California 10th Congressional District."
+    "description": "3.71 GB uncut multi-camera studio interview with freshman US Representative Josh Harder after flipping California 10th Congressional District.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0068",
@@ -1425,7 +1509,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.6,
-    "description": "3.71 GB uncut multi-camera studio interview with freshman US Representative Josh Harder after flipping California 10th Congressional District."
+    "description": "3.71 GB uncut multi-camera studio interview with freshman US Representative Josh Harder after flipping California 10th Congressional District.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0069",
@@ -1446,7 +1533,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.6,
-    "description": "3.71 GB uncut multi-camera studio interview with freshman US Representative Josh Harder after flipping California 10th Congressional District."
+    "description": "3.71 GB uncut multi-camera studio interview with freshman US Representative Josh Harder after flipping California 10th Congressional District.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0070",
@@ -1488,7 +1578,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0072",
@@ -1509,7 +1602,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0073",
@@ -1530,7 +1626,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0074",
@@ -1551,7 +1650,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0075",
@@ -1572,7 +1674,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0076",
@@ -1593,7 +1698,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0077",
@@ -1614,7 +1722,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0078",
@@ -1635,7 +1746,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0079",
@@ -1656,7 +1770,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0080",
@@ -1677,7 +1794,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0081",
@@ -1698,7 +1818,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0082",
@@ -1719,7 +1842,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0083",
@@ -1740,7 +1866,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0084",
@@ -1761,7 +1890,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0085",
@@ -1782,7 +1914,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0086",
@@ -1803,7 +1938,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0087",
@@ -1824,7 +1962,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0088",
@@ -1845,7 +1986,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0089",
@@ -1866,7 +2010,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0090",
@@ -1887,7 +2034,10 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps.",
+    "target_channel": "Unaired Case Files",
+    "target_franchise": "Civic Files",
+    "distribution_role": "B-Roll & B2B Screener"
   },
   {
     "id": "FOX40-0091",
@@ -1971,7 +2121,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": 6.4,
-    "description": "Career retrospective celebrating longtime chief meteorologist Kristina Werner."
+    "description": "Career retrospective celebrating longtime chief meteorologist Kristina Werner.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Station-History Segment Source"
   },
   {
     "id": "FOX40-0095",
@@ -1992,7 +2145,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": 6.4,
-    "description": "1.71 GB retrospective master for FOX 40 morning anchor and parenting correspondent Donna Tetreault."
+    "description": "1.71 GB retrospective master for FOX 40 morning anchor and parenting correspondent Donna Tetreault.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Station-History Segment Source"
   },
   {
     "id": "FOX40-0096",
@@ -2013,7 +2169,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": 6.4,
-    "description": "Career retrospective celebrating longtime chief meteorologist Kristina Werner."
+    "description": "Career retrospective celebrating longtime chief meteorologist Kristina Werner.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Station-History Segment Source"
   },
   {
     "id": "FOX40-0097",
@@ -2034,7 +2193,10 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": 6.4,
-    "description": "Career retrospective celebrating longtime chief meteorologist Kristina Werner."
+    "description": "Career retrospective celebrating longtime chief meteorologist Kristina Werner.",
+    "target_channel": "Deadstock Tapes",
+    "target_franchise": "Channel 40 Retro",
+    "distribution_role": "Station-History Segment Source"
   },
   {
     "id": "FOX40-0098",
