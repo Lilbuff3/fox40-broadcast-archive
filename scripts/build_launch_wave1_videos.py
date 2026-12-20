@@ -6,16 +6,30 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-import edge_tts
+try:
+    import edge_tts
+except ImportError:
+    edge_tts = None
+
+try:
+    from scripts import audio_utils
+except ImportError:
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import audio_utils
 
 GDRIVE_BIN = shutil.which("gdrive") or "gdrive"
-FFMPEG_BIN = shutil.which("ffmpeg") or r"C:\ProgramData\chocolatey\bin\ffmpeg.exe"
-FFPROBE_BIN = shutil.which("ffprobe") or r"C:\ProgramData\chocolatey\bin\ffprobe.exe"
+FFMPEG_BIN = audio_utils.get_ffmpeg_bin()
+FFPROBE_BIN = audio_utils.get_ffprobe_bin()
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
-WORK_ROOT = pathlib.Path(r"C:\Users\adam\AppData\Local\Temp\fox40_launch_wave1_build")
+WORK_ROOT = (
+    pathlib.Path(r"C:\Users\adam\AppData\Local\Temp\fox40_launch_wave1_build")
+    if os.name == "nt"
+    else pathlib.Path(tempfile.gettempdir()) / "fox40_launch_wave1_build"
+)
 RAW_CACHE = WORK_ROOT / "raw_cache"
 INTER_DIR = WORK_ROOT / "intermediate"
 OUT_ROOT = WORK_ROOT / "ready_to_post"
@@ -23,9 +37,14 @@ BRANDING_SRC_DIR = REPO_ROOT / "assets" / "branding"
 DOCS_DIR = REPO_ROOT / "docs"
 THUMB_DT_DIR = REPO_ROOT / "assets" / "thumbnails" / "deadstock_tapes"
 THUMB_UCF_DIR = REPO_ROOT / "assets" / "thumbnails" / "unaired_case_files"
+VAULT_AUDIT_CATALOG = audio_utils.load_vault_audit_catalog(
+    REPO_ROOT / "catalog" / "vault_75_audit_results.json"
+)
 
-for d in (RAW_CACHE, INTER_DIR, OUT_ROOT, DOCS_DIR, THUMB_DT_DIR, THUMB_UCF_DIR):
-    d.mkdir(parents=True, exist_ok=True)
+
+def _ensure_work_dirs():
+    for d in (RAW_CACHE, INTER_DIR, OUT_ROOT, DOCS_DIR, THUMB_DT_DIR, THUMB_UCF_DIR):
+        d.mkdir(parents=True, exist_ok=True)
 
 
 VIDEOS = [
@@ -618,15 +637,16 @@ def download_raw(drive_id, raw_name):
     return dest
 
 
-def extract_normalized_segment(raw_path, seg_spec, out_seg_path, audio_bed_path=None):
+def extract_normalized_segment(raw_path, seg_spec, out_seg_path, audio_bed_path=None, catalog_entry=None):
     """
-    Normalizes any archival source (4:3 SD interlaced, 16:9 HD, or 2.7K silent drone)
-    into a uniform 1080x810 @ 59.94 fps progressive (bwdif) MP4 with 48kHz stereo audio.
+    Normalizes any archival source (4:3 SD interlaced, 16:9 HD, multi-track XDCAM,
+    or 2.7K silent drone) into a uniform 1080x810 @ 59.94 fps progressive (bwdif) MP4
+    with dynamically routed, EBU R128 loudness-normalized 48kHz stereo audio.
     """
     ss = seg_spec["ss"]
     t = seg_spec["t"]
     crop_pre = seg_spec.get("pre_deinterlaced_crop")
-    silent = seg_spec.get("silent_source", False)
+    silent = bool(seg_spec.get("silent_source", False))
 
     if crop_pre:
         vf = f"{crop_pre},scale=1080:810:flags=lanczos,setsar=1,fps=60000/1001,format=yuv420p"
@@ -637,27 +657,30 @@ def extract_normalized_segment(raw_path, seg_spec, out_seg_path, audio_bed_path=
             "crop=1080:810,setsar=1,fps=60000/1001,format=yuv420p"
         )
 
+    if catalog_entry is None:
+        drive_id = seg_spec.get("drive_id")
+        raw_name = seg_spec.get("raw_name") or pathlib.Path(raw_path).name
+        catalog_entry = (
+            VAULT_AUDIT_CATALOG.get(drive_id)
+            if drive_id
+            else None
+        ) or VAULT_AUDIT_CATALOG.get(raw_name)
+
+    audio_route = audio_utils.resolve_audio_routing(
+        raw_path,
+        catalog_entry=catalog_entry,
+        audio_bed_path=audio_bed_path,
+        duration_sec=float(t) if t is not None else None,
+        force_silent=silent,
+        normalize_loudness=True,
+        ffprobe_bin=FFPROBE_BIN,
+        ffmpeg_bin=FFMPEG_BIN,
+    )
+
     cmd = [FFMPEG_BIN, "-y", "-hide_banner", "-loglevel", "error", "-ss", str(ss), "-t", str(t), "-i", str(raw_path)]
-    if silent and audio_bed_path and pathlib.Path(audio_bed_path).exists():
-        cmd.extend(["-t", str(t), "-i", str(audio_bed_path)])
-        cmd.extend([
-            "-vf", vf,
-            "-af", "aresample=48000,pan=stereo|c0=c0|c1=c0",
-            "-map", "0:v:0", "-map", "1:a:0",
-        ])
-    elif silent:
-        cmd.extend(["-f", "lavfi", "-t", str(t), "-i", "anoisesrc=d=" + str(t) + ":c=brown:r=48000:a=0.015"])
-        cmd.extend([
-            "-vf", vf,
-            "-af", "pan=stereo|c0=c0|c1=c0",
-            "-map", "0:v:0", "-map", "1:a:0",
-        ])
-    else:
-        cmd.extend([
-            "-vf", vf,
-            "-af", "aresample=48000,pan=stereo|c0=c0|c1=c0",
-            "-map", "0:v:0", "-map", "0:a:0",
-        ])
+    if audio_route.extra_inputs:
+        cmd.extend(audio_route.extra_inputs)
+    cmd.extend(audio_utils.build_ffmpeg_av_args(vf, audio_route))
 
     cmd.extend([
         "-r", "60000/1001",
@@ -665,7 +688,11 @@ def extract_normalized_segment(raw_path, seg_spec, out_seg_path, audio_bed_path=
         "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2",
         str(out_seg_path)
     ])
-    run_cmd(cmd, f"Extracting normalized segment {out_seg_path.name} (ss={ss}, t={t})")
+    run_cmd(
+        cmd,
+        f"Extracting normalized segment {out_seg_path.name} (ss={ss}, t={t}, audio={audio_route.mode})",
+    )
+    return audio_route
 
 
 def generate_vo_and_ass(vid_spec, vo_mp3_path, srt_path, ass_path):
@@ -754,6 +781,17 @@ def esc_drawtext(s):
     return s.replace("\\", "\\\\").replace(":", "\\:").replace("'", "")
 
 
+def build_final_short_audio_filter():
+    """Return the final-mix audio filtergraph with EBU R128 loudnorm before ducking and limiting."""
+    return (
+        f"[0:a]{audio_utils.LOUDNORM_FILTER},aresample=48000,"
+        "volume='if(lt(t,0.7),0.85,0.26)':eval=frame[a_orig];"
+        "[1:a]aresample=48000,adelay=600|600,pan=stereo|c0=c0|c1=c0,volume=1.35[a_vo];"
+        "[a_orig][a_vo]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,"
+        "alimiter=limit=0.95[aout]"
+    )
+
+
 def render_final_short(vid_spec, concat_mp4, vo_mp3, ass_path, out_mp4):
     accent = vid_spec["accent_hex"]
     sub_hex = vid_spec["sub_hex"]
@@ -785,12 +823,7 @@ def render_final_short(vid_spec, concat_mp4, vo_mp3, ass_path, out_mp4):
         f"ass='{ass_ff_path}',format=yuv420p[vout]"
     )
 
-    af = (
-        "[0:a]volume='if(lt(t,0.7),0.85,0.26)':eval=frame[a_orig];"
-        "[1:a]aresample=48000,adelay=600|600,pan=stereo|c0=c0|c1=c0,volume=1.35[a_vo];"
-        "[a_orig][a_vo]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,"
-        "alimiter=limit=0.95[aout]"
-    )
+    af = build_final_short_audio_filter()
 
     cmd = [
         FFMPEG_BIN, "-y", "-hide_banner", "-loglevel", "error",
@@ -968,6 +1001,7 @@ def load_manifest_titles():
 
 
 def main():
+    _ensure_work_dirs()
     import argparse
     parser = argparse.ArgumentParser(description="FOX40 Broadcast Archive - Wave 1 Video & Thumbnail Pipeline")
     parser.add_argument("--force", action="store_true", help="Force re-rendering even if output exists")
