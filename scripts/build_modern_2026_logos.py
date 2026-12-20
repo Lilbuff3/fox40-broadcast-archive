@@ -1,22 +1,22 @@
+import argparse
 import pathlib
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+try:
+    from scripts import _pipeline_common as common
+except ImportError:
+    import _pipeline_common as common
+
+REPO_ROOT = common.REPO_ROOT
 OUT_DIR = REPO_ROOT / "assets" / "branding"
-OUT_DIR.mkdir(parents=True, exist_ok=True)
+FONT_DIR = None
 
 # 4x supersampling for razor-sharp anti-aliased vector quality
 SS = 4
 
 
-def get_font(name, size):
-    paths = {
-        "black": r"C:\Windows\Fonts\ariblk.ttf",
-        "bold": r"C:\Windows\Fonts\arialbd.ttf",
-        "mono": r"C:\Windows\Fonts\consolab.ttf",
-        "impact": r"C:\Windows\Fonts\impact.ttf",
-    }
-    return ImageFont.truetype(paths.get(name, paths["bold"]), size)
+def get_font(name, size, font_dir=None):
+    return common.load_font(name, size, font_dir=font_dir or FONT_DIR)
 
 
 def draw_rounded_rect(draw, box, radius, fill=None, outline=None, width=1):
@@ -69,6 +69,7 @@ def build_mtv_logo_v1_geometric_m():
     draw_rounded_rect(draw, [420 * SS, 790 * SS, 580 * SS, 816 * SS], radius=13 * SS, fill=amber)
 
     out = im.resize((1000, 1000), Image.Resampling.LANCZOS).convert("RGB")
+    common.ensure_dir(OUT_DIR)
     p = OUT_DIR / "Modern2026_MasterTapeVault_Logo_V1_Monogram.png"
     out.save(p, quality=96)
     return p
@@ -122,6 +123,7 @@ def build_mtv_logo_v2_dual_spool():
         draw.ellipse([cx - r_hub, cy - r_hub, cx + r_hub, cy + r_hub], fill=dark)
 
     out = im.resize((1000, 1000), Image.Resampling.LANCZOS).convert("RGB")
+    common.ensure_dir(OUT_DIR)
     p = OUT_DIR / "Modern2026_MasterTapeVault_Logo_V2_SpoolGlyph.png"
     out.save(p, quality=96)
     return p
@@ -167,6 +169,7 @@ def build_ucf_logo_v1_viewfinder():
     draw_rounded_rect(draw, [310 * SS, 525 * SS, 595 * SS, 605 * SS], radius=16 * SS, fill=crimson)
 
     out = im.resize((1000, 1000), Image.Resampling.LANCZOS).convert("RGB")
+    common.ensure_dir(OUT_DIR)
     p = OUT_DIR / "Modern2026_UnairedCaseFiles_Logo_V1_Viewfinder.png"
     out.save(p, quality=96)
     return p
@@ -195,6 +198,7 @@ def build_ucf_logo_v2_monogram():
     draw.ellipse([725 * SS, 452 * SS, 806 * SS, 533 * SS], fill=crimson)
 
     out = im.resize((1000, 1000), Image.Resampling.LANCZOS).convert("RGB")
+    common.ensure_dir(OUT_DIR)
     p = OUT_DIR / "Modern2026_UnairedCaseFiles_Logo_V2_RedactedU.png"
     out.save(p, quality=96)
     return p
@@ -244,6 +248,7 @@ def build_modern_youtube_banners(mtv_logo_path, ucf_logo_path):
     draw.text((915, 768), "UNSEEN NBA, NFL & MLB LEGENDS  •  LOCKER ROOM SCRUMS  •  RETRO TV", fill=(156, 163, 175), font=f_sub)
     draw.text((915, 822), "PRESERVED FROM ORIGINAL 2VUY & BETACAM STUDIO REELS", fill=(245, 158, 11), font=f_pill)
 
+    common.ensure_dir(OUT_DIR)
     mtv_banner_p = OUT_DIR / "Modern2026_MasterTapeVault_YouTube_Banner.png"
     mtv_bg.save(mtv_banner_p, quality=96)
 
@@ -330,14 +335,30 @@ def build_comparison_board(paths):
             paste_circle(44, x0 + 265, y0 + 715)
             draw.text((x0 + 225, y0 + 770), "44px Shorts Feed", fill=(156, 163, 175), font=f_sm)
 
+    common.ensure_dir(OUT_DIR)
     comp_path = OUT_DIR / "Modern2026_Logo_System_Comparison_Board.png"
     board.save(comp_path, quality=95)
     return comp_path
 
 
-if __name__ == "__main__":
+def main(argv=None):
+    global FONT_DIR, OUT_DIR
+    parser = argparse.ArgumentParser(description="FOX40 Broadcast Archive - Modern 2026 Logo & Banner Builder")
+    parser.add_argument("--font-dir", type=str, default=None, help="Font directory (overrides FOX40_FONT_DIR)")
+    parser.add_argument("--out-dir", type=str, default=None, help="Output directory (defaults to assets/branding)")
+    args = parser.parse_args(argv)
+
+    FONT_DIR = args.font_dir
+    if args.out_dir:
+        OUT_DIR = pathlib.Path(args.out_dir).expanduser()
+    common.ensure_dir(OUT_DIR)
+
     p3 = build_ucf_logo_v1_viewfinder()
     p4 = build_ucf_logo_v2_monogram()
-    print("Generated modern 2026 Unaired Case Files logos in assets/branding/:")
+    print(f"Generated modern 2026 Unaired Case Files logos in {OUT_DIR}:")
     for f in (p3, p4):
         print(" ->", f)
+
+
+if __name__ == "__main__":
+    main()
