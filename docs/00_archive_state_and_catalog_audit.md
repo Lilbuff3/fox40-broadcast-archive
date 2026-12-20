@@ -27,7 +27,7 @@ This document establishes the definitive, canonical archive state audit for the 
 1. **Google Drive Root Container Rectification**: Replaced the non-functional legacy placeholder ID (`1Br9196213j3f22k9P0p6M-A91X1n0n1d`, 404 error) across project documentation with the verified live container ID **`16t_0OJihi6rkjzU24bkoj2WSsgphIVCx`** (`FOX40_Broadcast_Archive`).
 2. **Dual-Layer Architecture Validation**: Confirmed the non-destructive two-layer design: 9 immutable physical ingest directories (`00` through `08`) in Google Drive mapped to 8 curated virtual editorial vaults in the software catalog.
 3. **Launch Wave 1 Baseline (100% Complete & Verified)**: Verified all 10 initial video deliverables (5 for `@DeadstockTapes`, 5 for `@UnairedCaseFiles`) rendered at true `59.94 fps` optical field-bob deinterlacing (`bwdif`), mixed with documentary voiceover and ASS subtitles, and packaged with Adam's strict native VCR OSD thumbnail standards.
-4. **Wave 2 Pipeline Mapping**: Established a prioritized production queue drawn from **30 Tier 1 Crown Jewels** and **69 Tier 2 High Significance** assets, including uncompressed 1989 Michael Jordan courtside footage, uncompressed Jaycee Dugard discovery interview, 2004 Kings vs. Pistons powder blue throwbacks, 2000s Allen Iverson crossover tapes, Dorothea Puente murder trial reels 2–7, and 7 camera-original 2.7K Camp Fire Paradise drone flights.
+4. **Wave 2 Pipeline Mapping**: Established a prioritized production queue drawn from **26 Tier 1 Crown Jewels** and **64 Tier 2 High Significance** assets, including uncompressed 1989 Michael Jordan courtside footage, uncompressed Jaycee Dugard discovery interview, 2004 Kings vs. Pistons powder blue throwbacks, 2000s Allen Iverson crossover tapes, Dorothea Puente murder trial reels 2–7, and 7 camera-original 2.7K Camp Fire Paradise drone flights.
 
 ---
 
@@ -96,17 +96,19 @@ The archive's master metadata database resides in `catalog/master_catalog.json` 
 
 ### 3.1 Curated Editorial Vault Inventory
 
+<!-- BEGIN GENERATED: VAULT_INVENTORY_TABLE -->
 | Curated Vault Identifier | Editorial Scope & Themes | Item Count | Storage (GB) | Crown Jewels (Tier 1) | High Sig. (Tier 2) | Reference (Tier 3) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| **`Vault_00_Production_Elements_and_Projects`** | Station graphics, audio sonic branding, motion templates, project files | 418 | 1.33 GB | 0 | 0 | 418 |
-| **`Vault_01_True_Crime_Investigative`** | Serial predator cases, murder excavations, trial hearings, crime sting tapes | 61 | 41.58 GB | 14 | 8 | 39 |
-| **`Vault_02_Sports_Legends_and_Nostalgia`** | NBA icons, Kings coaching legends, 2002 WCF, sneaker riots, CART racing | 96 | 26.59 GB | 6 | 4 | 86 |
+| **`Vault_00_Production_Elements_and_Projects`** | Station graphics, audio sonic branding, motion templates, project files | 418 | 0.50 GB | 0 | 0 | 418 |
+| **`Vault_01_True_Crime_Investigative`** | Serial predator cases, murder excavations, trial hearings, crime sting tapes | 59 | 41.36 GB | 12 | 8 | 39 |
+| **`Vault_02_Sports_Legends_and_Nostalgia`** | NBA icons, Kings coaching legends, 2002 WCF, sneaker riots, CART racing | 102 | 27.24 GB | 4 | 4 | 94 |
 | **`Vault_03_Historic_Disasters_and_Environment`** | 2018 Camp Fire drone flights, Carr Fire, Northridge earthquake, wildfire response | 50 | 28.91 GB | 7 | 2 | 41 |
-| **`Vault_04_California_and_National_Politics`** | Gubernatorial recall eve, Dianne Feinstein archives, Pete Wilson, Pete Buttigieg | 73 | 38.12 GB | 0 | 31 | 42 |
-| **`Vault_05_Station_History_Bloopers_and_Retro_TV`** | 30-year uncut newsroom bloopers, 50th Anniversary specials, retro station opens | 43 | 25.10 GB | 3 | 23 | 17 |
-| **`Vault_06_Scenic_Stock_and_B_Roll`** | Sacramento skyline, Tower Bridge, agricultural flyovers, Sacramento Zoo archive | 78 | 14.20 GB | 0 | 1 | 77 |
-| **`Vault_07_Daily_Broadcast_News_Archive`** | High-definition daily news packages and local community coverage (2018–2020) | 1,162 | 323.83 GB | 0 | 0 | 1,162 |
-| **Total Cataloged Assets** | **Across 8 Curated Vaults** | **1,981** | **480.62 GB** | **30** | **69** | **1,882** |
+| **`Vault_04_California_and_National_Politics`** | Gubernatorial recall eve, Dianne Feinstein archives, Pete Wilson, Pete Buttigieg | 73 | 32.16 GB | 0 | 31 | 42 |
+| **`Vault_05_Station_History_Bloopers_and_Retro_TV`** | 30-year uncut newsroom bloopers, 50th Anniversary specials, retro station opens | 40 | 48.15 GB | 3 | 18 | 19 |
+| **`Vault_06_Scenic_Stock_and_B_Roll`** | Sacramento skyline, Tower Bridge, agricultural flyovers, Sacramento Zoo archive | 78 | 6.64 GB | 0 | 1 | 77 |
+| **`Vault_07_Daily_Broadcast_News_Archive`** | High-definition daily news packages and local community coverage (2018–2020) | 1,161 | 295.66 GB | 0 | 0 | 1,161 |
+| **Total Cataloged Assets** | **Across 8 Curated Vaults** | **1,981** | **480.62 GB** | **26** | **64** | **1,891** |
+<!-- END GENERATED: VAULT_INVENTORY_TABLE -->
 
 ### 3.2 Technical Codec & Format Distribution
 
@@ -129,32 +131,34 @@ The archive's master metadata database resides in `catalog/master_catalog.json` 
 
 The catalog stratifies all 1,981 assets into three operational tiers based on historical rarity, celebrity and cultural interest, commercial licensing potential, and viral resonance.
 
+<!-- BEGIN GENERATED: TIER_COUNTS_SUMMARY -->
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                       ARCHIVE SIGNIFICANCE PYRAMID                          │
+│                         ARCHIVE SIGNIFICANCE PYRAMID                        │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│  ▲  TIER 1: CROWN JEWELS (30 Masters • 46.2 GB • 100% Monetizable)           │
+│  ▲  TIER 1: CROWN JEWELS (26 Masters • 57.01 GB • 100% Monetizable)         │
 │ ─── Michael Jordan 1989 (2vuy), Jaycee Dugard Discovery (2vuy),             │
 │     Dorothea Puente Trial Vault (7 Reels), Camp Fire 4K Drones (7 Reels),   │
 │     Kings Coaching Legends (2vuy), 30-Yr Bloopers (3 Reels), WCF 2002       │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│  ▲  TIER 2: HIGH SIGNIFICANCE (69 Masters • 82.5 GB • Strong Licensing)    │
+│  ▲  TIER 2: HIGH SIGNIFICANCE (64 Masters • 75.16 GB • Strong Licensing)    │
 │ ─── 2003 Recall Eve (Davis/Arnold), Dianne Feinstein 1991/2006 Archives,    │
 │     1994 Northridge Quake, Colusa Double Murder, Pete Wilson, 50th Anniv    │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│  ▲  TIER 3: DAILY NEWS & REFERENCE (1,882 Assets • 342.5 GB • B-Roll Bed)   │
-│ ─── 2018–2020 Daily News Packages, Station Graphics, Audio Beds, FCPX      │
+│  ▲  TIER 3: DAILY NEWS & REFERENCE (1,891 Assets • 348.45 GB • B-Roll Bed)  │
+│ ─── 2018–2020 Daily News Packages, Station Graphics, Audio Beds, FCPX       │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
+<!-- END GENERATED: TIER_COUNTS_SUMMARY -->
 
-### 4.1 Exhaustive Inventory of the 30 Tier 1 Crown Jewel Assets
+### 4.1 Exhaustive Inventory of the Tier 1 Crown Jewel Assets
 
-All 30 Tier 1 assets represent singular, historically irreplaceable footage. Every asset has been forensically verified for stream fidelity, field order, and duration:
+All verified Tier 1 assets represent singular, historically irreplaceable footage bound strictly by Google Drive ID. Every asset has been forensically verified for stream fidelity, field order, and duration:
 
+<!-- BEGIN GENERATED: TIER1_INVENTORY_TABLE -->
 | Catalog ID | Verified Title | Codec / Format | File Size | Capture Date | Google Drive ID | Curated Editorial Vault |
 | :---: | :--- | :--- | ---: | :---: | :---: | :--- |
 | `FOX40-0001` | Jaycee Dugard Kidnapping Discovery: Exclusive Interview with Stepfather Carl Probyn | Uncompressed 8-bit YUV (`2vuy`) | 2.65 GB | 2009-08-27 | `1cP1pOqrVx2fpuBKWd0y1hfJtR8tgvPR-` | `Vault_01_True_Crime_Investigative` |
-| `FOX40-0002` | Sacramento Kings (Powder Blue Royals Throwbacks) vs. Detroit Pistons Highlights (Reel 2) | Apple ProRes 422 | 91.09 MB | 2005-03-01 | `1DSeAMfSTcDYFjHSND-XYyrUlS8FvUzvm` | `Vault_02_Sports_Legends_and_Nostalgia` |
 | `FOX40-0003` | Dorothea Puente ("Death House") Reel 1: Initial Backyard Excavation at 1426 F Street | Apple ProRes 422 | 493.35 MB | 1988-11-11 | `11mptqIMSj8KcZdp_3SFtY-2ZtOkaEb8i` | `Vault_01_True_Crime_Investigative` |
 | `FOX40-0004` | Dorothea Puente Reel 2: Extended Crime Scene Excavation & Neighborhood Reaction | Apple ProRes 422 | 1.65 GB | 1988-11-12 | `1tMegfFysxSaYBPOuP-OYJ6P_kfZvepq_` | `Vault_01_True_Crime_Investigative` |
 | `FOX40-0005` | Dorothea Puente Reel 3: Sacramento County Coroner Body Removals & Detective Briefings | Apple ProRes 422 | 926.01 MB | 1988-11-13 | `1Gjtc4Vy0sb5tKWnSSaNzvelmAS_PEBLv` | `Vault_01_True_Crime_Investigative` |
@@ -163,11 +167,9 @@ All 30 Tier 1 assets represent singular, historically irreplaceable footage. Eve
 | `FOX40-0008` | Dorothea Puente Reel 6: Manhunt, LAPD Royal Viking Motel Arrest & Flight to Sacramento | Apple ProRes 422 | 4.68 GB | 1988-11-17 | `1zu-FORy5r8GMGjCJXIZm3XUrKM31Bwb5` | `Vault_01_True_Crime_Investigative` |
 | `FOX40-0009` | Dorothea Puente Reel 7: Court Arraignment & Pretrial Murder Hearings | Apple ProRes 422 | 1.01 GB | 1988-11-20 | `10q8ZAASZwM2CzFDXqoCjoo4QVPR68UEf` | `Vault_01_True_Crime_Investigative` |
 | `FOX40-0010` | Oscar Grant Civil Rights Capitol Rallies & Zodiac Killer 340-Cipher Investigation | Apple ProRes 422 | 1.54 GB | 2009-01-08 | `1WNCd--jqt1A4xHBZdQp--F2OW3T3uuGU` | `Vault_01_True_Crime_Investigative` |
-| `FOX40-0011` | Sacramento Kings at Philadelphia 76ers: Allen Iverson & Corliss Williamson Highlights (Reel 1) | Apple ProRes 422 | 138.39 MB | 2005-03-01 | `1w_bKc1LgWf49Of5teVCRpS2SJ4BK_rMD` | `Vault_02_Sports_Legends_and_Nostalgia` |
 | `FOX40-0012` | The NorCal Rapist (Roy Charles Waller) Genetic Genealogy Arrest Master Reel | Apple ProRes 422 | 1.03 GB | 2018-09-21 | `1sj9MxQoXPOoAbxK7QTtIg8rPVlCmXrjS` | `Vault_01_True_Crime_Investigative` |
 | `FOX40-0013` | Mario Flavio Garcia / Christie Wilson Murder Case (Landmark No-Body Conviction) | Apple ProRes 422 | 2.53 GB | 2005-10-15 | `1-cuJvcvm5Jq5gPFk-thFAHeAD-068cRX` | `Vault_01_True_Crime_Investigative` |
 | `FOX40-0014` | Michael Jordan Courtside vs. Sacramento Kings at Arco Arena (Nov 14, 1989) | Uncompressed 8-bit YUV (`2vuy`) | 1.77 GB | 1989-11-14 | `1bBHLUU0QnRcwxtIFvFLHEJr58zW-0HF4` | `Vault_02_Sports_Legends_and_Nostalgia` |
-| `FOX40-0015` | Sacramento Kings at Philadelphia 76ers: Allen Iverson & Kings First-Half Highlights (Reel 2) | Apple ProRes 422 | 73.25 MB | 2005-03-01 | `1MYFFpqojcjiVAy-UaIPO6kPvSpM76xHV` | `Vault_02_Sports_Legends_and_Nostalgia` |
 | `FOX40-0016` | 2018 Camp Fire (Paradise, CA) Raw Aerial Drone Flight 3: Flattened Commercial Center | 4K Drone | 2.43 GB | 2018-11-13 | `1wpjlK0c86REEG2ESohmgC-fIy7BWRUat` | `Vault_03_Historic_Disasters_and_Environment` |
 | `FOX40-0017` | 2018 Camp Fire (Paradise, CA) Raw Aerial Drone Flight 2: Skyway Corridor & Charred Vehicles | 4K Drone | 2.02 GB | 2018-11-13 | `1V79zsjrdJl2BCiLNAeoQaIYIzGqW7AO5` | `Vault_03_Historic_Disasters_and_Environment` |
 | `FOX40-0018` | 2018 Camp Fire (Paradise, CA) Raw Aerial Drone Flight 1: Ridge Skyline & Smoke Over Town | 4K Drone | 2.00 GB | 2018-11-13 | `1NlFJDslffHq8szGOYF-rJKP0awNeGd97` | `Vault_03_Historic_Disasters_and_Environment` |
@@ -180,29 +182,39 @@ All 30 Tier 1 assets represent singular, historically irreplaceable footage. Eve
 | `FOX40-0025` | FOX 40 Newsroom Uncut Bloopers Reel 3: 30-Year Comprehensive Station Blooper Vault | Apple ProRes 422 | 6.25 GB | 1988–2018 | `1g_nzRBU5rPKW4fxXAq5enn7AcJEcUHud` | `Vault_05_Station_History_Bloopers_and_Retro_TV` |
 | `FOX40-0026` | FOX 40 Newsroom Uncut Bloopers Reel 1: Anchor Outtakes, Profanity & Live Fails | Apple ProRes 422 | 6.09 GB | 1988–2018 | `1oZA_GrAS169hvffUYnuQa5ccHLl3frwQ` | `Vault_05_Station_History_Bloopers_and_Retro_TV` |
 | `FOX40-0027` | Sacramento Kings Coaching Legends: Dick Motta, Jerry Reynolds, Tisdale, Peja & Adelman | Uncompressed 8-bit YUV (`2vuy`) | 2.44 GB | 1989–2002 | `1rLgfQk9VuVzN6qYHrAzs9tWhkKy9qW-p` | `Vault_02_Sports_Legends_and_Nostalgia` |
-| `FOX40-0028` | Sacramento Kings Pre-Game Warmups in Powder Blue Throwback Shooting Shirts (2005) | Apple ProRes 422 | 76.39 MB | 2005-03-01 | `1lic3ys1BPfQl0T3ehsuiiaGi-5H2kQXv` | `Vault_02_Sports_Legends_and_Nostalgia` |
 | `FOX40-0029` | Sacramento Kings 2002 Western Conference Finals Playoff Vault vs. LA Lakers | Apple ProRes 422 | 614.08 MB | 2002-05-20 | `1q5sBG3EPAq7LPCitDoSoDPdsNkYaxNYh` | `Vault_02_Sports_Legends_and_Nostalgia` |
 | `FOX40-0030` | Nike Air Jordan Sneaker Midnight Release Mall Riot | Apple ProRes 422 | 590.75 MB | 2000–2005 | `1lob1KkNCXPYUimcM2MKU30_gYMZI-sAY` | `Vault_02_Sports_Legends_and_Nostalgia` |
+<!-- END GENERATED: TIER1_INVENTORY_TABLE -->
 
-### 4.2 Forensic Highlights of the 6 Uncompressed 8-Bit YUV (`2vuy`) Masters
+### 4.2 Forensic Highlights of the Uncompressed 8-Bit YUV (`2vuy`) Masters
 
-The discovery of six uncompressed `2vuy` masters in folder `07_Videos_News_and_Stories` represents the highest tier of historical preservation in the archive:
+The discovery of uncompressed `2vuy` masters in `FOR AMY_2` represents the highest tier of historical preservation in the archive:
 - **Mathematical Zero-Loss SDI Capture**: Encoded by Blackmagic Design hardware (`BMAG`) directly over Serial Digital Interface (SDI) off broadcast tape heads, these reels bypassed any DCT (discrete cosine transform) compression. Every chroma pair and luma sample is stored intact.
 - **Bitrate Profile**: Video stream bitrate is **167.79 Mbps** (SMPTE D1 720x486 @ 29.97i), multiplexed with 24-bit 48kHz LPCM stereo audio (2,304 kbps), yielding an overall file bitrate of **170.10 Mbps**.
-- **The Core Uncompressed Masters**:
-  1. `FOX40-0014` / `FOX40-0015`: **Michael Jordan Courtside Arco Arena (Nov 14, 1989)** — 1.77 GB raw master showing Jordan in Air Jordan IV sneakers warming up, hitting baseline jumpers, and Coach Dick Motta's defensive whiteboard breakdown.
-  2. `FOX40-0001` / `FOX40-0002`: **Jaycee Dugard Discovery Interview (Aug 27, 2009)** — 2.65 GB raw master of stepfather Carl Probyn in his garden patio holding the iconic gold-framed portrait of 11-year-old Jaycee hours after her rescue.
-  3. `FOX40-0027` / `FOX40-0028`: **Kings Coaching Legends (1989–2002)** — 2.44 GB raw master capturing Dick Motta pacing Arco Arena, Jerry Reynolds on court, Wayman Tisdale (#34) post-up action, and Rick Adelman coaching Peja Stojakovic.
+- **Verified Uncompressed `2vuy` Masters**:
 
-### 4.3 Tier 2: High Significance Assets (69 Masters)
+<!-- BEGIN GENERATED: UNCOMPRESSED_2VUY_MASTERS -->
+| Catalog ID | Tier | Verified Title | File Size | Capture Date | Google Drive ID | Original Path |
+| :---: | :--- | :--- | ---: | :---: | :---: | :--- |
+| `FOX40-0001` | Tier 1: Crown Jewels | **Jaycee Dugard Kidnapping Discovery: Exclusive Interview with Stepfather Carl Probyn** | 2.65 GB | 2009-08-27 | `1cP1pOqrVx2fpuBKWd0y1hfJtR8tgvPR-` | `FOR AMY_2/Untitled 06.mov` |
+| `FOX40-0014` | Tier 1: Crown Jewels | **Michael Jordan Courtside vs. Sacramento Kings at Arco Arena (Nov 14, 1989)** | 1.77 GB | 1989-11-14 | `1bBHLUU0QnRcwxtIFvFLHEJr58zW-0HF4` | `FOR AMY_2/Untitled 03.mov` |
+| `FOX40-0027` | Tier 1: Crown Jewels | **Sacramento Kings Coaching Legends: Dick Motta, Jerry Reynolds, Tisdale, Peja & Adelman** | 2.44 GB | 1989–2002 | `1rLgfQk9VuVzN6qYHrAzs9tWhkKy9qW-p` | `FOR AMY_2/Untitled 04.mov` |
+| `FOX40-0047` | Tier 2: High Significance | **Robinson Homicide Case: Full Edited Broadcast Investigative Package** | 1.53 GB | 2018-06-15 | `1_2RrHmcEkN-mIhZRxO1_TD7vM_piiD3g` | `FOR AMY_2/Robinson Homicide PKG.mov` |
+| `FOX40-0049` | Tier 2: High Significance | **Robinson Homicide Case: Extended Uncut Raw VOSOT Field Master** | 2.24 GB | 2018-06-15 | `1MgiVt8Ayd87oBs3Vz1v5PFkdvsZVVEQc` | `FOR AMY_2/Robinson Homicide VOSOT.mov` |
+| `FOX40-0051` | Tier 2: High Significance | **Stockton Officer-Involved Shooting Raw Field Master Tape** | 2.59 GB | 2018-03-05 | `12N0x4W2xrHf6N_QViLkDH7MTyhF06-MT` | `FOR AMY_2/FOR KAY STOCKTON OFFICER INVOLVDED SHOOTING.mov` |
+| `FOX40-0054` | Tier 2: High Significance | **Forensic Facial Reconstruction Cold Case Special Feature** | 2.54 GB | 2018-05-25 | `15wtFghVlNPq75Gv3i-wmY9aRCELxufPT` | `FOR AMY_2/Facial reconstruction.mov` |
+| `FOX40-0608` | Tier 3: Daily / Stock | **1990s KTXL FOX 40 News Searchlight Broadcast Countdown Leader Slate (Uncompressed SDI)** | 151.56 MB | 1995-01-01 | `1dsWEQbvqysyif2IO62W7WyrKBMjZ0eT7` | `FOR AMY_2/Untitled 05.mov` |
+<!-- END GENERATED: UNCOMPRESSED_2VUY_MASTERS -->
 
-The 69 Tier 2 assets encompass major California political history, regional disasters, high-profile murder trials, and station retrospectives:
+### 4.3 Tier 2: High Significance Assets (64 Masters)
+
+The 64 Tier 2 assets encompass major California political history, regional disasters, high-profile murder trials, and station retrospectives:
 - **California & National Politics (31 Assets)**:
   - `FOX40-0038`: **October 6, 2003 California Gubernatorial Recall Eve** (3.12 GB, ProRes 422) — Governor Gray Davis, State Senator Tom McClintock ("Stop the Car Tax"), and media frenzy the night before Arnold Schwarzenegger's election.
   - `FOX40-0036` & `FOX40-0037`: **Senator Dianne Feinstein Archives** (1991 US Senate campaign kickoff and 2006 Capitol policy retrospectives).
   - `FOX40-0033` & `FOX40-0034`: **Pete Buttigieg 2019 Sacramento Town Hall** (raw camera master and isolated 48kHz multi-track audio).
   - Early 1990s Governor Pete Wilson press conferences and Sacramento Mayoral scrums.
-- **Station History, Bloopers & Retro TV (23 Assets)**:
+- **Station History, Bloopers & Retro TV (18 Assets)**:
   - `FOX40-0039` & `FOX40-0040`: **FOX 40 50th Anniversary Vault (Reels 1–7)** — Retrospectives covering the 1980s newsroom launch, millennium digital control room cutover, and anchor profiles.
   - Station promotional campaigns, signature news opens, and Stephen Arnold sonic branding reels.
 - **True Crime & Investigative (8 Assets)**:
@@ -270,7 +282,7 @@ Both channels possess complete visual brand identities verified against project 
 
 ## 6. Queued Pipeline Assets for Wave 2 Production
 
-A forensic review of the 30 Tier 1 Crown Jewels and 69 Tier 2 assets identifies the highest-priority candidates for Wave 2 deinterlacing, narration, and packaging across both channels.
+A forensic review of the 26 Tier 1 Crown Jewels and 64 Tier 2 assets identifies the highest-priority candidates for Wave 2 deinterlacing, narration, and packaging across both channels.
 
 ### 6.1 Deadstock Tapes (`@DeadstockTapes`) — Wave 2 Pipeline Queue
 
@@ -369,13 +381,13 @@ The catalog state and schema validity were independently verified using Python 3
   with open('catalog/master_catalog.json', 'r', encoding='utf-8') as f:
       data = json.load(f)
   assert len(data) == 1981, f'Expected 1981, found {len(data)}'
-  assert sum(1 for x in data if x.get('tier') == 'Tier 1: Crown Jewels') == 30
-  assert sum(1 for x in data if x.get('tier') == 'Tier 2: High Significance') == 69
-  assert sum(1 for x in data if x.get('tier') == 'Tier 3: Daily / Stock') == 1882
-  print('Catalog validation passed: 1,981 items, 30 Tier 1, 69 Tier 2, 1,882 Tier 3')
+  assert sum(1 for x in data if x.get('tier') == 'Tier 1: Crown Jewels') == 26
+  assert sum(1 for x in data if x.get('tier') == 'Tier 2: High Significance') == 64
+  assert sum(1 for x in data if x.get('tier') == 'Tier 3: Daily / Stock') == 1891
+  print('Catalog validation passed: 1,981 items, 26 Tier 1, 64 Tier 2, 1,891 Tier 3')
   "
   ```
-  *Result*: `Catalog validation passed: 1,981 items, 30 Tier 1, 69 Tier 2, 1,882 Tier 3` (Exit Code 0).
+  *Result*: `Catalog validation passed: 1,981 items, 26 Tier 1, 64 Tier 2, 1,891 Tier 3` (Exit Code 0).
 
 ### 7.2 Git Diff Verification
 Verification of `AGENTS.md` via `git diff AGENTS.md` confirms:
@@ -388,6 +400,6 @@ Verification of `AGENTS.md` via `git diff AGENTS.md` confirms:
 ## 8. Conclusion & Milestone 1 Hand-Off
 
 With the completion of this canonical audit and documentation synchronization:
-- **Baseline Confirmed**: 1,981 assets cataloged; 30 Crown Jewels and 69 High Significance reels identified; 10 Launch Wave 1 deliverables verified across local staging and Google Drive.
+- **Baseline Confirmed**: 1,981 assets cataloged; 26 Crown Jewels and 64 High Significance reels identified; 10 Launch Wave 1 deliverables verified across local staging and Google Drive.
 - **Root Discrepancy Resolved**: Cloud root `16t_0OJihi6rkjzU24bkoj2WSsgphIVCx` is now authoritative across all repository standards.
 - **Next Milestone Ready**: Milestone 2 (Viral Benchmark & Mobile Titling Packaging) and Milestone 3 (Channel Asset & Presentation Optimization) have a rock-solid, verified operational foundation.
