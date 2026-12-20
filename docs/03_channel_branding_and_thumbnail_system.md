@@ -3,14 +3,18 @@
 ## 1. Network Brand Architecture
 
 ### Channel 1: **Deadstock Tapes** (`@DeadstockTapes`)
-* **Core Concept:** *"Deadstock"* is the sneakerhead term for vintage, unworn, fresh-in-the-box grails. Applied to unaired 1970s–2000s broadcast master tapes, it bridges rare hoops/sports history and vintage sneaker heat without locking the channel out of NFL, MLB, or 90s pop-culture reels.
-* **Three Recurring Show Franchises:**
-  1. **`B-Roll & Breds`** — Uncut NBA legends (1989 Michael Jordan shootaround) and vintage sneaker culture (Dec 2000 Air Jordan XI / XVI Foot Locker mall riot).
-  2. **`The Tunnel Tape`** — Pre-game arena/stadium tunnel walk-ins, locker room scrums (2002 WCF Kobe Bryant & Shaquille O'Neal vs. Sacramento Kings), and dugout access (1988 World Series A's vs. Dodgers).
-  3. **`The Raw Feed`** — Unedited studio control-room feeds and off-air moments before commercial cutaways (1990s FOX NFL Sunday off-air tape with Howie Long & Terry Bradshaw).
+* **Core Concept:** *"Deadstock"* is the sneakerhead term for vintage, unworn, fresh-in-the-box grails. Applied to unaired 1970s–2000s broadcast master tapes, it bridges rare hoops/sports history, vintage sneaker heat, and retro local television artifacts without diluting sports playlists.
+* **Four Recurring Show Franchises (Playlist-Separated):**
+  1. **`B-Roll & Breds`** (`| B-Roll & Breds`) — Uncut NBA legends (1989 Michael Jordan shootaround) and vintage sneaker culture (Dec 2000 Air Jordan XI / XVI Foot Locker mall riot).
+  2. **`The Tunnel Tape`** (`| The Tunnel Tape`) — Pre-game arena/stadium tunnel walk-ins, locker room scrums (2002 WCF Kobe Bryant & Shaquille O'Neal vs. Sacramento Kings), and dugout access (1988 World Series A's vs. Dodgers).
+  3. **`The Raw Feed`** (`| The Raw Feed`) — Unedited studio control-room feeds and off-air moments before commercial cutaways (1990s FOX NFL Sunday off-air tape with Howie Long & Terry Bradshaw).
+  4. **`Channel 40 Retro`** (`| Channel 40 Retro`) — Dedicated retro TV and KTXL station-history playlist hosting the 8 dedicated retro TV reels (`FOX40-0039`–`FOX40-0044` 50th Anniversary Vault, `FOX40-0046` Fox Kids Club, `FOX40-0048` Vintage Station Promos) and station-history segments from the 15 anchor retrospectives (`FOX40-0056`–`FOX40-0066`, `FOX40-0094`–`FOX40-0097`).
 
 ### Channel 2: **Unaired Case Files** (`@UnairedCaseFiles`)
-* **Core Concept:** Declassified broadcast evidence—unedited crime-scene reels, courtroom masters, SWAT standoffs, cold cases, and California megafires restored to `59.94 fps`.
+* **Core Concept:** Declassified broadcast evidence—unedited crime-scene reels, courtroom masters, SWAT standoffs, cold cases, California megafires, and archival California civic/political history restored to `59.94 fps`.
+* **Two Recurring Show Franchises (Playlist-Separated):**
+  1. **`Case Files`** (`| Case Files`) — Crime-scene, courtroom, SWAT standoff, cold case, and California disaster episodes.
+  2. **`Civic Files`** (`| Civic Files`) — Dedicated California and national political history playlist hosting narrative political reels from `Vault_04_California_and_National_Politics` (`FOX40-0033`–`FOX40-0034` Buttigieg, `FOX40-0036`–`FOX40-0037` Feinstein, `FOX40-0038` 2003 Recall Eve, `FOX40-0050` Pete Wilson, `FOX40-0052`–`FOX40-0053` Jerry Brown 1992). Repetitive rally and interview reels (`FOX40-0067`–`FOX40-0069` Josh Harder and `FOX40-0071`–`FOX40-0090` Newsom recall rallies) remain classified as B-roll and B2B screener inventory linked to `Civic Files` rather than standalone consumer uploads.
 
 ---
 
@@ -33,4 +37,4 @@
 4. **Channel Page & Banner Rules:**
    * **Spell `DEADSTOCK` as one word** across the crest, banner, title, and `@DeadstockTapes` handle.
    * **Zero Banner Logo Redundancy:** Never repeat the circular crest on the left side of the banner directly above YouTube's circular profile avatar.
-   * **Front-Load Titles (`<52 chars`):** Put the star player, sneaker, or case in the first 32 characters and place the show franchise (`| B-Roll & Breds`, `| The Tunnel Tape`, `| The Raw Feed`, `| Case Files`) at the end.
+   * **Front-Load Titles (`<52 chars`):** Put the star player, sneaker, retro TV subject, crime case, or political figure in the first 32 characters and place the exact show franchise (`| B-Roll & Breds`, `| The Tunnel Tape`, `| The Raw Feed`, `| Channel 40 Retro`, `| Case Files`, `| Civic Files`) at the end. All sub-franchise thumbnails follow the same v3 full-frame native-gamma (`Contrast=1.0`) VCR OSD standard with zero split-screens and zero new channel avatars.

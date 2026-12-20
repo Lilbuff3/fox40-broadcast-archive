@@ -310,6 +310,26 @@ A forensic review of the 30 Tier 1 Crown Jewels and 69 Tier 2 assets identifies 
    - **Source Reels**: `BLOOPER1` (`1oZA_GrAS169hvffUYnuQa5ccHLl3frwQ`), `BLOOPER2` (`1_lCA24WFToBkaM8OHIC9y_N8_Z1_bRrh`), `BLOOPER3` (`1g_nzRBU5rPKW4fxXAq5enn7AcJEcUHud`)
    - **Target Franchise**: `The Raw Feed`
    - **Editorial Narrative**: 15–45s viral cuts of studio light collapses, live microwave link freeze-frames, live cross-talk failures, and anchor hysterics.
+9. **KTXL UHF Channel 40 Origins & 1980s Newsroom Launch (Rank 18, Part 1)**
+   - **Front-Loaded Title**: `1968-80s KTXL Origins Tape | Channel 40 Retro`
+   - **Source Reels**: `FOX40-0041` (`FOR_AMY_2__ANNIVERSARY2_6890300.mov`, `1_7Fen7EdY8u4o6N6ZTj6XCdHwntfTVhv`, 2.71 GB ProRes 422) & `FOX40-0039` (`FOR_AMY_2__ANNIVERSARY3_6890314.mov`, `1_EnPc1A_Sn7W-oWQPEqWEiZdHpAFqJYQ`, 3.02 GB ProRes 422)
+   - **Target Franchise**: `Channel 40 Retro` *(Dedicated `@DeadstockTapes` playlist)*
+   - **Editorial Narrative**: Chronicles KTXL's 1968 independent UHF launch, vintage transmitters, and 1980s newsroom expansion; narrated with 5–8s visual changes for YouTube compliance and v3 native-gamma VCR OSD thumbnail.
+10. **FOX 40 1990s Network Era, Digital Cutover & Anchor Legends (Rank 18, Part 2)**
+    - **Front-Loaded Title**: `1990s FOX 40 Studio & Anchors | Channel 40 Retro`
+    - **Source Reels**: `FOX40-0043` (`FOR_AMY_2__ANNIVERSARY4_6890338.mov`, `1WOXFMPb7TTILaKa6uMgLwqNv7yTqYkz1`, 2.01 GB), `FOX40-0040` (`FOR_AMY_2__ANNIVERSARY5_6890391.mov`, `1BUYPICGhLitIkxsKZKpjdEqOiuhLVzYg`, 2.89 GB), `FOX40-0042` (`FOR_AMY_2__ANNIVERSARY6_6890405.mov`, `1fL53Zo6jiyz0UQhkCvIioE7HSEz0j0gE`, 2.49 GB), `FOX40-0044` (`FOR_AMY_2__ANNIVERSARY7_6890419.mov`, `1nKRm16B9N00t8kcQyGkBAxOAb_GmjDW9`, 358.99 MB), plus station-history segments from the 15 anchor retrospectives (`FOX40-0056`–`FOX40-0066`, `FOX40-0094`–`FOX40-0097`).
+    - **Target Franchise**: `Channel 40 Retro` *(Dedicated `@DeadstockTapes` playlist)*
+    - **Editorial Narrative**: Fox network affiliation transition, millennium digital control room cutover, and alumni anchor retrospectives (Dennis Shanahan, Teri Barna, Rowena Shaddox, Donna Tetreault, Kristina Werner) with original narration and 5–8s visual rhythm.
+11. **1990s Fox Kids Club Sacramento Local Interstitials (Rank 20)**
+    - **Front-Loaded Title**: `1990s Fox Kids Club Lost Tape | Channel 40 Retro`
+    - **Source Reel**: `FOX40-0046` (`FOR_KATIE__FOX_KIDS_CLUB_7384004.mov`, `1Q2KI8PaeHG_rRbSXcJvsoF-AtaRQ4Ywu`, 181.06 MB ProRes 422)
+    - **Target Franchise**: `Channel 40 Retro` *(Dedicated `@DeadstockTapes` playlist)*
+    - **Editorial Narrative**: Restored `59.94 fps` local Fox Kids Club affiliate interstitials and Saturday morning broadcast bumpers; narrated retro TV breakdown with 5–8s visual changes, v3 VCR OSD thumbnail, and Reddit/Internet Archive discovery cross-posts.
+12. **KTXL FOX 40 Vintage Station Promos & Ident Reel 1985–2005 (Rank 21)**
+    - **Front-Loaded Title**: `1985-2005 KTXL Vintage Promos | Channel 40 Retro`
+    - **Source Reel**: `FOX40-0048` (`FOR_KATIE__OLD_PROMOS_7384006.mov`, `1a9IDUTyynlQJuu0m6dXFgRd29HO7f4OS`, 1.70 GB ProRes 422)
+    - **Target Franchise**: `Channel 40 Retro` *(Dedicated `@DeadstockTapes` playlist)*
+    - **Editorial Narrative**: Broadcast design breakdown of vintage Channel 40 station IDs, movie teases, synth bumpers, and anchor team promos; original script narration, 5–8s visual pacing, and v3 native-gamma VCR OSD thumbnail.
 
 ### 6.2 Unaired Case Files (`@UnairedCaseFiles`) — Wave 2 Pipeline Queue
 
@@ -349,10 +369,38 @@ A forensic review of the 30 Tier 1 Crown Jewels and 69 Tier 2 assets identifies 
 7. **1994 Northridge Earthquake Los Angeles Disaster Archive**
    - **Source Reel**: `FOR_KATIE__NORTHRIDGE_QUAKE_7383988.mov` (`1EsERWN640LFV6XdFXoKbXKiNewbjx4qz`, 1.19 GB)
    - **Editorial Narrative**: Trim strictly to `00:00–00:35` (clean footage of collapsed overpasses and burning gas mains); exclude `01:40–03:55` due to severe Betacam tape dropout bars.
-8. **October 6, 2003 California Gubernatorial Recall Eve (Gray Davis & Arnold Schwarzenegger)**
-   - **Source Reel**: `FOR_AMY_2__Untitled_14_7037861.mov` (`1OnwRx8tLuN5dlIo-ycOaPbBETiLU4DWU`, 3.12 GB ProRes 422)
+8. **October 6, 2003 California Gubernatorial Recall Eve (Rank 17)**
+   - **Front-Loaded Title**: `2003 California Recall Eve Tape | Civic Files`
+   - **Source Reel**: `FOX40-0038` (`FOR_AMY_2__Untitled_14_7037861.mov`, `1OnwRx8tLuN5dlIo-ycOaPbBETiLU4DWU`, 3.12 GB ProRes 422)
+   - **Target Franchise**: `Civic Files` *(Dedicated `@UnairedCaseFiles` playlist)*
    - **Historical Date**: October 6, 2003
-   - **Editorial Narrative**: Capitol press scrums, Gray Davis fighting for political survival, Tom McClintock rallies, and anticipation of the Schwarzenegger victory.
+   - **Editorial Narrative**: Capitol press scrums, Gray Davis fighting for political survival, Tom McClintock ("Stop the Car Tax") rallies, and anticipation of the Schwarzenegger victory; narrated with 5–8s visual changes and linked to Newsom recall rally B-roll (`FOX40-0071`–`FOX40-0090`).
+9. **Pete Buttigieg 2019 Sacramento Presidential Campaign Town Hall (Rank 14)**
+   - **Front-Loaded Title**: `2019 Pete Buttigieg Town Hall | Civic Files`
+   - **Source Reels**: `FOX40-0033` (`FOX40_LIBRARIES__130_5951_01_9266876.mov`, `1kYFeeEy7H9XcFLbuOGljcXXR4Rknqv8G`, 2.21 GB 1080p ProRes 422) & `FOX40-0034` (`FOX40_LIBRARIES__Pete_ALL_AUDIO_9266934.mov`, `1ZUM6GR4DeSijXhpUwOl23LGDJUS1pYlE`, 2.16 GB 48kHz isolated multi-track audio)
+   - **Target Franchise**: `Civic Files` *(Dedicated `@UnairedCaseFiles` playlist)*
+   - **Historical Date**: September 29, 2019
+   - **Editorial Narrative**: Uncut Sacramento presidential campaign town hall and press availability paired with soundboard-isolated 48kHz audio; narrated civic breakdown with 5–8s visual pacing and v3 native-gamma VCR OSD thumbnail.
+10. **Senator Dianne Feinstein Career Archive: 1991 Launch & 2006 Reelection (Rank 16)**
+    - **Front-Loaded Title**: `Dianne Feinstein 1991-2006 Vault | Civic Files`
+    - **Source Reels**: `FOX40-0036` (`FOR_AMY_2__FEINSTEIN_1991_7984480.mov`, `12lTAVnlQp_jBB4NjEYu5mH-x3AfD9ckk`, 579.61 MB ProRes 422) & `FOX40-0037` (`FOR_AMY_2__FEINSTEIN_2006_7984447.mov`, `1frPbOaFIUlvJiUYwuIJ6I-EjNjHI1MBt`, 2.20 GB ProRes 422)
+    - **Target Franchise**: `Civic Files` *(Dedicated `@UnairedCaseFiles` playlist)*
+    - **Historical Date**: 1991 & 2006
+    - **Editorial Narrative**: Traces Dianne Feinstein from her 1991 US Senate campaign kickoff through her 2006 Capitol policy debates and reelection trail; original script narration, 5–8s visual changes, and v3 VCR OSD thumbnail.
+11. **Governor Pete Wilson Capitol Press & Southwest Airlines Launch (Rank 22)**
+    - **Front-Loaded Title**: `1990s Gov. Pete Wilson Capitol | Civic Files`
+    - **Source Reel**: `FOX40-0050` (`FOR_AMY_2__Untitled_13_7037851.mov`, `1hRw91MQqRvBWMkLWatZp9PxVlj_jb-kK`, 1.81 GB ProRes 422)
+    - **Target Franchise**: `Civic Files` *(Dedicated `@UnairedCaseFiles` playlist)*
+    - **Historical Date**: 1991–1994
+    - **Editorial Narrative**: Early-1990s Capitol press room scrums with Gov. Pete Wilson, California legislative chamber sessions, Sacramento Police briefings, and Southwest Airlines' Sacramento launch; original narration with 5–8s visual pacing.
+12. **Jerry Brown 1992 Insurgent Presidential Campaign & Sacramento Rally (Rank 23)**
+    - **Front-Loaded Title**: `Jerry Brown 1992 Insurgent Run | Civic Files`
+    - **Source Reels**: `FOX40-0052` (`FOR_AMY_2__JERRY_BROWN_1992_7984500.mov`, `1o6jX10qx4EM00n22GXqw55pVRPMhfMbM`, 486.16 MB ProRes 422) & `FOX40-0053` (`FOR_AMY_2__JERRY_BROWN_RALLY_92_7984487.mov`, `1bZ_pLzBjSwUKCQG7k6cr5BNCHkvLGZI7`, 307.29 MB ProRes 422)
+    - **Target Franchise**: `Civic Files` *(Dedicated `@UnairedCaseFiles` playlist)*
+    - **Historical Date**: March 1992
+    - **Editorial Narrative**: Former California Governor Jerry Brown's insurgent 1992 Democratic primary campaign, $100 contribution-limit speeches, and Sacramento grassroots rally; narrated with 5–8s visual rhythm and v3 VCR OSD thumbnail.
+
+* **Civic Files B-Roll & B2B Screener Inventory (Non-Standalone Routing)**: The 23 repetitive congressional interview and rally reels in `Vault_04_California_and_National_Politics` — `FOX40-0067`–`FOX40-0069` (Rep. Josh Harder CA-10 interviews) and `FOX40-0071`–`FOX40-0090` (Recall Gavin Newsom Capitol protest rallies) — are mapped in `catalog/master_catalog.json` as `B-Roll & B2B Screener` inventory linked to `Civic Files` rather than standalone consumer uploads.
 
 ---
 

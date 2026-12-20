@@ -13,11 +13,12 @@ All source `.mov` / `.mp4` broadcast reels and rendered `59.94 fps` master deliv
 ## 2. Two-Channel Network Architecture
 
 ### Channel 1: **Deadstock Tapes** (`@DeadstockTapes`)
-* **Positioning:** Uncut 1970s–2000s hoops, sneaker heat, locker room scrums, and raw broadcast master tapes preserved in true `60fps`.
-* **Three Recurring Show Franchises (Always append `| <Show Name>` at the end of video titles):**
+* **Positioning:** Uncut 1970s–2000s hoops, sneaker heat, locker room scrums, retro local television history, and raw broadcast master tapes preserved in true `60fps`.
+* **Four Recurring Show Franchises (Always append `| <Show Name>` at the end of video titles and maintain separate channel playlists):**
   1. **`B-Roll & Breds`** — Uncut Michael Jordan, Kobe Bryant, and 1980s–2000s sneaker culture (`MTV_01` 1989 MJ practice, `MTV_04` 2000 Foot Locker Air Jordan 11/16 mall riot).
   2. **`The Tunnel Tape`** — Raw pre-game tunnel walk-ins, locker room scrums, and dugout/sideline access (`MTV_02` 2002 WCF Kobe & Shaq locker room, `MTV_05` 1988 World Series A's/Dodgers dugout tunnel).
   3. **`The Raw Feed`** — Off-air studio control room tapes, unedited satellite feeds, and broadcast bloopers (`MTV_03` 1990s FOX NFL Sunday off-air studio tape with Howie Long & Terry Bradshaw).
+  4. **`Channel 40 Retro`** (`| Channel 40 Retro`) — Dedicated retro TV and KTXL station-history sub-franchise hosted in its own playlist, covering the 8 dedicated retro TV reels (`FOX40-0039`–`FOX40-0044` 50th Anniversary Vault, `FOX40-0046` Fox Kids Club, `FOX40-0048` Vintage Station Promos) and station-history segments mined from the 15 anchor retrospectives (`FOX40-0056`–`FOX40-0066`, `FOX40-0094`–`FOX40-0097`).
 * **Color Palette (Sampled from the 1-Word `DEADSTOCK TAPES` Crest):**
   * Vintage Mint-Teal: `#7AA89F` (`rgb(122, 168, 159)`)
   * Warm Cream: `#EAE0C8` (`rgb(234, 224, 200)`)
@@ -26,8 +27,11 @@ All source `.mov` / `.mp4` broadcast reels and rendered `59.94 fps` master deliv
   * VCR OSD Hook Yellow: `#FFE400` (`rgb(255, 228, 0)`)
 
 ### Channel 2: **Unaired Case Files** (`@UnairedCaseFiles`)
-* **Positioning:** Declassified crime-scene, courtroom, SWAT standoff, cold case, and California disaster master tapes in true `60fps`.
-* **Show Tag:** Append `| Case Files` at the end of video titles.
+* **Positioning:** Declassified crime-scene, courtroom, SWAT standoff, cold case, California disaster, and archival California civic/political history master tapes in true `60fps`.
+* **Two Recurring Show Franchises (Always append `| <Show Name>` at the end of video titles and maintain separate channel playlists):**
+  1. **`Case Files`** (`| Case Files`) — Crime-scene excavations, courtroom trials, SWAT standoffs, cold cases, and California disasters.
+  2. **`Civic Files`** (`| Civic Files`) — Archival California and national political history sub-franchise hosted in its own playlist, covering narrative political reels from `Vault_04_California_and_National_Politics`: `FOX40-0033`–`FOX40-0034` (Pete Buttigieg 2019 Town Hall), `FOX40-0036`–`FOX40-0037` (Dianne Feinstein 1991/2006), `FOX40-0038` (2003 California Recall Eve), `FOX40-0050` (Gov. Pete Wilson & Capitol), and `FOX40-0052`–`FOX40-0053` (Jerry Brown 1992).
+     * **B-Roll & B2B Screener Scope Rule:** Repetitive rally and congressional interview reels in `Vault_04_California_and_National_Politics` (`FOX40-0067`–`FOX40-0069` Josh Harder interviews and `FOX40-0071`–`FOX40-0090` Newsom recall rallies) are classified as B-roll and B2B screener inventory linked to `Civic Files` rather than standalone consumer uploads.
 * **Color Palette:**
   * Evidence Crimson: `#EF4444` (`rgb(239, 68, 68)`)
   * Archival Bone White: `#F5F5F7` (`rgb(245, 245, 247)`)
@@ -52,7 +56,7 @@ Never revert to split-screens, red/orange clickbait circles over faces, or artif
    * **Spell `DEADSTOCK` as one word** everywhere (`DEADSTOCK TAPES`, `@DeadstockTapes`).
    * **Zero Banner Logo Duplication:** Never place the circular `Deadstock Tapes` badge on the left side of the YouTube banner directly above the circular profile avatar. Keep the banner purely focused on the `DEADSTOCK TAPES` typography, sub-series bar, and darkened archival court/tunnel viewfinder background.
 5. **Title Length & Video Duration Strategy:**
-   * **Front-Load Titles (`<52 characters`):** Put the star player, sneaker, or crime case in the first 32 characters and place the series name (`| B-Roll & Breds`, `| The Tunnel Tape`, `| The Raw Feed`, `| Case Files`) at the end so titles never truncate on YouTube feeds.
+   * **Front-Load Titles (`<52 characters`):** Put the star player, sneaker, retro broadcast subject, crime case, or political figure in the first 32 characters and place the exact series tag (`| B-Roll & Breds`, `| The Tunnel Tape`, `| The Raw Feed`, `| Channel 40 Retro`, `| Case Files`, `| Civic Files`) at the end so titles never truncate on YouTube feeds and playlists stay cleanly separated.
    * **Format Split:** Use `<60s` vertical (`1080x1920`) cuts for YouTube Shorts, TikTok, and Reels; use `2:30–5:00` uncut horizontal (`16:9` / `4:3` pillarboxed) compilations for the main YouTube `Videos` tab.
 
 ---
