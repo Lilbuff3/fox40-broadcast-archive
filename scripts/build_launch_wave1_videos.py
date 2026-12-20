@@ -6,16 +6,30 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+try:
+    from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+except ImportError:
+    Image = ImageDraw = ImageEnhance = ImageFilter = ImageFont = None
 
-import edge_tts
+try:
+    import edge_tts
+except ImportError:
+    edge_tts = None
+
+if str(pathlib.Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from mezzanine_utils import probe_audio_summary, resolve_source_asset
 
 GDRIVE_BIN = shutil.which("gdrive") or "gdrive"
 FFMPEG_BIN = shutil.which("ffmpeg") or r"C:\ProgramData\chocolatey\bin\ffmpeg.exe"
 FFPROBE_BIN = shutil.which("ffprobe") or r"C:\ProgramData\chocolatey\bin\ffprobe.exe"
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
-WORK_ROOT = pathlib.Path(r"C:\Users\adam\AppData\Local\Temp\fox40_launch_wave1_build")
+WORK_ROOT = pathlib.Path(
+    os.environ.get("FOX40_WORK_ROOT")
+    or (r"C:\Users\adam\AppData\Local\Temp\fox40_launch_wave1_build" if os.name == "nt" else str(pathlib.Path(tempfile.gettempdir()) / "fox40_launch_wave1_build"))
+)
 RAW_CACHE = WORK_ROOT / "raw_cache"
 INTER_DIR = WORK_ROOT / "intermediate"
 OUT_ROOT = WORK_ROOT / "ready_to_post"
@@ -620,8 +634,9 @@ def download_raw(drive_id, raw_name):
 
 def extract_normalized_segment(raw_path, seg_spec, out_seg_path, audio_bed_path=None):
     """
-    Normalizes any archival source (4:3 SD interlaced, 16:9 HD, or 2.7K silent drone)
-    into a uniform 1080x810 @ 59.94 fps progressive (bwdif) MP4 with 48kHz stereo audio.
+    Normalizes any archival source (mezzanine 48kHz stereo, 4:3 SD interlaced,
+    16:9 HD, or 2.7K silent drone) into a uniform 1080x810 @ 59.94 fps
+    progressive (bwdif) MP4 with preserved 48kHz stereo audio.
     """
     ss = seg_spec["ss"]
     t = seg_spec["t"]
@@ -637,12 +652,18 @@ def extract_normalized_segment(raw_path, seg_spec, out_seg_path, audio_bed_path=
             "crop=1080:810,setsar=1,fps=60000/1001,format=yuv420p"
         )
 
+    audio_info = probe_audio_summary(raw_path, ffprobe_bin=FFPROBE_BIN)
+    has_audio = audio_info["audio_stream_count"] > 0
+    in_channels = audio_info["channels"]
+
     cmd = [FFMPEG_BIN, "-y", "-hide_banner", "-loglevel", "error", "-ss", str(ss), "-t", str(t), "-i", str(raw_path)]
     if silent and audio_bed_path and pathlib.Path(audio_bed_path).exists():
+        bed_info = probe_audio_summary(audio_bed_path, ffprobe_bin=FFPROBE_BIN)
+        bed_af = "aresample=48000,pan=stereo|c0=c0|c1=c0" if bed_info["channels"] == 1 else "aresample=48000"
         cmd.extend(["-t", str(t), "-i", str(audio_bed_path)])
         cmd.extend([
             "-vf", vf,
-            "-af", "aresample=48000,pan=stereo|c0=c0|c1=c0",
+            "-af", bed_af,
             "-map", "0:v:0", "-map", "1:a:0",
         ])
     elif silent:
@@ -652,10 +673,26 @@ def extract_normalized_segment(raw_path, seg_spec, out_seg_path, audio_bed_path=
             "-af", "pan=stereo|c0=c0|c1=c0",
             "-map", "0:v:0", "-map", "1:a:0",
         ])
-    else:
+    elif not has_audio:
+        # Safe fallback for un-ingested raw zero-audio reels (e.g. DJI drones)
+        cmd.extend(["-f", "lavfi", "-t", str(t), "-i", "anullsrc=r=48000:cl=stereo"])
+        cmd.extend([
+            "-vf", vf,
+            "-af", "aresample=48000",
+            "-map", "0:v:0", "-map", "1:a:0",
+        ])
+    elif in_channels == 1:
+        # Safe fallback for un-ingested raw mono reels
         cmd.extend([
             "-vf", vf,
             "-af", "aresample=48000,pan=stereo|c0=c0|c1=c0",
+            "-map", "0:v:0", "-map", "0:a:0",
+        ])
+    else:
+        # Mezzanine and native stereo reels: preserve full L/R stereo separation
+        cmd.extend([
+            "-vf", vf,
+            "-af", "aresample=48000",
             "-map", "0:v:0", "-map", "0:a:0",
         ])
 
@@ -974,6 +1011,7 @@ def main():
     parser.add_argument("--thumbs-only", action="store_true", help="Regenerate only thumbnails and vertical covers")
     parser.add_argument("--video", type=str, default=None, help="Process single video ID or comma-separated list (e.g. MTV_01 or MTV_01,MTV_02)")
     parser.add_argument("--channel", type=str, default=None, help="Filter by channel: 1, 2, 'deadstock', or 'casefiles'")
+    parser.add_argument("--use-raw", action="store_true", help="Bypass verified mezzanine assets and download raw vault masters directly")
     args = parser.parse_args()
 
     t_start = time.time()
@@ -1053,7 +1091,12 @@ def main():
         for s_i, seg in enumerate(vid["segments"]):
             seg_out = INTER_DIR / f"{vid_id}_seg_{s_i:02d}.mp4"
             if not (seg_out.exists() and seg_out.stat().st_size > 100_000):
-                raw_path = download_raw(seg["drive_id"], seg["raw_name"])
+                src_drive_id, src_name, is_mezz = resolve_source_asset(
+                    seg["drive_id"], seg["raw_name"], prefer_mezzanine=not args.use_raw
+                )
+                if is_mezz:
+                    print(f"  [+] Using verified mezzanine asset {src_name} ({src_drive_id})", flush=True)
+                raw_path = download_raw(src_drive_id, src_name)
                 audio_bed = seg_files[0] if (seg.get("silent_source") and seg_files) else None
                 extract_normalized_segment(raw_path, seg, seg_out, audio_bed_path=audio_bed)
                 if not seg.get("keep_raw", False):
