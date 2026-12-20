@@ -754,6 +754,85 @@ def esc_drawtext(s):
     return s.replace("\\", "\\\\").replace(":", "\\:").replace("'", "")
 
 
+LOUDNORM_TARGET_I = -14.0
+LOUDNORM_TARGET_TP = -1.0
+LOUDNORM_TARGET_LRA = 11.0
+LOUDNORM_REQUIRED_KEYS = (
+    "input_i",
+    "input_tp",
+    "input_lra",
+    "input_thresh",
+    "target_offset",
+)
+
+
+def build_audio_mix_filtergraph():
+    return (
+        "[0:a]volume='if(lt(t,0.7),0.85,0.26)':eval=frame[a_orig];"
+        "[1:a]aresample=48000,adelay=600|600,pan=stereo|c0=c0|c1=c0,volume=1.35[a_vo];"
+        "[a_orig][a_vo]amix=inputs=2:duration=first:dropout_transition=2:normalize=0"
+    )
+
+
+def parse_loudnorm_metrics(stderr_text):
+    """Parse and validate FFmpeg loudnorm JSON metrics from stderr; fail fast if missing or invalid."""
+    json_blocks = re.findall(r"\{[^{}]*\"input_i\"[^{}]*\}", stderr_text, re.DOTALL)
+    if not json_blocks:
+        raise RuntimeError(
+            "Failed to parse EBU R128 loudnorm pass 1 JSON metrics from FFmpeg stderr."
+        )
+    try:
+        metrics = json.loads(json_blocks[-1])
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(
+            f"Invalid JSON in EBU R128 loudnorm pass 1 output: {exc}"
+        ) from exc
+
+    parsed = {}
+    for key in LOUDNORM_REQUIRED_KEYS:
+        raw_val = metrics.get(key)
+        if raw_val is None:
+            raise RuntimeError(
+                f"Missing required loudnorm pass 1 metric '{key}' in FFmpeg output."
+            )
+        try:
+            num_val = float(raw_val)
+        except (TypeError, ValueError) as exc:
+            raise RuntimeError(
+                f"Non-numeric loudnorm pass 1 metric '{key}': {raw_val!r}"
+            ) from exc
+        if not (num_val == num_val and abs(num_val) != float("inf")):
+            raise RuntimeError(
+                f"Non-finite loudnorm pass 1 metric '{key}': {raw_val!r}"
+            )
+        parsed[key] = str(raw_val).strip()
+    return parsed
+
+
+def measure_mixed_audio_loudness(concat_mp4, vo_mp3):
+    """Pass 1: measure mixed bed + voiceover loudness for two-pass linear EBU R128 mastering."""
+    af_pass1 = (
+        f"{build_audio_mix_filtergraph()},"
+        f"loudnorm=I={LOUDNORM_TARGET_I:g}:TP={LOUDNORM_TARGET_TP:.1f}:"
+        f"LRA={LOUDNORM_TARGET_LRA:g}:print_format=json[aout]"
+    )
+    cmd = [
+        FFMPEG_BIN, "-y", "-hide_banner", "-nostats",
+        "-i", str(concat_mp4),
+        "-i", str(vo_mp3),
+        "-filter_complex", af_pass1,
+        "-map", "[aout]",
+        "-vn", "-sn", "-dn",
+        "-f", "null", os.devnull,
+    ]
+    print(f"  [*] Measuring mixed audio loudness (EBU R128 pass 1) for {pathlib.Path(concat_mp4).name}...", flush=True)
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode != 0:
+        print(f"  [!] FAILED EBU R128 pass 1 measurement:\nSTDOUT: {res.stdout}\nSTDERR: {res.stderr}", flush=True)
+        raise RuntimeError(f"FFmpeg loudnorm pass 1 failed for {concat_mp4}")
+    return parse_loudnorm_metrics(res.stderr)
+
+
 def render_final_short(vid_spec, concat_mp4, vo_mp3, ass_path, out_mp4):
     accent = vid_spec["accent_hex"]
     sub_hex = vid_spec["sub_hex"]
@@ -785,11 +864,18 @@ def render_final_short(vid_spec, concat_mp4, vo_mp3, ass_path, out_mp4):
         f"ass='{ass_ff_path}',format=yuv420p[vout]"
     )
 
+    loudness = measure_mixed_audio_loudness(concat_mp4, vo_mp3)
+
     af = (
-        "[0:a]volume='if(lt(t,0.7),0.85,0.26)':eval=frame[a_orig];"
-        "[1:a]aresample=48000,adelay=600|600,pan=stereo|c0=c0|c1=c0,volume=1.35[a_vo];"
-        "[a_orig][a_vo]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,"
-        "alimiter=limit=0.95[aout]"
+        f"{build_audio_mix_filtergraph()},"
+        f"loudnorm=I={LOUDNORM_TARGET_I:g}:TP={LOUDNORM_TARGET_TP:.1f}:LRA={LOUDNORM_TARGET_LRA:g}:"
+        f"measured_I={loudness['input_i']}:"
+        f"measured_TP={loudness['input_tp']}:"
+        f"measured_LRA={loudness['input_lra']}:"
+        f"measured_thresh={loudness['input_thresh']}:"
+        f"offset={loudness['target_offset']}:"
+        "linear=true,"
+        "aresample=48000[aout]"
     )
 
     cmd = [

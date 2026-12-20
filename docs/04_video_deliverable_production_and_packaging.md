@@ -116,22 +116,34 @@ drawbox=x=0:y=1230:w=1080:h=6:color=0x{accent}:t=fill
 
 ## 4. Audio Mixing, Stereo Balancing & Dynamic Captions
 
-### 4.1 Audio Mixing Balance & Clipping Prevention
+### 4.1 Audio Mixing Balance & Two-Pass EBU R128 Mastering
 
-Archival sports and crime reels frequently contain high-amplitude crowd noise, whistle peaks, or siren blasts. In `scripts/build_launch_wave1_videos.py`, we mix the archival ambient audio bed with neural documentary voiceover commentary using strict balancing:
+Archival sports and crime reels frequently contain high-amplitude crowd noise, whistle peaks, or siren blasts with wide loudness variance between clips. In `scripts/build_launch_wave1_videos.py`, we mix the archival ambient audio bed with neural documentary voiceover commentary and master the combined output using two-pass linear EBU R128 loudness normalization targeting `-14.0 LUFS` and `-1.0 dBTP`:
+
+**Pass 1 — Measurement (`measure_mixed_audio_loudness`):**
 
 ```text
-[0:a]volume=0.28[a_orig];
-[1:a]aresample=48000,pan=stereo|c0=c0|c1=c0,volume=1.35[a_vo];
+[0:a]volume='if(lt(t,0.7),0.85,0.26)':eval=frame[a_orig];
+[1:a]aresample=48000,adelay=600|600,pan=stereo|c0=c0|c1=c0,volume=1.35[a_vo];
 [a_orig][a_vo]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,
-alimiter=limit=0.95[aout]
+loudnorm=I=-14:TP=-1.0:LRA=11:print_format=json[aout]
 ```
 
-- **Background Audio Ducking (`volume=0.28`):** Lowers ambient arena sound to -11 dB relative to original master, ensuring crowd noise and sneaker squeaks remain audible without competing with voiceover intelligibility.
-- **Voiceover Gain & Centering (`volume=1.35`, `pan=stereo|c0=c0|c1=c0`):** Centers the mono TTS voiceover across both channels with a +2.6 dB presence boost.
-- **`duration=first`:** Dictates that output stream length matches the fixed-length video audio bed exactly.
-- **Infinite Hang Prevention:** **Zero `apad` filter** on the voiceover input. The legacy bug where `apad` combined with `amix=duration=first` caused FFmpeg to pad audio infinitely is eliminated.
-- **Peak Limiting (`alimiter=limit=0.95`):** Restricts peak signal to -0.45 dBFS, guaranteeing zero digital inter-sample clipping when crowd cheers coincide with voiceover consonants.
+**Pass 2 — Linear Mastering (`render_final_short`):**
+
+```text
+[0:a]volume='if(lt(t,0.7),0.85,0.26)':eval=frame[a_orig];
+[1:a]aresample=48000,adelay=600|600,pan=stereo|c0=c0|c1=c0,volume=1.35[a_vo];
+[a_orig][a_vo]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,
+loudnorm=I=-14:TP=-1.0:LRA=11:measured_I=<input_i>:measured_TP=<input_tp>:measured_LRA=<input_lra>:measured_thresh=<input_thresh>:offset=<target_offset>:linear=true,
+aresample=48000[aout]
+```
+
+- **Dynamic Background Audio Ducking (`volume='if(lt(t,0.7),0.85,0.26)':eval=frame`):** Holds native archival ambiance at `0.85` during the opening `0.7s` cold open, then ducks to `0.26` under the narration so crowd noise and sneaker squeaks remain audible without masking voiceover intelligibility.
+- **Voiceover Delay, Gain & Centering (`adelay=600|600`, `volume=1.35`, `pan=stereo|c0=c0|c1=c0`):** Delays the mono TTS voiceover by `600 ms` to let the archival cold open breathe, centers it across stereo channels, and applies a `+2.6 dB` presence boost before mixing.
+- **`duration=first` & Infinite Hang Prevention:** `amix=inputs=2:duration=first:dropout_transition=2:normalize=0` matches the fixed-length video audio bed exactly with **zero `apad` filter** on the voiceover input, preventing infinite audio padding.
+- **Two-Pass Linear EBU R128 Mastering (`loudnorm`):** Pass 1 analyzes the mixed stream (`-vn -f null` via `os.devnull`) and parses the JSON loudness metrics from FFmpeg stderr (failing fast if JSON parsing fails rather than silently falling back to dynamic single-pass normalization). Pass 2 applies linear gain normalization (`linear=true`) to hit `-14.0 LUFS` integrated loudness, `-1.0 dBTP` true-peak ceiling, and `11 LU` loudness range (`LRA=11`), eliminating digital clipping and normalizing playback volume across YouTube Shorts, TikTok, and Reels.
+- **Explicit 48 kHz Resampling (`aresample=48000`):** Appended immediately after `loudnorm` before `-c:a aac -b:a 256k -ar 48000 -ac 2` because FFmpeg's `loudnorm` filter upsamples internally to `192 kHz` and can introduce A/V duration drift if left to implicit resampling.
 
 ### 4.2 Single-Channel Betacam SP Stereo Remapping
 
@@ -299,15 +311,17 @@ To independently verify video frame rate (`60000/1001`), progressive scan, resol
   "C:\Users\adam\AppData\Local\Temp\fox40_launch_wave1_build\ready_to_post\01_Master_Tape_Vault_Launch\MTV_01_1989_Michael_Jordan_Uncut_Practice_5994fps.mp4"
 ```
 
-### 7.4 Audio Loudness & Clipping Verification
+### 7.4 Audio Loudness & True-Peak Clipping Verification
 
-To verify that audio volume levels conform to broadcast standards without digital clipping:
+To verify that rendered masters conform to the EBU R128 loudness target (`-14.0 LUFS`, acceptable QA window `-15.5` to `-12.5 LUFS`) and peak safety ceilings (`max_volume_db <= -0.5 dBFS`, `true_peak_dbtp <= -1.0 dBTP`):
 
 ```powershell
-& "C:\ProgramData\chocolatey\bin\ffmpeg.exe" -hide_banner `
+& "C:\ProgramData\chocolatey\bin\ffmpeg.exe" -hide_banner -nostats `
   -i "C:\Users\adam\AppData\Local\Temp\fox40_launch_wave1_build\ready_to_post\01_Master_Tape_Vault_Launch\MTV_01_1989_Michael_Jordan_Uncut_Practice_5994fps.mp4" `
-  -af volumedetect -vn -sn -dn -f null NUL
+  -af "volumedetect,ebur128=peak=true" -vn -sn -dn -f null NUL
 ```
+
+In `tests/test_adversarial_empirical.py`, Suite 1 executes this analysis cross-platform using `os.devnull` with `check=True`, enforces `max_volume_db <= -0.5`, `true_peak_dbtp <= -1.0`, and `-15.5 <= integrated_lufs <= -12.5` (alongside `sync_delta_ms <= 35.0`), and records `is_clean_audio`, `true_peak_dbtp`, and `integrated_lufs` in `tests/test_results.json`.
 
 ---
 

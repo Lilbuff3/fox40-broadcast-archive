@@ -29,6 +29,37 @@ def run_ffprobe_json(file_path):
     res = subprocess.run(cmd, capture_output=True, text=True, check=True)
     return json.loads(res.stdout)
 
+def analyze_audio_loudness(file_path):
+    """Run volumedetect and ebur128=peak=true via FFmpeg and return sample/true-peak and LUFS metrics."""
+    cmd = [
+        FFMPEG_BIN, "-hide_banner", "-nostats",
+        "-i", str(file_path),
+        "-af", "volumedetect,ebur128=peak=true",
+        "-vn", "-sn", "-dn",
+        "-f", "null", os.devnull,
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    stderr = res.stderr
+
+    mean_vol_match = re.search(r"mean_volume:\s*([+-]?\d+(?:\.\d+)?)\s*dB", stderr)
+    max_vol_match = re.search(r"max_volume:\s*([+-]?\d+(?:\.\d+)?)\s*dB", stderr)
+    lufs_match = re.search(
+        r"Integrated loudness:\s*\r?\n\s*I:\s*([+-]?\d+(?:\.\d+)?)\s*LUFS",
+        stderr,
+    )
+    tp_match = re.search(
+        r"True peak:\s*\r?\n\s*Peak:\s*([+-]?\d+(?:\.\d+)?)\s*dBFS",
+        stderr,
+    )
+
+    return {
+        "mean_volume_db": float(mean_vol_match.group(1)) if mean_vol_match else None,
+        "max_volume_db": float(max_vol_match.group(1)) if max_vol_match else None,
+        "true_peak_dbtp": float(tp_match.group(1)) if tp_match else None,
+        "integrated_lufs": float(lufs_match.group(1)) if lufs_match else None,
+    }
+
+
 def test_video_masters():
     print("=" * 70)
     print("SUITE 1: Video Master Empirical Challenge")
@@ -86,19 +117,12 @@ def test_video_masters():
         
         sync_delta_ms = abs(v_duration - a_duration) * 1000.0
         
-        # Volumedetect
-        vol_cmd = [
-            FFMPEG_BIN, "-hide_banner",
-            "-i", str(v_path),
-            "-af", "volumedetect",
-            "-vn", "-sn", "-dn",
-            "-f", "null", "NUL"
-        ]
-        vol_res = subprocess.run(vol_cmd, capture_output=True, text=True)
-        mean_vol_match = re.search(r"mean_volume:\s*([-\d.]+)\s*dB", vol_res.stderr)
-        max_vol_match = re.search(r"max_volume:\s*([-\d.]+)\s*dB", vol_res.stderr)
-        mean_vol = float(mean_vol_match.group(1)) if mean_vol_match else None
-        max_vol = float(max_vol_match.group(1)) if max_vol_match else None
+        # Volumedetect + EBU R128 true-peak & integrated loudness analysis
+        audio_metrics = analyze_audio_loudness(v_path)
+        mean_vol = audio_metrics["mean_volume_db"]
+        max_vol = audio_metrics["max_volume_db"]
+        true_peak_dbtp = audio_metrics["true_peak_dbtp"]
+        integrated_lufs = audio_metrics["integrated_lufs"]
         
         # Assertions
         is_prog = (field_order == "progressive")
@@ -107,14 +131,25 @@ def test_video_masters():
         is_stereo = (a_channels == 2 and a_sample_rate == 48000)
         is_vertical = (width == 1080 and height == 1920)
         is_yuv420p = (pix_fmt == "yuv420p")
-        is_clean_audio = (max_vol is not None and max_vol <= 0.0 and mean_vol is not None and mean_vol > -30.0 and mean_vol < -15.0)
+        is_clean_audio = (
+            max_vol is not None
+            and max_vol <= -0.5
+            and true_peak_dbtp is not None
+            and true_peak_dbtp <= -1.0
+            and integrated_lufs is not None
+            and -15.5 <= integrated_lufs <= -12.5
+        )
         
         pass_vid = is_prog and is_5994 and is_sync and is_stereo and is_vertical and is_clean_audio and is_yuv420p
         if not pass_vid:
             all_passed = False
             
         status = "PASS" if pass_vid else "FAIL"
-        print(f"[{status}] {vid_id}: {width}x{height} {pix_fmt} | {r_fps} | field_order={field_order} | Audio {a_channels}ch {a_sample_rate}Hz | Sync delta: {sync_delta_ms:.2f}ms | Vol: mean={mean_vol}dB max={max_vol}dB")
+        print(
+            f"[{status}] {vid_id}: {width}x{height} {pix_fmt} | {r_fps} | field_order={field_order} | "
+            f"Audio {a_channels}ch {a_sample_rate}Hz | Sync delta: {sync_delta_ms:.2f}ms | "
+            f"Vol: mean={mean_vol}dB max={max_vol}dB TP={true_peak_dbtp}dBTP I={integrated_lufs}LUFS"
+        )
         
         results.append({
             "id": vid_id,
@@ -132,6 +167,9 @@ def test_video_masters():
             "sync_delta_ms": sync_delta_ms,
             "mean_volume_db": mean_vol,
             "max_volume_db": max_vol,
+            "true_peak_dbtp": true_peak_dbtp,
+            "integrated_lufs": integrated_lufs,
+            "is_clean_audio": is_clean_audio,
             "is_progressive": is_prog,
             "is_5994fps": is_5994,
             "is_sync_le_35ms": is_sync,
