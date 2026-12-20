@@ -10,10 +10,23 @@ import threading
 import time
 from PIL import Image, ImageDraw
 
+try:
+    from scripts import mezzanine_utils as mu
+except ImportError:
+    import mezzanine_utils as mu
+
 GDRIVE_BIN = shutil.which("gdrive") or "gdrive"
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 CATALOG_PATH = REPO_ROOT / "catalog" / "master_catalog.json"
-OUT_ROOT = pathlib.Path(r"C:\Users\adam\AppData\Local\Temp\fox40_blooper_fire_audit")
+MEZZANINE_MANIFEST_PATH = mu.MEZZANINE_MANIFEST_PATH
+OUT_ROOT = pathlib.Path(
+    os.environ.get(
+        "FOX40_AUDIT_OUT_ROOT",
+        r"C:\Users\adam\AppData\Local\Temp\fox40_blooper_fire_audit"
+        if os.name == "nt"
+        else "/tmp/fox40_blooper_fire_audit",
+    )
+)
 CONTACTS_DIR = OUT_ROOT / "contacts_75"
 TEMP_DL_DIR = OUT_ROOT / "temp_dl"
 RESULTS_JSON = OUT_ROOT / "vault_75_audit_results.json"
@@ -60,11 +73,17 @@ def inspect_one(idx, total, asset):
     work_dir = TEMP_DL_DIR / slug
     work_dir.mkdir(parents=True, exist_ok=True)
     video_path = work_dir / dname
+    using_mezzanine = False
 
     t0 = time.time()
     try:
-        dl_cmd = [GDRIVE_BIN, "readonly", "download", did, "--out", str(video_path)]
-        subprocess.run(dl_cmd, check=True, capture_output=True, text=True)
+        mezz_entry = mu.get_mezzanine_entry(did, manifest_path=MEZZANINE_MANIFEST_PATH)
+        if mezz_entry and mezz_entry.get("mezzanine_path") and pathlib.Path(mezz_entry["mezzanine_path"]).exists():
+            video_path = pathlib.Path(mezz_entry["mezzanine_path"])
+            using_mezzanine = True
+        else:
+            dl_cmd = [GDRIVE_BIN, "readonly", "download", did, "--out", str(video_path)]
+            subprocess.run(dl_cmd, check=True, capture_output=True, text=True)
 
         probe_cmd = [
             "ffprobe", "-v", "error",
@@ -88,7 +107,7 @@ def inspect_one(idx, total, asset):
             vol_cmd = [
                 "ffmpeg", "-y", "-ss", f"{ss_a:.1f}", "-t", "30",
                 "-i", str(video_path),
-                "-af", "volumedetect", "-f", "null", "NUL"
+                "-af", "volumedetect", "-f", "null", os.devnull
             ]
             vres = subprocess.run(vol_cmd, capture_output=True, text=True)
             for line in vres.stderr.splitlines():
@@ -98,6 +117,15 @@ def inspect_one(idx, total, asset):
                     max_db = line.split("max_volume:")[-1].strip()
 
         # Extract 12 frames (4x3 grid of 480x270 tiles = 1920x810 + 50px header = 1920x860)
+        contact_vf = mu.build_contact_sheet_vf(
+            480,
+            270,
+            field_order=v_s.get("field_order"),
+            width=v_s.get("width"),
+            height=v_s.get("height"),
+            sar=v_s.get("sample_aspect_ratio"),
+            is_mezzanine=using_mezzanine,
+        )
         num_frames = 12
         extracted = []
         for i in range(num_frames):
@@ -106,7 +134,7 @@ def inspect_one(idx, total, asset):
             ff_cmd = [
                 "ffmpeg", "-y", "-ss", f"{ts:.2f}",
                 "-i", str(video_path),
-                "-vf", "bwdif=mode=0:parity=-1:deint=0,scale=480:270:force_original_aspect_ratio=decrease,pad=480:270:(ow-iw)/2:(oh-ih)/2",
+                "-vf", contact_vf,
                 "-frames:v", "1", "-q:v", "3",
                 str(f_jpg)
             ]

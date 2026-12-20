@@ -6,17 +6,32 @@ from pathlib import Path
 
 import shutil
 
+try:
+    from scripts import mezzanine_utils as mu
+except ImportError:
+    import mezzanine_utils as mu
+
 GDRIVE_CMD = shutil.which("gdrive") or "gdrive"
 FFMPEG_CMD = shutil.which("ffmpeg") or r"C:\ProgramData\chocolatey\bin\ffmpeg.exe"
 FFPROBE_CMD = shutil.which("ffprobe") or r"C:\ProgramData\chocolatey\bin\ffprobe.exe"
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = REPO_ROOT / "catalog" / "launch_wave1_manifest.json"
-STAGING_DIR = Path(r"C:\Users\adam\AppData\Local\Temp\fox40_wave1_staging")
+MEZZANINE_MANIFEST_PATH = mu.MEZZANINE_MANIFEST_PATH
+STAGING_DIR = Path(
+    os.environ.get(
+        "FOX40_DIST_STAGING_DIR",
+        r"C:\Users\adam\AppData\Local\Temp\fox40_wave1_staging"
+        if os.name == "nt"
+        else "/tmp/fox40_wave1_staging",
+    )
+)
 RAW_DIR = STAGING_DIR / "raw"
+MEZZANINE_CACHE = STAGING_DIR / "mezzanine_cache"
 OUT_DIR = STAGING_DIR / "ready_mp4"
 DRIVE_DEST_FOLDER = "1n0tFUP97IYcJkpYrFCSkQDTO-9YrHq00"  # 08_Ready_For_YouTube_and_TikTok
 
 RAW_DIR.mkdir(parents=True, exist_ok=True)
+MEZZANINE_CACHE.mkdir(parents=True, exist_ok=True)
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Curated Wave 1 Reels covering NBA/Jordan, 2000s Kings, 49ers, 1980s/90s Retro TV, and True Crime
@@ -230,47 +245,55 @@ def resolve_compliant_title(job_slug, output_name):
     return clean[:51]
 
 
-def build_filter(mode, label=None):
+def build_filter(mode, label=None, display_aspect_ratio=None):
+    """
+    Builds framing filtergraphs for pre-normalized square-pixel 59.94 fps progressive
+    mezzanine inputs (zero deinterlacing, zero SAR correction).
+    """
+    dar = float(display_aspect_ratio) if display_aspect_ratio else (4.0 / 3.0)
     if mode == "16x9_master":
+        fg_w, fg_h = mu.compute_fitted_dimensions(dar, 1920, 1080)
         return (
-            "bwdif=mode=1:parity=-1:deint=0,"
             "split=2[bg][fg];"
             "[bg]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,boxblur=20:5,eq=brightness=-0.15[bgblur];"
-            "[fg]scale=1440:1080:flags=lanczos,setsar=1[fgscale];"
+            f"[fg]scale={fg_w}:{fg_h}:flags=lanczos[fgscale];"
             "[bgblur][fgscale]overlay=(W-w)/2:(H-h)/2,format=yuv420p"
         )
     elif mode == "16x9_screener":
+        fg_w, fg_h = mu.compute_fitted_dimensions(dar, 1920, 1080)
         safe_label = (label or "CALIFORNIA BROADCAST VAULT | ARCHIVAL SCREENER").replace(":", r"\:")
+        font_arialbd = mu.resolve_drawtext_font("arialbd.ttf")
         return (
-            "bwdif=mode=1:parity=-1:deint=0,"
             "split=2[bg][fg];"
             "[bg]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,boxblur=20:5,eq=brightness=-0.15[bgblur];"
-            "[fg]scale=1440:1080:flags=lanczos,setsar=1[fgscale];"
+            f"[fg]scale={fg_w}:{fg_h}:flags=lanczos[fgscale];"
             "[bgblur][fgscale]overlay=(W-w)/2:(H-h)/2,"
             "drawbox=x=0:y=ih-85:w=iw:h=65:color=black@0.65:t=fill,"
-            f"drawtext=fontfile='C\\:/Windows/Fonts/arialbd.ttf':text='{safe_label}':fontcolor=white@0.90:fontsize=26:x=(w-text_w)/2:y=h-65,"
+            f"drawtext=fontfile='{font_arialbd}':text='{safe_label}':fontcolor=white@0.90:fontsize=26:x=(w-text_w)/2:y=h-65,"
             "format=yuv420p"
         )
     elif mode == "9x16_vertical":
+        fg_w, fg_h = mu.compute_fitted_dimensions(dar, 1080, 810)
         return (
-            "bwdif=mode=1:parity=-1:deint=0,"
             "split=2[bg][fg];"
             "[bg]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,"
             "boxblur=10:2,scale=1080:1920,eq=brightness=-0.18[bgblur];"
-            "[fg]scale=1080:810:flags=lanczos,setsar=1[fgscale];"
+            f"[fg]scale={fg_w}:{fg_h}:flags=lanczos[fgscale];"
             "[bgblur][fgscale]overlay=(W-w)/2:(H-h)/2,format=yuv420p"
         )
     raise ValueError(f"Unknown mode: {mode}")
 
 
-def convert_clip(src_path, out_spec):
-    out_path = OUT_DIR / out_spec["name"]
+def convert_clip(src_path, out_spec, display_aspect_ratio=None, out_dir=None):
+    target_dir = Path(out_dir) if out_dir else OUT_DIR
+    target_dir.mkdir(parents=True, exist_ok=True)
+    out_path = target_dir / out_spec["name"]
     if out_path.exists() and out_path.stat().st_size > 100000:
         print(f"[+] Already converted: {out_path.name}")
         return out_path
 
-    vf = build_filter(out_spec["mode"], out_spec.get("label"))
-    title = resolve_compliant_title(src_path.stem, out_spec["name"])
+    vf = build_filter(out_spec["mode"], out_spec.get("label"), display_aspect_ratio=display_aspect_ratio)
+    title = resolve_compliant_title(Path(src_path).stem, out_spec["name"])
     cmd = [FFMPEG_CMD, "-y", "-hide_banner", "-loglevel", "error"]
     if out_spec.get("ss"):
         cmd.extend(["-ss", str(out_spec["ss"])])
@@ -282,6 +305,8 @@ def convert_clip(src_path, out_spec):
         "-vf", vf,
         "-af", "aresample=48000,pan=stereo|c0=c0|c1=c0",
         "-r", "60000/1001",
+        "-video_track_timescale", "60000",
+        "-field_order", "progressive",
         "-c:v", "libx264",
         "-preset", "veryfast",
         "-crf", "19",
@@ -330,24 +355,23 @@ def main():
 
     generated_files = []
     for job in WAVE1_JOBS:
-        raw_path = RAW_DIR / job["raw_name"]
-        if not download_from_drive(job["drive_id"], raw_path):
-            print(f"[!] Skipping job {job['slug']} due to download failure")
+        try:
+            mezz_path, mezz_entry = mu.resolve_mezzanine_input(
+                job["drive_id"],
+                manifest_path=MEZZANINE_MANIFEST_PATH,
+                cache_dir=MEZZANINE_CACHE,
+                gdrive_bin=GDRIVE_CMD,
+            )
+        except Exception as e:
+            print(f"[!] Skipping job {job['slug']}: {e}")
             continue
 
+        dar = mezz_entry.get("display_aspect_ratio_float")
         for out_spec in job["outputs"]:
-            mp4_path = convert_clip(raw_path, out_spec)
+            mp4_path = convert_clip(mezz_path, out_spec, display_aspect_ratio=dar)
             if mp4_path and verify_mp4(mp4_path):
                 upload_to_drive(mp4_path)
                 generated_files.append(mp4_path.name)
-
-        # Remove large raw file after converting its outputs to keep disk clean
-        try:
-            if raw_path.exists() and raw_path.stat().st_size > 200_000_000:
-                raw_path.unlink()
-                print(f"[*] Cleaned up temporary raw file {raw_path.name}")
-        except Exception as e:
-            print(f"[!] Warning cleaning up {raw_path.name}: {e}")
 
     print(f"\n=== COMPLETED WAVE 1 CONVERSION & UPLOAD ({len(generated_files)} files) ===")
     for fn in generated_files:

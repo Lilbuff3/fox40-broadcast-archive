@@ -11,12 +11,26 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 import edge_tts
 
+try:
+    from scripts import mezzanine_utils as mu
+except ImportError:
+    import mezzanine_utils as mu
+
 GDRIVE_BIN = shutil.which("gdrive") or "gdrive"
 FFMPEG_BIN = shutil.which("ffmpeg") or r"C:\ProgramData\chocolatey\bin\ffmpeg.exe"
 FFPROBE_BIN = shutil.which("ffprobe") or r"C:\ProgramData\chocolatey\bin\ffprobe.exe"
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
-WORK_ROOT = pathlib.Path(r"C:\Users\adam\AppData\Local\Temp\fox40_launch_wave1_build")
+MEZZANINE_MANIFEST_PATH = mu.MEZZANINE_MANIFEST_PATH
+WORK_ROOT = pathlib.Path(
+    os.environ.get(
+        "FOX40_WAVE1_WORK_ROOT",
+        r"C:\Users\adam\AppData\Local\Temp\fox40_launch_wave1_build"
+        if os.name == "nt"
+        else "/tmp/fox40_launch_wave1_build",
+    )
+)
 RAW_CACHE = WORK_ROOT / "raw_cache"
+MEZZANINE_CACHE = WORK_ROOT / "mezzanine_cache"
 INTER_DIR = WORK_ROOT / "intermediate"
 OUT_ROOT = WORK_ROOT / "ready_to_post"
 BRANDING_SRC_DIR = REPO_ROOT / "assets" / "branding"
@@ -24,7 +38,7 @@ DOCS_DIR = REPO_ROOT / "docs"
 THUMB_DT_DIR = REPO_ROOT / "assets" / "thumbnails" / "deadstock_tapes"
 THUMB_UCF_DIR = REPO_ROOT / "assets" / "thumbnails" / "unaired_case_files"
 
-for d in (RAW_CACHE, INTER_DIR, OUT_ROOT, DOCS_DIR, THUMB_DT_DIR, THUMB_UCF_DIR):
+for d in (RAW_CACHE, MEZZANINE_CACHE, INTER_DIR, OUT_ROOT, DOCS_DIR, THUMB_DT_DIR, THUMB_UCF_DIR):
     d.mkdir(parents=True, exist_ok=True)
 
 
@@ -618,26 +632,54 @@ def download_raw(drive_id, raw_name):
     return dest
 
 
-def extract_normalized_segment(raw_path, seg_spec, out_seg_path, audio_bed_path=None):
+def resolve_segment_mezzanine(seg_spec, manifest_path=MEZZANINE_MANIFEST_PATH):
     """
-    Normalizes any archival source (4:3 SD interlaced, 16:9 HD, or 2.7K silent drone)
-    into a uniform 1080x810 @ 59.94 fps progressive (bwdif) MP4 with 48kHz stereo audio.
+    Resolves the pre-normalized square-pixel 59.94 fps progressive mezzanine file
+    and its recorded metadata from catalog/mezzanine_manifest.json.
+    """
+    return mu.resolve_mezzanine_input(
+        seg_spec["drive_id"],
+        manifest_path=manifest_path,
+        cache_dir=MEZZANINE_CACHE,
+        gdrive_bin=GDRIVE_BIN,
+    )
+
+
+def build_segment_vf(seg_spec, display_aspect_ratio=None):
+    """
+    Builds the square-pixel framing filtergraph for a pre-normalized 59.94 fps
+    progressive mezzanine input into a 1080x810 segment (zero deinterlacing, zero SAR edits).
+    """
+    crop_pre = seg_spec.get("pre_deinterlaced_crop")
+    if crop_pre:
+        return f"{crop_pre},scale=1080:810:flags=lanczos,fps=60000/1001,format=yuv420p"
+
+    dar = float(display_aspect_ratio) if display_aspect_ratio else (4.0 / 3.0)
+    scaled_w, scaled_h = mu.compute_fitted_dimensions(dar, 1080, 810)
+    return (
+        f"scale={scaled_w}:{scaled_h}:flags=lanczos,"
+        "pad=1080:810:(ow-iw)/2:(oh-ih)/2:black,"
+        "fps=60000/1001,format=yuv420p"
+    )
+
+
+def extract_normalized_segment(
+    mezz_path,
+    seg_spec,
+    out_seg_path,
+    audio_bed_path=None,
+    display_aspect_ratio=None,
+):
+    """
+    Extracts a uniform 1080x810 @ 59.94 fps progressive MP4 segment with 48kHz stereo
+    audio directly from a pre-normalized square-pixel mezzanine master.
     """
     ss = seg_spec["ss"]
     t = seg_spec["t"]
-    crop_pre = seg_spec.get("pre_deinterlaced_crop")
     silent = seg_spec.get("silent_source", False)
+    vf = build_segment_vf(seg_spec, display_aspect_ratio=display_aspect_ratio)
 
-    if crop_pre:
-        vf = f"{crop_pre},scale=1080:810:flags=lanczos,setsar=1,fps=60000/1001,format=yuv420p"
-    else:
-        vf = (
-            "bwdif=mode=1:parity=-1:deint=0,"
-            "scale=1080:810:force_original_aspect_ratio=increase:flags=lanczos,"
-            "crop=1080:810,setsar=1,fps=60000/1001,format=yuv420p"
-        )
-
-    cmd = [FFMPEG_BIN, "-y", "-hide_banner", "-loglevel", "error", "-ss", str(ss), "-t", str(t), "-i", str(raw_path)]
+    cmd = [FFMPEG_BIN, "-y", "-hide_banner", "-loglevel", "error", "-ss", str(ss), "-t", str(t), "-i", str(mezz_path)]
     if silent and audio_bed_path and pathlib.Path(audio_bed_path).exists():
         cmd.extend(["-t", str(t), "-i", str(audio_bed_path)])
         cmd.extend([
@@ -661,11 +703,14 @@ def extract_normalized_segment(raw_path, seg_spec, out_seg_path, audio_bed_path=
 
     cmd.extend([
         "-r", "60000/1001",
+        "-video_track_timescale", "60000",
+        "-field_order", "progressive",
+        "-shortest",
         "-c:v", "libx264", "-preset", "Ultrafast", "-crf", "15",
         "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2",
         str(out_seg_path)
     ])
-    run_cmd(cmd, f"Extracting normalized segment {out_seg_path.name} (ss={ss}, t={t})")
+    run_cmd(cmd, f"Extracting mezzanine segment {out_seg_path.name} (ss={ss}, t={t})")
 
 
 def generate_vo_and_ass(vid_spec, vo_mp3_path, srt_path, ass_path):
@@ -762,8 +807,11 @@ def render_final_short(vid_spec, concat_mp4, vo_mp3, ass_path, out_mp4):
     sub = esc_drawtext(vid_spec["header_sub"])
     tc_str = esc_drawtext(vid_spec.get("thumb_tc", "TC 00:00:00:00"))
 
-    # Convert Windows path for FFmpeg subtitles filter: C:/Users/... with escaped colon
+    # Convert path for FFmpeg subtitles filter (Windows C:/Users/... with escaped colon)
     ass_ff_path = str(ass_path).replace("\\", "/").replace(":", "\\:")
+    font_arialbd = mu.resolve_drawtext_font("arialbd.ttf")
+    font_lucon = mu.resolve_drawtext_font("lucon.ttf")
+    font_consolab = mu.resolve_drawtext_font("consolab.ttf")
 
     vf = (
         "[0:v]split=2[bg][fg];"
@@ -774,14 +822,14 @@ def render_final_short(vid_spec, concat_mp4, vo_mp3, ass_path, out_mp4):
         f"drawbox=x=0:y=1230:w=1080:h=6:color=0x{accent}:t=fill,"
         "drawbox=x=40:y=140:w=1000:h=230:color=black@0.82:t=fill,"
         f"drawbox=x=40:y=140:w=12:h=230:color=0x{accent}:t=fill,"
-        f"drawtext=fontfile='C\\:/Windows/Fonts/arialbd.ttf':text='{badge}':fontcolor=0x{accent}:fontsize=28:x=76:y=165,"
-        f"drawtext=fontfile='C\\:/Windows/Fonts/arialbd.ttf':text='{title}':fontcolor=white:fontsize=46:x=76:y=212,"
-        f"drawtext=fontfile='C\\:/Windows/Fonts/arialbd.ttf':text='{sub}':fontcolor=0x{sub_hex}:fontsize=25:x=76:y=282,"
+        f"drawtext=fontfile='{font_arialbd}':text='{badge}':fontcolor=0x{accent}:fontsize=28:x=76:y=165,"
+        f"drawtext=fontfile='{font_arialbd}':text='{title}':fontcolor=white:fontsize=46:x=76:y=212,"
+        f"drawtext=fontfile='{font_arialbd}':text='{sub}':fontcolor=0x{sub_hex}:fontsize=25:x=76:y=282,"
         "drawbox=x=48:y=436:w=280:h=90:color=black@0.45:t=fill,"
-        "drawtext=fontfile='C\\:/Windows/Fonts/lucon.ttf':text='PLAY':fontcolor=white:fontsize=32:x=62:y=446:shadowcolor=black@0.9:shadowx=2:shadowy=2,"
-        f"drawtext=fontfile='C\\:/Windows/Fonts/lucon.ttf':text='{tc_str}':fontcolor=white:fontsize=32:x=62:y=486:shadowcolor=black@0.9:shadowx=2:shadowy=2,"
+        f"drawtext=fontfile='{font_lucon}':text='PLAY':fontcolor=white:fontsize=32:x=62:y=446:shadowcolor=black@0.9:shadowx=2:shadowy=2,"
+        f"drawtext=fontfile='{font_lucon}':text='{tc_str}':fontcolor=white:fontsize=32:x=62:y=486:shadowcolor=black@0.9:shadowx=2:shadowy=2,"
         "drawbox=x=40:y=1255:w=1000:h=52:color=black@0.70:t=fill,"
-        f"drawtext=fontfile='C\\:/Windows/Fonts/consolab.ttf':text='59.94 FPS OPTICAL DEINTERLACE  |  ORIGINAL BROADCAST MASTER':fontcolor=0x{accent}:fontsize=24:x=65:y=1270,"
+        f"drawtext=fontfile='{font_consolab}':text='59.94 FPS OPTICAL DEINTERLACE  |  ORIGINAL BROADCAST MASTER':fontcolor=0x{accent}:fontsize=24:x=65:y=1270,"
         f"ass='{ass_ff_path}',format=yuv420p[vout]"
     )
 
@@ -799,6 +847,8 @@ def render_final_short(vid_spec, concat_mp4, vo_mp3, ass_path, out_mp4):
         "-filter_complex", vf + ";" + af,
         "-map", "[vout]", "-map", "[aout]",
         "-r", "60000/1001",
+        "-video_track_timescale", "60000",
+        "-field_order", "progressive",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
         "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2",
         "-movflags", "+faststart",
@@ -1048,20 +1098,20 @@ def main():
             for p in (INTER_DIR / f"{vid_id}_vo.mp3", INTER_DIR / f"{vid_id}_vo.srt", INTER_DIR / f"{vid_id}_captions.ass", INTER_DIR / f"{vid_id}_concat_raw.mp4", INTER_DIR / f"{vid_id}_concat.txt"):
                 p.unlink(missing_ok=True)
 
-        # 1. Extract normalized segments
+        # 1. Extract segments from pre-normalized square-pixel 59.94 fps mezzanines
         seg_files = []
         for s_i, seg in enumerate(vid["segments"]):
             seg_out = INTER_DIR / f"{vid_id}_seg_{s_i:02d}.mp4"
             if not (seg_out.exists() and seg_out.stat().st_size > 100_000):
-                raw_path = download_raw(seg["drive_id"], seg["raw_name"])
+                mezz_path, mezz_entry = resolve_segment_mezzanine(seg)
                 audio_bed = seg_files[0] if (seg.get("silent_source") and seg_files) else None
-                extract_normalized_segment(raw_path, seg, seg_out, audio_bed_path=audio_bed)
-                if not seg.get("keep_raw", False):
-                    try:
-                        raw_path.unlink(missing_ok=True)
-                        print(f"  [-] Deleted raw cache {raw_path.name} to free disk space.", flush=True)
-                    except Exception:
-                        pass
+                extract_normalized_segment(
+                    mezz_path,
+                    seg,
+                    seg_out,
+                    audio_bed_path=audio_bed,
+                    display_aspect_ratio=mezz_entry.get("display_aspect_ratio_float"),
+                )
             seg_files.append(seg_out)
 
         # 2. Concatenate normalized segments

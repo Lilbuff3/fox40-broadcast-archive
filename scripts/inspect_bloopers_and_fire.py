@@ -6,8 +6,21 @@ import subprocess
 import sys
 from PIL import Image, ImageDraw
 
+try:
+    from scripts import mezzanine_utils as mu
+except ImportError:
+    import mezzanine_utils as mu
+
 GDRIVE_BIN = shutil.which("gdrive") or "gdrive"
-OUT_ROOT = pathlib.Path(r"C:\Users\adam\AppData\Local\Temp\fox40_blooper_fire_audit")
+MEZZANINE_MANIFEST_PATH = mu.MEZZANINE_MANIFEST_PATH
+OUT_ROOT = pathlib.Path(
+    os.environ.get(
+        "FOX40_AUDIT_OUT_ROOT",
+        r"C:\Users\adam\AppData\Local\Temp\fox40_blooper_fire_audit"
+        if os.name == "nt"
+        else "/tmp/fox40_blooper_fire_audit",
+    )
+)
 OUT_ROOT.mkdir(parents=True, exist_ok=True)
 
 TARGETS = [
@@ -24,7 +37,13 @@ def inspect_target(slug, file_id, expected_name):
     sub_dir.mkdir(parents=True, exist_ok=True)
     
     video_path = sub_dir / expected_name
-    if not (video_path.exists() and video_path.stat().st_size > 1_000_000):
+    using_mezzanine = False
+    mezz_entry = mu.get_mezzanine_entry(file_id, manifest_path=MEZZANINE_MANIFEST_PATH)
+    if mezz_entry and mezz_entry.get("mezzanine_path") and pathlib.Path(mezz_entry["mezzanine_path"]).exists():
+        video_path = pathlib.Path(mezz_entry["mezzanine_path"])
+        using_mezzanine = True
+        print(f"Using verified mezzanine: {video_path}", flush=True)
+    elif not (video_path.exists() and video_path.stat().st_size > 1_000_000):
         dl_cmd = [GDRIVE_BIN, "readonly", "download", file_id, "--out", str(video_path)]
         print(f"Downloading {expected_name}...", flush=True)
         subprocess.run(dl_cmd, check=True)
@@ -54,7 +73,7 @@ def inspect_target(slug, file_id, expected_name):
         print(f"Audio: {a_stream.get('codec_name')} {a_stream.get('channels')}ch @ {a_stream.get('sample_rate')}Hz", flush=True)
         vol_cmd = [
             "ffmpeg", "-y", "-ss", "10", "-t", "60", "-i", str(video_path),
-            "-af", "volumedetect", "-f", "null", "NUL"
+            "-af", "volumedetect", "-f", "null", os.devnull
         ]
         vres = subprocess.run(vol_cmd, capture_output=True, text=True)
         for line in vres.stderr.splitlines():
@@ -64,6 +83,15 @@ def inspect_target(slug, file_id, expected_name):
         print("Audio: NONE (Silent video)", flush=True)
         
     # Extract 12 evenly spaced frames
+    contact_vf = mu.build_contact_sheet_vf(
+        640,
+        360,
+        field_order=v_stream.get("field_order"),
+        width=v_stream.get("width"),
+        height=v_stream.get("height"),
+        sar=v_stream.get("sample_aspect_ratio"),
+        is_mezzanine=using_mezzanine,
+    )
     num_frames = 12
     extracted = []
     for i in range(num_frames):
@@ -72,7 +100,7 @@ def inspect_target(slug, file_id, expected_name):
         ff_cmd = [
             "ffmpeg", "-y", "-ss", f"{ts:.2f}",
             "-i", str(video_path),
-            "-vf", "bwdif=mode=0:parity=-1:deint=0,scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2",
+            "-vf", contact_vf,
             "-frames:v", "1", "-q:v", "2",
             str(out_jpg)
         ]
@@ -96,12 +124,13 @@ def inspect_target(slug, file_id, expected_name):
         grid.save(contact_path, quality=88)
         print(f"Saved contact sheet: {contact_path}", flush=True)
         
-    # Delete temporary large .mov to save disk space
-    try:
-        video_path.unlink()
-        print(f"Cleaned up temporary video: {video_path.name}", flush=True)
-    except Exception as e:
-        print(f"Warning cleaning {video_path}: {e}", flush=True)
+    # Delete temporary large raw .mov to save disk space (never delete mezzanines)
+    if not using_mezzanine:
+        try:
+            video_path.unlink()
+            print(f"Cleaned up temporary video: {video_path.name}", flush=True)
+        except Exception as e:
+            print(f"Warning cleaning {video_path}: {e}", flush=True)
 
 if __name__ == "__main__":
     for slug, fid, name in TARGETS:
