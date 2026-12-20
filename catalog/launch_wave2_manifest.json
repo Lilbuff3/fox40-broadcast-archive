@@ -1,0 +1,471 @@
+{
+  "schema_version": "2.0",
+  "wave": 2,
+  "channel": "Deadstock Tapes",
+  "generated_at": "2026-12-20T00:55:19.623523+00:00",
+  "status": "planned",
+  "franchise_counts": {
+    "B-Roll & Breds": 2,
+    "The Tunnel Tape": 3,
+    "The Raw Feed": 4
+  },
+  "cumulative_franchise_counts": {
+    "B-Roll & Breds": 4,
+    "The Tunnel Tape": 5,
+    "The Raw Feed": 5
+  },
+  "produced_catalog_ids": [
+    "FOX40-0002",
+    "FOX40-0011",
+    "FOX40-0024",
+    "FOX40-0025",
+    "FOX40-0026",
+    "FOX40-0027",
+    "FOX40-0028",
+    "FOX40-0042",
+    "FOX40-0669",
+    "FOX40-0701"
+  ],
+  "cumulative_produced_catalog_ids": [
+    "FOX40-0002",
+    "FOX40-0011",
+    "FOX40-0014",
+    "FOX40-0024",
+    "FOX40-0025",
+    "FOX40-0026",
+    "FOX40-0027",
+    "FOX40-0028",
+    "FOX40-0029",
+    "FOX40-0030",
+    "FOX40-0042",
+    "FOX40-0095",
+    "FOX40-0634",
+    "FOX40-0669",
+    "FOX40-0701"
+  ],
+  "deferred_tier1": {
+    "FOX40-0015": "Paired with FOX40-0011 (pre-rendered 60fps master 03A) in Wave 2; queued for Wave 3 Allen Iverson Part 2 to avoid redundant 76ers coverage."
+  },
+  "deliverables": [
+    {
+      "id": "MTV_06",
+      "title": "2004 Kings Powder Blue vs Pistons | B-Roll & Breds",
+      "channel": "Deadstock Tapes",
+      "franchise": "B-Roll & Breds",
+      "catalog_id": "FOX40-0701",
+      "catalog_ids": [
+        "FOX40-0701"
+      ],
+      "drive_source_id": "16GOdNLSbiB90Xm6qhBobqG7H8nWDbIn7",
+      "drive_source_ids": [
+        "16GOdNLSbiB90Xm6qhBobqG7H8nWDbIn7"
+      ],
+      "is_prerendered_master": true,
+      "prerendered_master_code": "02A",
+      "source_window": null,
+      "segments": [
+        {
+          "catalog_id": "FOX40-0701",
+          "drive_id": "16GOdNLSbiB90Xm6qhBobqG7H8nWDbIn7",
+          "raw_name": "02A_2004_Kings_Bibby_vs_Pistons_16x9_Master_60fps.mp4",
+          "ss": 0.0,
+          "t": 22.0,
+          "is_prerendered_master": true,
+          "pre_deinterlaced_crop": "crop=1440:1080:240:0"
+        },
+        {
+          "catalog_id": "FOX40-0701",
+          "drive_id": "16GOdNLSbiB90Xm6qhBobqG7H8nWDbIn7",
+          "raw_name": "02A_2004_Kings_Bibby_vs_Pistons_16x9_Master_60fps.mp4",
+          "ss": 22.0,
+          "t": 20.0,
+          "is_prerendered_master": true,
+          "pre_deinterlaced_crop": "crop=1440:1080:240:0"
+        }
+      ],
+      "mp4": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_06_2004_Kings_Powder_Blue_vs_Pistons_02A_5994fps.mp4",
+      "yt_thumb": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_06_YT_Thumb_1280x720.jpg",
+      "vert_cover": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_06_Vertical_Cover_1080x1920.jpg",
+      "drive_output_ids": {
+        "mp4": null,
+        "yt_thumb": null,
+        "vert_cover": null
+      },
+      "status": "planned"
+    },
+    {
+      "id": "MTV_07",
+      "title": "2005 Powder Blue Kings Warmups | B-Roll & Breds",
+      "channel": "Deadstock Tapes",
+      "franchise": "B-Roll & Breds",
+      "catalog_id": "FOX40-0028",
+      "catalog_ids": [
+        "FOX40-0028",
+        "FOX40-0002"
+      ],
+      "drive_source_id": "1lic3ys1BPfQl0T3ehsuiiaGi-5H2kQXv",
+      "drive_source_ids": [
+        "1lic3ys1BPfQl0T3ehsuiiaGi-5H2kQXv",
+        "1DSeAMfSTcDYFjHSND-XYyrUlS8FvUzvm"
+      ],
+      "is_prerendered_master": false,
+      "prerendered_master_code": null,
+      "source_window": null,
+      "segments": [
+        {
+          "catalog_id": "FOX40-0028",
+          "drive_id": "1lic3ys1BPfQl0T3ehsuiiaGi-5H2kQXv",
+          "raw_name": "FOR_KATIE__Untitled_04_8082290.mov",
+          "ss": 2.0,
+          "t": 20.0,
+          "is_prerendered_master": false,
+          "pre_deinterlaced_crop": null
+        },
+        {
+          "catalog_id": "FOX40-0002",
+          "drive_id": "1DSeAMfSTcDYFjHSND-XYyrUlS8FvUzvm",
+          "raw_name": "FOR_KATIE__Untitled_06_8082298.mov",
+          "ss": 4.0,
+          "t": 22.0,
+          "is_prerendered_master": false,
+          "pre_deinterlaced_crop": null
+        }
+      ],
+      "mp4": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_07_2005_Kings_Powder_Blue_Warmups_and_Pistons_Reel2_5994fps.mp4",
+      "yt_thumb": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_07_YT_Thumb_1280x720.jpg",
+      "vert_cover": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_07_Vertical_Cover_1080x1920.jpg",
+      "drive_output_ids": {
+        "mp4": null,
+        "yt_thumb": null,
+        "vert_cover": null
+      },
+      "status": "planned"
+    },
+    {
+      "id": "MTV_08",
+      "title": "Allen Iverson 76ers vs Kings | The Tunnel Tape",
+      "channel": "Deadstock Tapes",
+      "franchise": "The Tunnel Tape",
+      "catalog_id": "FOX40-0011",
+      "catalog_ids": [
+        "FOX40-0011"
+      ],
+      "drive_source_id": "1J09rulWONxIc817tHDlWzuwcNa9p7TJ-",
+      "drive_source_ids": [
+        "1J09rulWONxIc817tHDlWzuwcNa9p7TJ-"
+      ],
+      "is_prerendered_master": true,
+      "prerendered_master_code": "03A",
+      "source_window": null,
+      "segments": [
+        {
+          "catalog_id": "FOX40-0011",
+          "drive_id": "1J09rulWONxIc817tHDlWzuwcNa9p7TJ-",
+          "raw_name": "03A_2000s_Kings_vs_76ers_Iverson_16x9_Master_60fps.mp4",
+          "ss": 0.0,
+          "t": 24.0,
+          "is_prerendered_master": true,
+          "pre_deinterlaced_crop": "crop=1440:1080:240:0"
+        },
+        {
+          "catalog_id": "FOX40-0011",
+          "drive_id": "1J09rulWONxIc817tHDlWzuwcNa9p7TJ-",
+          "raw_name": "03A_2000s_Kings_vs_76ers_Iverson_16x9_Master_60fps.mp4",
+          "ss": 24.0,
+          "t": 20.0,
+          "is_prerendered_master": true,
+          "pre_deinterlaced_crop": "crop=1440:1080:240:0"
+        }
+      ],
+      "mp4": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_08_2000s_Allen_Iverson_76ers_vs_Kings_03A_5994fps.mp4",
+      "yt_thumb": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_08_YT_Thumb_1280x720.jpg",
+      "vert_cover": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_08_Vertical_Cover_1080x1920.jpg",
+      "drive_output_ids": {
+        "mp4": null,
+        "yt_thumb": null,
+        "vert_cover": null
+      },
+      "status": "planned"
+    },
+    {
+      "id": "MTV_09",
+      "title": "Kings Coaching Legends 2vuy | The Tunnel Tape",
+      "channel": "Deadstock Tapes",
+      "franchise": "The Tunnel Tape",
+      "catalog_id": "FOX40-0027",
+      "catalog_ids": [
+        "FOX40-0027"
+      ],
+      "drive_source_id": "1rLgfQk9VuVzN6qYHrAzs9tWhkKy9qW-p",
+      "drive_source_ids": [
+        "1rLgfQk9VuVzN6qYHrAzs9tWhkKy9qW-p"
+      ],
+      "is_prerendered_master": false,
+      "prerendered_master_code": null,
+      "source_window": null,
+      "segments": [
+        {
+          "catalog_id": "FOX40-0027",
+          "drive_id": "1rLgfQk9VuVzN6qYHrAzs9tWhkKy9qW-p",
+          "raw_name": "FOR_AMY_2__Untitled_04_6039352.mov",
+          "ss": 10.0,
+          "t": 16.0,
+          "is_prerendered_master": false,
+          "pre_deinterlaced_crop": null
+        },
+        {
+          "catalog_id": "FOX40-0027",
+          "drive_id": "1rLgfQk9VuVzN6qYHrAzs9tWhkKy9qW-p",
+          "raw_name": "FOR_AMY_2__Untitled_04_6039352.mov",
+          "ss": 48.0,
+          "t": 16.0,
+          "is_prerendered_master": false,
+          "pre_deinterlaced_crop": null
+        },
+        {
+          "catalog_id": "FOX40-0027",
+          "drive_id": "1rLgfQk9VuVzN6qYHrAzs9tWhkKy9qW-p",
+          "raw_name": "FOR_AMY_2__Untitled_04_6039352.mov",
+          "ss": 88.0,
+          "t": 14.0,
+          "is_prerendered_master": false,
+          "pre_deinterlaced_crop": null
+        }
+      ],
+      "mp4": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_09_Kings_Coaching_Legends_Motta_Tisdale_Peja_2vuy_5994fps.mp4",
+      "yt_thumb": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_09_YT_Thumb_1280x720.jpg",
+      "vert_cover": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_09_Vertical_Cover_1080x1920.jpg",
+      "drive_output_ids": {
+        "mp4": null,
+        "yt_thumb": null,
+        "vert_cover": null
+      },
+      "status": "planned"
+    },
+    {
+      "id": "MTV_10",
+      "title": "1980s 49ers Joe Montana Vault | The Tunnel Tape",
+      "channel": "Deadstock Tapes",
+      "franchise": "The Tunnel Tape",
+      "catalog_id": "FOX40-0042",
+      "catalog_ids": [
+        "FOX40-0042"
+      ],
+      "drive_source_id": "1fL53Zo6jiyz0UQhkCvIioE7HSEz0j0gE",
+      "drive_source_ids": [
+        "1fL53Zo6jiyz0UQhkCvIioE7HSEz0j0gE"
+      ],
+      "is_prerendered_master": false,
+      "prerendered_master_code": null,
+      "source_window": null,
+      "segments": [
+        {
+          "catalog_id": "FOX40-0042",
+          "drive_id": "1fL53Zo6jiyz0UQhkCvIioE7HSEz0j0gE",
+          "raw_name": "FOR_AMY_2__ANNIVERSARY6_6890405.mov",
+          "ss": 62.0,
+          "t": 22.0,
+          "is_prerendered_master": false,
+          "pre_deinterlaced_crop": null
+        },
+        {
+          "catalog_id": "FOX40-0042",
+          "drive_id": "1fL53Zo6jiyz0UQhkCvIioE7HSEz0j0gE",
+          "raw_name": "FOR_AMY_2__ANNIVERSARY6_6890405.mov",
+          "ss": 108.0,
+          "t": 20.0,
+          "is_prerendered_master": false,
+          "pre_deinterlaced_crop": null
+        }
+      ],
+      "mp4": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_10_1980s_49ers_Joe_Montana_Keena_Turner_Anniversary6_5994fps.mp4",
+      "yt_thumb": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_10_YT_Thumb_1280x720.jpg",
+      "vert_cover": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_10_Vertical_Cover_1080x1920.jpg",
+      "drive_output_ids": {
+        "mp4": null,
+        "yt_thumb": null,
+        "vert_cover": null
+      },
+      "status": "planned"
+    },
+    {
+      "id": "MTV_11",
+      "title": "1990s Steve Mariucci Uncut | The Raw Feed",
+      "channel": "Deadstock Tapes",
+      "franchise": "The Raw Feed",
+      "catalog_id": "FOX40-0669",
+      "catalog_ids": [
+        "FOX40-0669"
+      ],
+      "drive_source_id": "173vUmZCtQb2q_hf2arrR5eEXxDC96jUm",
+      "drive_source_ids": [
+        "173vUmZCtQb2q_hf2arrR5eEXxDC96jUm"
+      ],
+      "is_prerendered_master": true,
+      "prerendered_master_code": "04A",
+      "source_window": null,
+      "segments": [
+        {
+          "catalog_id": "FOX40-0669",
+          "drive_id": "173vUmZCtQb2q_hf2arrR5eEXxDC96jUm",
+          "raw_name": "04A_49ers_Steve_Mariucci_Press_Conf_16x9_Master_60fps.mp4",
+          "ss": 0.0,
+          "t": 22.0,
+          "is_prerendered_master": true,
+          "pre_deinterlaced_crop": "crop=1440:1080:240:0"
+        },
+        {
+          "catalog_id": "FOX40-0669",
+          "drive_id": "173vUmZCtQb2q_hf2arrR5eEXxDC96jUm",
+          "raw_name": "04A_49ers_Steve_Mariucci_Press_Conf_16x9_Master_60fps.mp4",
+          "ss": 22.0,
+          "t": 20.0,
+          "is_prerendered_master": true,
+          "pre_deinterlaced_crop": "crop=1440:1080:240:0"
+        }
+      ],
+      "mp4": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_11_1990s_49ers_Steve_Mariucci_Press_Conf_04A_5994fps.mp4",
+      "yt_thumb": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_11_YT_Thumb_1280x720.jpg",
+      "vert_cover": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_11_Vertical_Cover_1080x1920.jpg",
+      "drive_output_ids": {
+        "mp4": null,
+        "yt_thumb": null,
+        "vert_cover": null
+      },
+      "status": "planned"
+    },
+    {
+      "id": "MTV_12",
+      "title": "90s Sprewell vs Richmond Raw | The Raw Feed",
+      "channel": "Deadstock Tapes",
+      "franchise": "The Raw Feed",
+      "catalog_id": "FOX40-0026",
+      "catalog_ids": [
+        "FOX40-0026"
+      ],
+      "drive_source_id": "1oZA_GrAS169hvffUYnuQa5ccHLl3frwQ",
+      "drive_source_ids": [
+        "1oZA_GrAS169hvffUYnuQa5ccHLl3frwQ"
+      ],
+      "is_prerendered_master": false,
+      "prerendered_master_code": null,
+      "source_window": "18:28-21:06",
+      "segments": [
+        {
+          "catalog_id": "FOX40-0026",
+          "drive_id": "1oZA_GrAS169hvffUYnuQa5ccHLl3frwQ",
+          "raw_name": "FOR_KATIE__BLOOPER1_7290786.mov",
+          "ss": 1108.0,
+          "t": 22.0,
+          "is_prerendered_master": false,
+          "pre_deinterlaced_crop": null,
+          "source_range": "18:28-21:06"
+        },
+        {
+          "catalog_id": "FOX40-0026",
+          "drive_id": "1oZA_GrAS169hvffUYnuQa5ccHLl3frwQ",
+          "raw_name": "FOR_KATIE__BLOOPER1_7290786.mov",
+          "ss": 1152.0,
+          "t": 20.0,
+          "is_prerendered_master": false,
+          "pre_deinterlaced_crop": null,
+          "source_range": "18:28-21:06"
+        }
+      ],
+      "mp4": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_12_1990s_Sprewell_vs_Richmond_BLOOPER1_1828_2106_5994fps.mp4",
+      "yt_thumb": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_12_YT_Thumb_1280x720.jpg",
+      "vert_cover": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_12_Vertical_Cover_1080x1920.jpg",
+      "drive_output_ids": {
+        "mp4": null,
+        "yt_thumb": null,
+        "vert_cover": null
+      },
+      "status": "planned"
+    },
+    {
+      "id": "MTV_13",
+      "title": "80s FOX40 Anchor Outtakes Vol 1 | The Raw Feed",
+      "channel": "Deadstock Tapes",
+      "franchise": "The Raw Feed",
+      "catalog_id": "FOX40-0024",
+      "catalog_ids": [
+        "FOX40-0024",
+        "FOX40-0026"
+      ],
+      "drive_source_id": "1_lCA24WFToBkaM8OHIC9y_N8_Z1_bRrh",
+      "drive_source_ids": [
+        "1_lCA24WFToBkaM8OHIC9y_N8_Z1_bRrh",
+        "1oZA_GrAS169hvffUYnuQa5ccHLl3frwQ"
+      ],
+      "is_prerendered_master": false,
+      "prerendered_master_code": null,
+      "source_window": null,
+      "segments": [
+        {
+          "catalog_id": "FOX40-0026",
+          "drive_id": "1oZA_GrAS169hvffUYnuQa5ccHLl3frwQ",
+          "raw_name": "FOR_KATIE__BLOOPER1_7290786.mov",
+          "ss": 45.0,
+          "t": 18.0,
+          "is_prerendered_master": false,
+          "pre_deinterlaced_crop": null
+        },
+        {
+          "catalog_id": "FOX40-0024",
+          "drive_id": "1_lCA24WFToBkaM8OHIC9y_N8_Z1_bRrh",
+          "raw_name": "FOR_KATIE__BLOOPER2_7290791.mov",
+          "ss": 120.0,
+          "t": 20.0,
+          "is_prerendered_master": false,
+          "pre_deinterlaced_crop": null
+        }
+      ],
+      "mp4": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_13_80s_90s_FOX40_Anchor_Outtakes_Blooper1_2_5994fps.mp4",
+      "yt_thumb": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_13_YT_Thumb_1280x720.jpg",
+      "vert_cover": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_13_Vertical_Cover_1080x1920.jpg",
+      "drive_output_ids": {
+        "mp4": null,
+        "yt_thumb": null,
+        "vert_cover": null
+      },
+      "status": "planned"
+    },
+    {
+      "id": "MTV_14",
+      "title": "90s Newsroom Set Fails Vol 2 | The Raw Feed",
+      "channel": "Deadstock Tapes",
+      "franchise": "The Raw Feed",
+      "catalog_id": "FOX40-0025",
+      "catalog_ids": [
+        "FOX40-0025"
+      ],
+      "drive_source_id": "1g_nzRBU5rPKW4fxXAq5enn7AcJEcUHud",
+      "drive_source_ids": [
+        "1g_nzRBU5rPKW4fxXAq5enn7AcJEcUHud"
+      ],
+      "is_prerendered_master": false,
+      "prerendered_master_code": null,
+      "source_window": null,
+      "segments": [
+        {
+          "catalog_id": "FOX40-0025",
+          "drive_id": "1g_nzRBU5rPKW4fxXAq5enn7AcJEcUHud",
+          "raw_name": "FOR_KATIE__BLOOPER3_7290801.mov",
+          "ss": 90.0,
+          "t": 30.0,
+          "is_prerendered_master": false,
+          "pre_deinterlaced_crop": null
+        }
+      ],
+      "mp4": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_14_90s_Newsroom_Set_Fails_Blooper3_5994fps.mp4",
+      "yt_thumb": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_14_YT_Thumb_1280x720.jpg",
+      "vert_cover": "/tmp/fox40_launch_wave2_build/ready_to_post/01_Master_Tape_Vault_Launch/MTV_14_Vertical_Cover_1080x1920.jpg",
+      "drive_output_ids": {
+        "mp4": null,
+        "yt_thumb": null,
+        "vert_cover": null
+      },
+      "status": "planned"
+    }
+  ]
+}
