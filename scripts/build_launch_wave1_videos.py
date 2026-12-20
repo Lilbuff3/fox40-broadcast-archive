@@ -9,11 +9,15 @@ import sys
 import time
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-import edge_tts
+try:
+    import edge_tts
+except ImportError:
+    edge_tts = None
 
 GDRIVE_BIN = shutil.which("gdrive") or "gdrive"
 FFMPEG_BIN = shutil.which("ffmpeg") or r"C:\ProgramData\chocolatey\bin\ffmpeg.exe"
 FFPROBE_BIN = shutil.which("ffprobe") or r"C:\ProgramData\chocolatey\bin\ffprobe.exe"
+VO_ADELAY_SEC = 0.60
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 WORK_ROOT = pathlib.Path(r"C:\Users\adam\AppData\Local\Temp\fox40_launch_wave1_build")
 RAW_CACHE = WORK_ROOT / "raw_cache"
@@ -24,8 +28,10 @@ DOCS_DIR = REPO_ROOT / "docs"
 THUMB_DT_DIR = REPO_ROOT / "assets" / "thumbnails" / "deadstock_tapes"
 THUMB_UCF_DIR = REPO_ROOT / "assets" / "thumbnails" / "unaired_case_files"
 
-for d in (RAW_CACHE, INTER_DIR, OUT_ROOT, DOCS_DIR, THUMB_DT_DIR, THUMB_UCF_DIR):
-    d.mkdir(parents=True, exist_ok=True)
+
+def ensure_work_dirs():
+    for d in (RAW_CACHE, INTER_DIR, OUT_ROOT, DOCS_DIR, THUMB_DT_DIR, THUMB_UCF_DIR):
+        d.mkdir(parents=True, exist_ok=True)
 
 
 VIDEOS = [
@@ -621,7 +627,7 @@ def download_raw(drive_id, raw_name):
 def extract_normalized_segment(raw_path, seg_spec, out_seg_path, audio_bed_path=None):
     """
     Normalizes any archival source (4:3 SD interlaced, 16:9 HD, or 2.7K silent drone)
-    into a uniform 1080x810 @ 59.94 fps progressive (bwdif) MP4 with 48kHz stereo audio.
+    into a uniform 1080x810 @ 59.94 fps progressive (bwdif) MKV with lossless 48kHz stereo PCM audio.
     """
     ss = seg_spec["ss"]
     t = seg_spec["t"]
@@ -629,43 +635,83 @@ def extract_normalized_segment(raw_path, seg_spec, out_seg_path, audio_bed_path=
     silent = seg_spec.get("silent_source", False)
 
     if crop_pre:
-        vf = f"{crop_pre},scale=1080:810:flags=lanczos,setsar=1,fps=60000/1001,format=yuv420p"
+        vf = f"{crop_pre},scale=1080:810:flags=lanczos,setsar=1,fps=60000/1001,setpts=PTS-STARTPTS,format=yuv420p"
     else:
         vf = (
             "bwdif=mode=1:parity=-1:deint=0,"
             "scale=1080:810:force_original_aspect_ratio=increase:flags=lanczos,"
-            "crop=1080:810,setsar=1,fps=60000/1001,format=yuv420p"
+            "crop=1080:810,setsar=1,fps=60000/1001,setpts=PTS-STARTPTS,format=yuv420p"
         )
+
+    af = f"aresample=48000:async=1:first_pts=0,atrim=0:{t},asetpts=PTS-STARTPTS,pan=stereo|c0=c0|c1=c0"
 
     cmd = [FFMPEG_BIN, "-y", "-hide_banner", "-loglevel", "error", "-ss", str(ss), "-t", str(t), "-i", str(raw_path)]
     if silent and audio_bed_path and pathlib.Path(audio_bed_path).exists():
         cmd.extend(["-t", str(t), "-i", str(audio_bed_path)])
         cmd.extend([
             "-vf", vf,
-            "-af", "aresample=48000,pan=stereo|c0=c0|c1=c0",
+            "-af", af,
             "-map", "0:v:0", "-map", "1:a:0",
         ])
     elif silent:
         cmd.extend(["-f", "lavfi", "-t", str(t), "-i", "anoisesrc=d=" + str(t) + ":c=brown:r=48000:a=0.015"])
         cmd.extend([
             "-vf", vf,
-            "-af", "pan=stereo|c0=c0|c1=c0",
+            "-af", af,
             "-map", "0:v:0", "-map", "1:a:0",
         ])
     else:
         cmd.extend([
             "-vf", vf,
-            "-af", "aresample=48000,pan=stereo|c0=c0|c1=c0",
+            "-af", af,
             "-map", "0:v:0", "-map", "0:a:0",
         ])
 
     cmd.extend([
         "-r", "60000/1001",
         "-c:v", "libx264", "-preset", "Ultrafast", "-crf", "15",
-        "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2",
+        "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2",
         str(out_seg_path)
     ])
     run_cmd(cmd, f"Extracting normalized segment {out_seg_path.name} (ss={ss}, t={t})")
+
+
+def probe_duration_sec(media_path, stream_type=None):
+    """Probes media duration in seconds using FFPROBE_BIN (falls back to container format duration for MKV)."""
+    cmd = [
+        FFPROBE_BIN,
+        "-v", "error",
+        "-show_entries", "stream=duration:format=duration",
+        "-of", "json",
+    ]
+    if stream_type:
+        cmd.extend(["-select_streams", f"{stream_type}:0"])
+    cmd.append(str(media_path))
+    res = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    data = json.loads(res.stdout)
+    streams = data.get("streams") or []
+    if streams and streams[0].get("duration") not in (None, "N/A"):
+        return float(streams[0]["duration"])
+    fmt_dur = (data.get("format") or {}).get("duration")
+    if fmt_dur not in (None, "N/A"):
+        return float(fmt_dur)
+    raise ValueError(f"Could not determine duration for {media_path}")
+
+
+def validate_vo_duration(concat_video_path, vo_audio_path, adelay_sec=VO_ADELAY_SEC):
+    """
+    Validates that the delayed voiceover track fits within the concatenated video duration
+    so amix=duration=first cannot silently truncate narration.
+    """
+    video_dur = probe_duration_sec(concat_video_path, stream_type="v")
+    vo_dur = probe_duration_sec(vo_audio_path, stream_type="a")
+    delayed_vo_dur = vo_dur + adelay_sec
+    if delayed_vo_dur > video_dur:
+        raise ValueError(
+            f"Voiceover duration overflow: delayed VO ({vo_dur:.2f}s + {adelay_sec:.2f}s = {delayed_vo_dur:.2f}s) "
+            f"exceeds concatenated video duration ({video_dur:.2f}s) for {pathlib.Path(concat_video_path).name}"
+        )
+    return video_dur, vo_dur
 
 
 def generate_vo_and_ass(vid_spec, vo_mp3_path, srt_path, ass_path):
@@ -754,7 +800,17 @@ def esc_drawtext(s):
     return s.replace("\\", "\\\\").replace(":", "\\:").replace("'", "")
 
 
-def render_final_short(vid_spec, concat_mp4, vo_mp3, ass_path, out_mp4):
+def _resolve_ff_font(win_path, fallback_path):
+    if os.name == "nt" or pathlib.Path(win_path).exists():
+        return win_path.replace("\\", "/").replace(":", "\\:")
+    if fallback_path and pathlib.Path(fallback_path).exists():
+        return fallback_path.replace("\\", "/").replace(":", "\\:")
+    return win_path.replace("\\", "/").replace(":", "\\:")
+
+
+def render_final_short(vid_spec, concat_video, vo_mp3, ass_path, out_mp4):
+    validate_vo_duration(concat_video, vo_mp3)
+
     accent = vid_spec["accent_hex"]
     sub_hex = vid_spec["sub_hex"]
     badge = esc_drawtext(vid_spec["badge_text"])
@@ -764,6 +820,9 @@ def render_final_short(vid_spec, concat_mp4, vo_mp3, ass_path, out_mp4):
 
     # Convert Windows path for FFmpeg subtitles filter: C:/Users/... with escaped colon
     ass_ff_path = str(ass_path).replace("\\", "/").replace(":", "\\:")
+    font_arialbd = _resolve_ff_font(r"C:\Windows\Fonts\arialbd.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+    font_lucon = _resolve_ff_font(r"C:\Windows\Fonts\lucon.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf")
+    font_consolab = _resolve_ff_font(r"C:\Windows\Fonts\consolab.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf")
 
     vf = (
         "[0:v]split=2[bg][fg];"
@@ -774,14 +833,14 @@ def render_final_short(vid_spec, concat_mp4, vo_mp3, ass_path, out_mp4):
         f"drawbox=x=0:y=1230:w=1080:h=6:color=0x{accent}:t=fill,"
         "drawbox=x=40:y=140:w=1000:h=230:color=black@0.82:t=fill,"
         f"drawbox=x=40:y=140:w=12:h=230:color=0x{accent}:t=fill,"
-        f"drawtext=fontfile='C\\:/Windows/Fonts/arialbd.ttf':text='{badge}':fontcolor=0x{accent}:fontsize=28:x=76:y=165,"
-        f"drawtext=fontfile='C\\:/Windows/Fonts/arialbd.ttf':text='{title}':fontcolor=white:fontsize=46:x=76:y=212,"
-        f"drawtext=fontfile='C\\:/Windows/Fonts/arialbd.ttf':text='{sub}':fontcolor=0x{sub_hex}:fontsize=25:x=76:y=282,"
+        f"drawtext=fontfile='{font_arialbd}':text='{badge}':fontcolor=0x{accent}:fontsize=28:x=76:y=165,"
+        f"drawtext=fontfile='{font_arialbd}':text='{title}':fontcolor=white:fontsize=46:x=76:y=212,"
+        f"drawtext=fontfile='{font_arialbd}':text='{sub}':fontcolor=0x{sub_hex}:fontsize=25:x=76:y=282,"
         "drawbox=x=48:y=436:w=280:h=90:color=black@0.45:t=fill,"
-        "drawtext=fontfile='C\\:/Windows/Fonts/lucon.ttf':text='PLAY':fontcolor=white:fontsize=32:x=62:y=446:shadowcolor=black@0.9:shadowx=2:shadowy=2,"
-        f"drawtext=fontfile='C\\:/Windows/Fonts/lucon.ttf':text='{tc_str}':fontcolor=white:fontsize=32:x=62:y=486:shadowcolor=black@0.9:shadowx=2:shadowy=2,"
+        f"drawtext=fontfile='{font_lucon}':text='PLAY':fontcolor=white:fontsize=32:x=62:y=446:shadowcolor=black@0.9:shadowx=2:shadowy=2,"
+        f"drawtext=fontfile='{font_lucon}':text='{tc_str}':fontcolor=white:fontsize=32:x=62:y=486:shadowcolor=black@0.9:shadowx=2:shadowy=2,"
         "drawbox=x=40:y=1255:w=1000:h=52:color=black@0.70:t=fill,"
-        f"drawtext=fontfile='C\\:/Windows/Fonts/consolab.ttf':text='59.94 FPS OPTICAL DEINTERLACE  |  ORIGINAL BROADCAST MASTER':fontcolor=0x{accent}:fontsize=24:x=65:y=1270,"
+        f"drawtext=fontfile='{font_consolab}':text='59.94 FPS OPTICAL DEINTERLACE  |  ORIGINAL BROADCAST MASTER':fontcolor=0x{accent}:fontsize=24:x=65:y=1270,"
         f"ass='{ass_ff_path}',format=yuv420p[vout]"
     )
 
@@ -789,16 +848,17 @@ def render_final_short(vid_spec, concat_mp4, vo_mp3, ass_path, out_mp4):
         "[0:a]volume='if(lt(t,0.7),0.85,0.26)':eval=frame[a_orig];"
         "[1:a]aresample=48000,adelay=600|600,pan=stereo|c0=c0|c1=c0,volume=1.35[a_vo];"
         "[a_orig][a_vo]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,"
-        "alimiter=limit=0.95[aout]"
+        "aresample=async=1:first_pts=0,alimiter=limit=0.95[aout]"
     )
 
     cmd = [
         FFMPEG_BIN, "-y", "-hide_banner", "-loglevel", "error",
-        "-i", str(concat_mp4),
+        "-i", str(concat_video),
         "-i", str(vo_mp3),
         "-filter_complex", vf + ";" + af,
         "-map", "[vout]", "-map", "[aout]",
         "-r", "60000/1001",
+        "-shortest",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
         "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2",
         "-movflags", "+faststart",
@@ -975,6 +1035,7 @@ def main():
     parser.add_argument("--video", type=str, default=None, help="Process single video ID or comma-separated list (e.g. MTV_01 or MTV_01,MTV_02)")
     parser.add_argument("--channel", type=str, default=None, help="Filter by channel: 1, 2, 'deadstock', or 'casefiles'")
     args = parser.parse_args()
+    ensure_work_dirs()
 
     t_start = time.time()
     canonical_titles = load_manifest_titles()
@@ -1045,13 +1106,20 @@ def main():
             continue
 
         if args.force:
-            for p in (INTER_DIR / f"{vid_id}_vo.mp3", INTER_DIR / f"{vid_id}_vo.srt", INTER_DIR / f"{vid_id}_captions.ass", INTER_DIR / f"{vid_id}_concat_raw.mp4", INTER_DIR / f"{vid_id}_concat.txt"):
+            for p in (
+                INTER_DIR / f"{vid_id}_vo.mp3",
+                INTER_DIR / f"{vid_id}_vo.srt",
+                INTER_DIR / f"{vid_id}_captions.ass",
+                INTER_DIR / f"{vid_id}_concat_raw.mkv",
+                INTER_DIR / f"{vid_id}_concat_raw.mp4",
+                INTER_DIR / f"{vid_id}_concat.txt",
+            ):
                 p.unlink(missing_ok=True)
 
-        # 1. Extract normalized segments
+        # 1. Extract normalized segments (lossless PCM audio in MKV)
         seg_files = []
         for s_i, seg in enumerate(vid["segments"]):
-            seg_out = INTER_DIR / f"{vid_id}_seg_{s_i:02d}.mp4"
+            seg_out = INTER_DIR / f"{vid_id}_seg_{s_i:02d}.mkv"
             if not (seg_out.exists() and seg_out.stat().st_size > 100_000):
                 raw_path = download_raw(seg["drive_id"], seg["raw_name"])
                 audio_bed = seg_files[0] if (seg.get("silent_source") and seg_files) else None
@@ -1064,17 +1132,17 @@ def main():
                         pass
             seg_files.append(seg_out)
 
-        # 2. Concatenate normalized segments
+        # 2. Concatenate normalized MKV segments
         concat_list_txt = INTER_DIR / f"{vid_id}_concat.txt"
         concat_list_txt.write_text(
             "\n".join(f"file '{str(p).replace(chr(92), '/')}'" for p in seg_files),
             encoding="utf-8"
         )
-        concat_mp4 = INTER_DIR / f"{vid_id}_concat_raw.mp4"
+        concat_mkv = INTER_DIR / f"{vid_id}_concat_raw.mkv"
         cmd_concat = [
             FFMPEG_BIN, "-y", "-hide_banner", "-loglevel", "error",
             "-f", "concat", "-safe", "0", "-i", str(concat_list_txt),
-            "-c", "copy", str(concat_mp4)
+            "-c", "copy", str(concat_mkv)
         ]
         run_cmd(cmd_concat, f"Concatenating {len(seg_files)} segments for {vid_id}")
 
@@ -1084,8 +1152,12 @@ def main():
         vo_ass = INTER_DIR / f"{vid_id}_captions.ass"
         generate_vo_and_ass(vid, vo_mp3, vo_srt, vo_ass)
 
-        # 4. Render final 1080x1920 @ 59.94 fps Short
-        render_final_short(vid, concat_mp4, vo_mp3, vo_ass, out_mp4)
+        # 3b. Guard against delayed voiceover overflowing concatenated video duration
+        vid_dur, vo_dur = validate_vo_duration(concat_mkv, vo_mp3)
+        print(f"  [+] Duration check passed: VO ({vo_dur:.2f}s + {VO_ADELAY_SEC:.2f}s) <= video ({vid_dur:.2f}s)", flush=True)
+
+        # 4. Render final 1080x1920 @ 59.94 fps Short (single-pass AAC encode)
+        render_final_short(vid, concat_mkv, vo_mp3, vo_ass, out_mp4)
 
         # 5. Generate YouTube 1280x720 Thumbnail & 1080x1920 Vertical Cover
         generate_thumbnails(vid, out_mp4, yt_thumb, vert_cover)
