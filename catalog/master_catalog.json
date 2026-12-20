@@ -328,8 +328,8 @@
     "date": "2018-11-13",
     "pillar": "Historic Disasters",
     "tier": "Tier 1: Crown Jewels",
-    "format": "4K Drone",
-    "quality_badge": "4K Drone",
+    "format": "2.7K Drone",
+    "quality_badge": "2.7K Drone",
     "curated_vault": "Vault_03_Historic_Disasters_and_Environment",
     "rank": 7,
     "composite_score": 8.7,
@@ -349,8 +349,8 @@
     "date": "2018-11-13",
     "pillar": "Historic Disasters",
     "tier": "Tier 1: Crown Jewels",
-    "format": "4K Drone",
-    "quality_badge": "4K Drone",
+    "format": "2.7K Drone",
+    "quality_badge": "2.7K Drone",
     "curated_vault": "Vault_03_Historic_Disasters_and_Environment",
     "rank": 7,
     "composite_score": 8.7,
@@ -391,8 +391,8 @@
     "date": "2018-11-13",
     "pillar": "Historic Disasters",
     "tier": "Tier 1: Crown Jewels",
-    "format": "4K Drone",
-    "quality_badge": "4K Drone",
+    "format": "2.7K Drone",
+    "quality_badge": "2.7K Drone",
     "curated_vault": "Vault_03_Historic_Disasters_and_Environment",
     "rank": 7,
     "composite_score": 8.7,
@@ -412,8 +412,8 @@
     "date": "2018-11-13",
     "pillar": "Historic Disasters",
     "tier": "Tier 1: Crown Jewels",
-    "format": "4K Drone",
-    "quality_badge": "4K Drone",
+    "format": "2.7K Drone",
+    "quality_badge": "2.7K Drone",
     "curated_vault": "Vault_03_Historic_Disasters_and_Environment",
     "rank": 7,
     "composite_score": 8.7,
@@ -433,8 +433,8 @@
     "date": "2018-11-13",
     "pillar": "Historic Disasters",
     "tier": "Tier 1: Crown Jewels",
-    "format": "4K Drone",
-    "quality_badge": "4K Drone",
+    "format": "2.7K Drone",
+    "quality_badge": "2.7K Drone",
     "curated_vault": "Vault_03_Historic_Disasters_and_Environment",
     "rank": 7,
     "composite_score": 8.7,
@@ -685,8 +685,8 @@
     "date": "2019-09-29",
     "pillar": "Politics",
     "tier": "Tier 2: High Significance",
-    "format": "Apple ProRes 422",
-    "quality_badge": "Apple ProRes 422",
+    "format": "720p60 Broadcast",
+    "quality_badge": "720p60 Broadcast",
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": 14,
     "composite_score": 7.5,
@@ -706,8 +706,8 @@
     "date": "2019-09-29",
     "pillar": "Politics",
     "tier": "Tier 2: High Significance",
-    "format": "Audio 48kHz",
-    "quality_badge": "Audio 48kHz",
+    "format": "720p60 Broadcast",
+    "quality_badge": "720p60 Broadcast",
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": 14,
     "composite_score": 7.5,
@@ -1383,7 +1383,9 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": 6.6,
-    "description": "2.27 GB career retrospective master honoring FOX 40 political editor and senior news anchor Dennis Shanahan."
+    "description": "2.27 GB career retrospective master honoring FOX 40 political editor and senior news anchor Dennis Shanahan.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (111 bytes)"
   },
   {
     "id": "FOX40-0067",
@@ -9048,7 +9050,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: FOX 40 GENERIC LOOP BG. Captured from FOX40 LIBRARIES/PM NEWS.fcpbundle/MONDAY/Original Media/2019 FOX 40 GENERIC LOOP BG.mov."
+    "description": "Broadcast news segment or field feed: FOX 40 GENERIC LOOP BG. Captured from FOX40 LIBRARIES/PM NEWS.fcpbundle/MONDAY/Original Media/2019 FOX 40 GENERIC LOOP BG.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (63 bytes)"
   },
   {
     "id": "FOX40-0432",
@@ -14109,7 +14113,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: pm doug willa pack. Captured from GRAPHICS/IGTV TEMPLATE AND ASSETS/IGTV.fcpbundle/TEMPLATE/Original Media/6pm doug willa pack.mov."
+    "description": "Broadcast news segment or field feed: pm doug willa pack. Captured from GRAPHICS/IGTV TEMPLATE AND ASSETS/IGTV.fcpbundle/TEMPLATE/Original Media/6pm doug willa pack.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (81 bytes)"
   },
   {
     "id": "FOX40-0673",
@@ -14130,7 +14136,9 @@
     "curated_vault": "Vault_06_Scenic_Stock_and_B_Roll",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: Weather Chime. Captured from GRAPHICS/IGTV TEMPLATE AND ASSETS/IGTV.fcpbundle/TEMPLATE/Transcoded Media/High Quality Media/Weather Chime.mov."
+    "description": "Broadcast news segment or field feed: Weather Chime. Captured from GRAPHICS/IGTV TEMPLATE AND ASSETS/IGTV.fcpbundle/TEMPLATE/Transcoded Media/High Quality Media/Weather Chime.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (116 bytes)"
   },
   {
     "id": "FOX40-0674",
@@ -14151,7 +14159,9 @@
     "curated_vault": "Vault_06_Scenic_Stock_and_B_Roll",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: Weather Music. Captured from GRAPHICS/IGTV TEMPLATE AND ASSETS/IGTV.fcpbundle/TEMPLATE/Transcoded Media/High Quality Media/Weather Music.mov."
+    "description": "Broadcast news segment or field feed: Weather Music. Captured from GRAPHICS/IGTV TEMPLATE AND ASSETS/IGTV.fcpbundle/TEMPLATE/Transcoded Media/High Quality Media/Weather Music.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (116 bytes)"
   },
   {
     "id": "FOX40-0675",
@@ -14172,7 +14182,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: Transition. Captured from GRAPHICS/IGTV TEMPLATE AND ASSETS/IGTV.fcpbundle/TEMPLATE/Transcoded Media/High Quality Media/Transition.mov."
+    "description": "Broadcast news segment or field feed: Transition. Captured from GRAPHICS/IGTV TEMPLATE AND ASSETS/IGTV.fcpbundle/TEMPLATE/Transcoded Media/High Quality Media/Transition.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (113 bytes)"
   },
   {
     "id": "FOX40-0676",
@@ -14697,7 +14709,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: STOLEN BABY JESUS STATUE RETURNED AFTER 90 YEARS VO SOTS 5LG62IAA. Captured from FOX40 LIBRARIES/PM NEWS.fcpbundle/TUESDAY/Original Media/STOLEN_BABY_JESUS_STATUE_RETURNED_AFTER_90_YEARS__VO_SOTS___5LG62IAA.mov."
+    "description": "Broadcast news segment or field feed: STOLEN BABY JESUS STATUE RETURNED AFTER 90 YEARS VO SOTS 5LG62IAA. Captured from FOX40 LIBRARIES/PM NEWS.fcpbundle/TUESDAY/Original Media/STOLEN_BABY_JESUS_STATUE_RETURNED_AFTER_90_YEARS__VO_SOTS___5LG62IAA.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (134 bytes)"
   },
   {
     "id": "FOX40-0701",
@@ -14760,7 +14774,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: NEW LAW REQUIRES DOCTORS TO PRESCRIBE OVERDOSE DRUG. Captured from FOX40 LIBRARIES/PM NEWS.fcpbundle/MONDAY/Original Media/NEW LAW REQUIRES DOCTORS TO PRESCRIBE OVERDOSE DRUG.mp4."
+    "description": "Broadcast news segment or field feed: NEW LAW REQUIRES DOCTORS TO PRESCRIBE OVERDOSE DRUG. Captured from FOX40 LIBRARIES/PM NEWS.fcpbundle/MONDAY/Original Media/NEW LAW REQUIRES DOCTORS TO PRESCRIBE OVERDOSE DRUG.mp4.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (79 bytes)"
   },
   {
     "id": "FOX40-0704",
@@ -14970,7 +14986,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: MAN SURVIVES NEW ZEALAND SEA USING JEANS AS HIS FLOTATION DEVICE FILE ABRXXQD. Captured from GRAPHICS/IGTV TEMPLATE AND ASSETS/Final Cut Original Media/2019-03-12/MAN_SURVIVES_NEW_ZEALAND_SEA_USING_JEANS_AS_HIS_FLOTATION_DEVICE__FILE___ABRXXQD.mov."
+    "description": "Broadcast news segment or field feed: MAN SURVIVES NEW ZEALAND SEA USING JEANS AS HIS FLOTATION DEVICE FILE ABRXXQD. Captured from GRAPHICS/IGTV TEMPLATE AND ASSETS/Final Cut Original Media/2019-03-12/MAN_SURVIVES_NEW_ZEALAND_SEA_USING_JEANS_AS_HIS_FLOTATION_DEVICE__FILE___ABRXXQD.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (177 bytes)"
   },
   {
     "id": "FOX40-0714",
@@ -14991,7 +15009,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: MAN SURVIVES NEW ZEALAND SEA USING JEANS AS HIS FLOTATION DEVICE FILE ABRXXQD. Captured from GRAPHICS/IGTV TEMPLATE AND ASSETS/IGTV.fcpbundle/TEMPLATE/Original Media/MAN_SURVIVES_NEW_ZEALAND_SEA_USING_JEANS_AS_HIS_FLOTATION_DEVICE__FILE___ABRXXQD.mov."
+    "description": "Broadcast news segment or field feed: MAN SURVIVES NEW ZEALAND SEA USING JEANS AS HIS FLOTATION DEVICE FILE ABRXXQD. Captured from GRAPHICS/IGTV TEMPLATE AND ASSETS/IGTV.fcpbundle/TEMPLATE/Original Media/MAN_SURVIVES_NEW_ZEALAND_SEA_USING_JEANS_AS_HIS_FLOTATION_DEVICE__FILE___ABRXXQD.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (177 bytes)"
   },
   {
     "id": "FOX40-0715",
@@ -15012,7 +15032,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: RAIN BRINGS COLORFUL SUPER BLOOM TO CALIFORNIA DESERT VO SOTS NDUDZSD. Captured from FOX40 LIBRARIES/PM NEWS.fcpbundle/FRIDAY/Original Media/RAIN_BRINGS_COLORFUL__SUPER_BLOOM__TO_CALIFORNIA_DESERT__VO___SOTS___NDUDZSD.mov."
+    "description": "Broadcast news segment or field feed: RAIN BRINGS COLORFUL SUPER BLOOM TO CALIFORNIA DESERT VO SOTS NDUDZSD. Captured from FOX40 LIBRARIES/PM NEWS.fcpbundle/FRIDAY/Original Media/RAIN_BRINGS_COLORFUL__SUPER_BLOOM__TO_CALIFORNIA_DESERT__VO___SOTS___NDUDZSD.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (173 bytes)"
   },
   {
     "id": "FOX40-0716",
@@ -16503,7 +16525,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: FOX 40 GENERIC LOOP BG. Captured from 2019 FOX 40 GENERIC LOOP BG.mov."
+    "description": "Broadcast news segment or field feed: FOX 40 GENERIC LOOP BG. Captured from 2019 FOX 40 GENERIC LOOP BG.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (123 bytes)"
   },
   {
     "id": "FOX40-0787",
@@ -17112,7 +17136,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: d7ef9ca. Captured from NEWS MEDIA/PM NEWS/PM TOPICALS/FCPX TOPICAL TEMPLATE 2/PM TOPICALS.fcpbundle/TEMPLATE/Original Media/00-5d7ef9ca.mov."
+    "description": "Broadcast news segment or field feed: d7ef9ca. Captured from NEWS MEDIA/PM NEWS/PM TOPICALS/FCPX TOPICAL TEMPLATE 2/PM TOPICALS.fcpbundle/TEMPLATE/Original Media/00-5d7ef9ca.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (107 bytes)"
   },
   {
     "id": "FOX40-0816",
@@ -17133,7 +17159,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: WOMAN SWALLOWS WEDDING RING PKG. Captured from NEWS MEDIA/PM NEWS/PM TOPICALS/FCPX TOPICAL TEMPLATE 2/PM TOPICALS.fcpbundle/TEMPLATE/Original Media/WOMAN SWALLOWS WEDDING RING PKG.mov."
+    "description": "Broadcast news segment or field feed: WOMAN SWALLOWS WEDDING RING PKG. Captured from NEWS MEDIA/PM NEWS/PM TOPICALS/FCPX TOPICAL TEMPLATE 2/PM TOPICALS.fcpbundle/TEMPLATE/Original Media/WOMAN SWALLOWS WEDDING RING PKG.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (127 bytes)"
   },
   {
     "id": "FOX40-0817",
@@ -17217,7 +17245,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: d803ed20. Captured from NEWS MEDIA/PM NEWS/PM TOPICALS/FCPX TOPICAL TEMPLATE 2/PM TOPICALS.fcpbundle/TEMPLATE/Original Media/00-5d803ed20.mov."
+    "description": "Broadcast news segment or field feed: d803ed20. Captured from NEWS MEDIA/PM NEWS/PM TOPICALS/FCPX TOPICAL TEMPLATE 2/PM TOPICALS.fcpbundle/TEMPLATE/Original Media/00-5d803ed20.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (108 bytes)"
   },
   {
     "id": "FOX40-0821",
@@ -17238,7 +17268,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: d803ed2. Captured from NEWS MEDIA/PM NEWS/PM TOPICALS/FCPX TOPICAL TEMPLATE 2/PM TOPICALS.fcpbundle/TEMPLATE/Original Media/00-5d803ed2.mov."
+    "description": "Broadcast news segment or field feed: d803ed2. Captured from NEWS MEDIA/PM NEWS/PM TOPICALS/FCPX TOPICAL TEMPLATE 2/PM TOPICALS.fcpbundle/TEMPLATE/Original Media/00-5d803ed2.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (107 bytes)"
   },
   {
     "id": "FOX40-0822",
@@ -21165,7 +21197,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: KRON Myshake Warning System Release PKG. Captured from FOX40 LIBRARIES/PM NEWS.fcpbundle/THURSDAY/Original Media/KRON_Myshake_Warning_System_Release_PKG.mp4."
+    "description": "Broadcast news segment or field feed: KRON Myshake Warning System Release PKG. Captured from FOX40 LIBRARIES/PM NEWS.fcpbundle/THURSDAY/Original Media/KRON_Myshake_Warning_System_Release_PKG.mp4.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (71 bytes)"
   },
   {
     "id": "FOX40-1009",
@@ -21643,8 +21677,8 @@
     "date": "2019-10-19 22:00",
     "pillar": "Bloopers & Retro",
     "tier": "Tier 3: Daily / Stock",
-    "format": "1080i Broadcast",
-    "quality_badge": "1080i Broadcast",
+    "format": "720p60 Broadcast",
+    "quality_badge": "720p60 Broadcast",
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": null,
@@ -21664,8 +21698,8 @@
     "date": "2019-10-19 22:00",
     "pillar": "Bloopers & Retro",
     "tier": "Tier 3: Daily / Stock",
-    "format": "1080i Broadcast",
-    "quality_badge": "1080i Broadcast",
+    "format": "720p60 Broadcast",
+    "quality_badge": "720p60 Broadcast",
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": null,
@@ -21685,8 +21719,8 @@
     "date": "2019-10-19 22:00",
     "pillar": "Bloopers & Retro",
     "tier": "Tier 3: Daily / Stock",
-    "format": "1080i Broadcast",
-    "quality_badge": "1080i Broadcast",
+    "format": "720p60 Broadcast",
+    "quality_badge": "720p60 Broadcast",
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": null,
@@ -21706,8 +21740,8 @@
     "date": "2019-10-19 22:00",
     "pillar": "Bloopers & Retro",
     "tier": "Tier 3: Daily / Stock",
-    "format": "1080i Broadcast",
-    "quality_badge": "1080i Broadcast",
+    "format": "720p60 Broadcast",
+    "quality_badge": "720p60 Broadcast",
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": null,
@@ -21727,8 +21761,8 @@
     "date": "2019-10-19 22:00",
     "pillar": "Bloopers & Retro",
     "tier": "Tier 3: Daily / Stock",
-    "format": "1080i Broadcast",
-    "quality_badge": "1080i Broadcast",
+    "format": "720p60 Broadcast",
+    "quality_badge": "720p60 Broadcast",
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": null,
@@ -21748,8 +21782,8 @@
     "date": "2019-10-19 22:00",
     "pillar": "Bloopers & Retro",
     "tier": "Tier 3: Daily / Stock",
-    "format": "1080i Broadcast",
-    "quality_badge": "1080i Broadcast",
+    "format": "720p60 Broadcast",
+    "quality_badge": "720p60 Broadcast",
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": null,
@@ -21769,8 +21803,8 @@
     "date": "2019-10-19 22:00",
     "pillar": "Bloopers & Retro",
     "tier": "Tier 3: Daily / Stock",
-    "format": "1080i Broadcast",
-    "quality_badge": "1080i Broadcast",
+    "format": "720p60 Broadcast",
+    "quality_badge": "720p60 Broadcast",
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": null,
@@ -21790,8 +21824,8 @@
     "date": "2019-10-19 22:00",
     "pillar": "Bloopers & Retro",
     "tier": "Tier 3: Daily / Stock",
-    "format": "1080i Broadcast",
-    "quality_badge": "1080i Broadcast",
+    "format": "720p60 Broadcast",
+    "quality_badge": "720p60 Broadcast",
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": null,
@@ -21811,8 +21845,8 @@
     "date": "2019-10-19 22:00",
     "pillar": "Bloopers & Retro",
     "tier": "Tier 3: Daily / Stock",
-    "format": "1080i Broadcast",
-    "quality_badge": "1080i Broadcast",
+    "format": "720p60 Broadcast",
+    "quality_badge": "720p60 Broadcast",
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": null,
@@ -21832,8 +21866,8 @@
     "date": "2019-10-19 22:00",
     "pillar": "Bloopers & Retro",
     "tier": "Tier 3: Daily / Stock",
-    "format": "1080i Broadcast",
-    "quality_badge": "1080i Broadcast",
+    "format": "720p60 Broadcast",
+    "quality_badge": "720p60 Broadcast",
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": null,
@@ -21853,8 +21887,8 @@
     "date": "2019-10-19 22:00",
     "pillar": "Bloopers & Retro",
     "tier": "Tier 3: Daily / Stock",
-    "format": "1080i Broadcast",
-    "quality_badge": "1080i Broadcast",
+    "format": "720p60 Broadcast",
+    "quality_badge": "720p60 Broadcast",
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": null,
@@ -21874,8 +21908,8 @@
     "date": "2019-10-19 22:00",
     "pillar": "Bloopers & Retro",
     "tier": "Tier 3: Daily / Stock",
-    "format": "1080i Broadcast",
-    "quality_badge": "1080i Broadcast",
+    "format": "720p60 Broadcast",
+    "quality_badge": "720p60 Broadcast",
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": null,
@@ -21895,8 +21929,8 @@
     "date": "2019-10-19 22:00",
     "pillar": "Bloopers & Retro",
     "tier": "Tier 3: Daily / Stock",
-    "format": "1080i Broadcast",
-    "quality_badge": "1080i Broadcast",
+    "format": "720p60 Broadcast",
+    "quality_badge": "720p60 Broadcast",
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": null,
@@ -21916,8 +21950,8 @@
     "date": "2019-10-19 22:00",
     "pillar": "Bloopers & Retro",
     "tier": "Tier 3: Daily / Stock",
-    "format": "1080i Broadcast",
-    "quality_badge": "1080i Broadcast",
+    "format": "720p60 Broadcast",
+    "quality_badge": "720p60 Broadcast",
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": null,
@@ -21937,8 +21971,8 @@
     "date": "2019-10-19 22:00",
     "pillar": "Bloopers & Retro",
     "tier": "Tier 3: Daily / Stock",
-    "format": "1080i Broadcast",
-    "quality_badge": "1080i Broadcast",
+    "format": "720p60 Broadcast",
+    "quality_badge": "720p60 Broadcast",
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": null,
@@ -27990,7 +28024,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: SOUTH CAROLINA PRIMARY COUNTDOWN UPDATE 2 26 ELLISON BARBER PKG CUSTOM TAG EDPBTBD. Captured from FOX40 LIBRARIES/PM NEWS.fcpbundle/WEDNESDAY/Original Media/SOUTH_CAROLINA_PRIMARY_COUNTDOWN_UPDATE_2_26__ELLISON_BARBER_PKG___CUSTOM_TAG___EDPBTBD.mov."
+    "description": "Broadcast news segment or field feed: SOUTH CAROLINA PRIMARY COUNTDOWN UPDATE 2 26 ELLISON BARBER PKG CUSTOM TAG EDPBTBD. Captured from FOX40 LIBRARIES/PM NEWS.fcpbundle/WEDNESDAY/Original Media/SOUTH_CAROLINA_PRIMARY_COUNTDOWN_UPDATE_2_26__ELLISON_BARBER_PKG___CUSTOM_TAG___EDPBTBD.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (150 bytes)"
   },
   {
     "id": "FOX40-1334",
@@ -28032,7 +28068,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: BHDN BU-20SU COVID  TACO BELL GIVING OUT FREE TACOS ON TUESDAY CNNA-ST1-1000000005b796f0 120 0. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/MONDAY/Original Media/BHDN_BU-20SU_COVID_ TACO BELL GIVING OUT FREE TACOS ON TUESDAY_CNNA-ST1-1000000005b796f0_120_0.mov."
+    "description": "Broadcast news segment or field feed: BHDN BU-20SU COVID  TACO BELL GIVING OUT FREE TACOS ON TUESDAY CNNA-ST1-1000000005b796f0 120 0. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/MONDAY/Original Media/BHDN_BU-20SU_COVID_ TACO BELL GIVING OUT FREE TACOS ON TUESDAY_CNNA-ST1-1000000005b796f0_120_0.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (190 bytes)"
   },
   {
     "id": "FOX40-1336",
@@ -28095,7 +28133,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: BHDN BU-74SU FILE- COVID  GIRL SCOUTS LAUNCH ONLINE COOKIE SA CNNA-ST1-1000000005b7ed6e 120 0. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/MONDAY/Original Media/BHDN_BU-74SU_FILE- COVID_ GIRL SCOUTS LAUNCH ONLINE COOKIE SA_CNNA-ST1-1000000005b7ed6e_120_0.mov."
+    "description": "Broadcast news segment or field feed: BHDN BU-74SU FILE- COVID  GIRL SCOUTS LAUNCH ONLINE COOKIE SA CNNA-ST1-1000000005b7ed6e 120 0. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/MONDAY/Original Media/BHDN_BU-74SU_FILE- COVID_ GIRL SCOUTS LAUNCH ONLINE COOKIE SA_CNNA-ST1-1000000005b7ed6e_120_0.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (189 bytes)"
   },
   {
     "id": "FOX40-1339",
@@ -28179,7 +28219,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: JESSICA MENTAL HEALTH RESOURCES PKG. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/MONDAY/Original Media/JESSICA MENTAL HEALTH RESOURCES PKG.mov."
+    "description": "Broadcast news segment or field feed: JESSICA MENTAL HEALTH RESOURCES PKG. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/MONDAY/Original Media/JESSICA MENTAL HEALTH RESOURCES PKG.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (131 bytes)"
   },
   {
     "id": "FOX40-1343",
@@ -28452,7 +28494,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: AMERICAN AIRLINES TO APPLY FOR 12B IN GOVERNMENT AID FILE 1H05OJOA. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/TUESDAY/Original Media/AMERICAN_AIRLINES_TO_APPLY_FOR_12B_IN_GOVERNMENT_AID__FILE___1H05OJOA.mov."
+    "description": "Broadcast news segment or field feed: AMERICAN AIRLINES TO APPLY FOR 12B IN GOVERNMENT AID FILE 1H05OJOA. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/TUESDAY/Original Media/AMERICAN_AIRLINES_TO_APPLY_FOR_12B_IN_GOVERNMENT_AID__FILE___1H05OJOA.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (165 bytes)"
   },
   {
     "id": "FOX40-1356",
@@ -28473,7 +28517,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: TOYOTA HALTS PRODUCTION IN EUROPE FILE 1H04YCQA. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/TUESDAY/Original Media/TOYOTA_HALTS_PRODUCTION_IN_EUROPE__FILE___1H04YCQA.mov."
+    "description": "Broadcast news segment or field feed: TOYOTA HALTS PRODUCTION IN EUROPE FILE 1H04YCQA. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/TUESDAY/Original Media/TOYOTA_HALTS_PRODUCTION_IN_EUROPE__FILE___1H04YCQA.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (146 bytes)"
   },
   {
     "id": "FOX40-1357",
@@ -28494,7 +28540,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: BFORD TO MAKE VENTILATORS VO. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/TUESDAY/Original Media/BFORD TO MAKE VENTILATORS VO.mov."
+    "description": "Broadcast news segment or field feed: BFORD TO MAKE VENTILATORS VO. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/TUESDAY/Original Media/BFORD TO MAKE VENTILATORS VO.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (124 bytes)"
   },
   {
     "id": "FOX40-1358",
@@ -28536,7 +28584,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: FOX 40 GENERIC LOOP BG. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/TUESDAY/Original Media/2019 FOX 40 GENERIC LOOP BG.mov."
+    "description": "Broadcast news segment or field feed: FOX 40 GENERIC LOOP BG. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/TUESDAY/Original Media/2019 FOX 40 GENERIC LOOP BG.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (123 bytes)"
   },
   {
     "id": "FOX40-1360",
@@ -28641,7 +28691,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: PM SF COMPUTERS PKG. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/WEDNESDAY/Original Media/7PM SF COMPUTERS PKG.mov."
+    "description": "Broadcast news segment or field feed: PM SF COMPUTERS PKG. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/WEDNESDAY/Original Media/7PM SF COMPUTERS PKG.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (116 bytes)"
   },
   {
     "id": "FOX40-1365",
@@ -28809,7 +28861,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: PM FEDS UNCOVER CROSS BORDER TUNNEL TOPVO. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/WEDNESDAY/Original Media/7PM FEDS UNCOVER CROSS BORDER TUNNEL TOPVO.mov."
+    "description": "Broadcast news segment or field feed: PM FEDS UNCOVER CROSS BORDER TUNNEL TOPVO. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/WEDNESDAY/Original Media/7PM FEDS UNCOVER CROSS BORDER TUNNEL TOPVO.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (138 bytes)"
   },
   {
     "id": "FOX40-1373",
@@ -28977,7 +29031,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: BHDN BU-12FR COVID- CAR SELLS PLUNGE IN MARCH CNNA-ST1-1000000005b9fc67 120 0.mpg. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/FRIDAY/Original Media/BHDN_BU-12FR_COVID- CAR SELLS PLUNGE IN MARCH_CNNA-ST1-1000000005b9fc67_120_0.mpg.mov."
+    "description": "Broadcast news segment or field feed: BHDN BU-12FR COVID- CAR SELLS PLUNGE IN MARCH CNNA-ST1-1000000005b9fc67 120 0.mpg. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/FRIDAY/Original Media/BHDN_BU-12FR_COVID- CAR SELLS PLUNGE IN MARCH_CNNA-ST1-1000000005b9fc67_120_0.mpg.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (177 bytes)"
   },
   {
     "id": "FOX40-1381",
@@ -30237,7 +30293,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: FOX 40 GENERIC LOOP BG. Captured from FOX40 LIBRARIES/NEW PM TOPICALS.fcpbundle/TEMPLATE/Original Media/2019 FOX 40 GENERIC LOOP BG.mov."
+    "description": "Broadcast news segment or field feed: FOX 40 GENERIC LOOP BG. Captured from FOX40 LIBRARIES/NEW PM TOPICALS.fcpbundle/TEMPLATE/Original Media/2019 FOX 40 GENERIC LOOP BG.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (63 bytes)"
   },
   {
     "id": "FOX40-1441",
@@ -30258,7 +30316,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: p L3 Animate In. Captured from FOX40 LIBRARIES/NEW PM TOPICALS.fcpbundle/TEMPLATE/Original Media/10p_L3_Animate_In.mov."
+    "description": "Broadcast news segment or field feed: p L3 Animate In. Captured from FOX40 LIBRARIES/NEW PM TOPICALS.fcpbundle/TEMPLATE/Original Media/10p_L3_Animate_In.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (115 bytes)"
   },
   {
     "id": "FOX40-1442",
@@ -35718,7 +35778,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: VO PAC 12 LARRY SCOTT IDEA REJECTED FOX RAW. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/THURSDAY/Original Media/VO PAC 12 LARRY SCOTT IDEA REJECTED FOX RAW.mov."
+    "description": "Broadcast news segment or field feed: VO PAC 12 LARRY SCOTT IDEA REJECTED FOX RAW. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/THURSDAY/Original Media/VO PAC 12 LARRY SCOTT IDEA REJECTED FOX RAW.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (141 bytes)"
   },
   {
     "id": "FOX40-1702",
@@ -35739,7 +35801,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: SOTVO/VO RAPPING CHIROPRACTOR GIVES ADVICE AND TIPS ON TIKTOK FOX RAW. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/THURSDAY/Original Media/SOTVO/VO RAPPING CHIROPRACTOR GIVES ADVICE AND TIPS ON TIKTOK FOX RAW.mov."
+    "description": "Broadcast news segment or field feed: SOTVO/VO RAPPING CHIROPRACTOR GIVES ADVICE AND TIPS ON TIKTOK FOX RAW. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/THURSDAY/Original Media/SOTVO/VO RAPPING CHIROPRACTOR GIVES ADVICE AND TIPS ON TIKTOK FOX RAW.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (167 bytes)"
   },
   {
     "id": "FOX40-1703",
@@ -35760,7 +35824,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: VO STEELERS VS TITANS RESCHEDULED FOX RAW. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/THURSDAY/Original Media/VO STEELERS VS TITANS RESCHEDULED FOX RAW.mov."
+    "description": "Broadcast news segment or field feed: VO STEELERS VS TITANS RESCHEDULED FOX RAW. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/THURSDAY/Original Media/VO STEELERS VS TITANS RESCHEDULED FOX RAW.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (139 bytes)"
   },
   {
     "id": "FOX40-1704",
@@ -35781,7 +35847,9 @@
     "curated_vault": "Vault_02_Sports_Legends_and_Nostalgia",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: VO STAR STUDDED NBA FINALS FOX RAW. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/THURSDAY/Original Media/VO STAR STUDDED NBA FINALS FOX RAW.mov."
+    "description": "Broadcast news segment or field feed: VO STAR STUDDED NBA FINALS FOX RAW. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/THURSDAY/Original Media/VO STAR STUDDED NBA FINALS FOX RAW.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (132 bytes)"
   },
   {
     "id": "FOX40-1705",
@@ -35802,7 +35870,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: MLB MLB TO MAKE TICKETS AVAIL. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/THURSDAY/Original Media/MLB_MLB_TO_MAKE_TICKETS_AVAIL.mov."
+    "description": "Broadcast news segment or field feed: MLB MLB TO MAKE TICKETS AVAIL. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/THURSDAY/Original Media/MLB_MLB_TO_MAKE_TICKETS_AVAIL.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (91 bytes)"
   },
   {
     "id": "FOX40-1706",
@@ -35823,7 +35893,9 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: VO PORTLAND PROTEST FOX RAW. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/THURSDAY/Original Media/VO PORTLAND PROTEST FOX RAW.mov."
+    "description": "Broadcast news segment or field feed: VO PORTLAND PROTEST FOX RAW. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/THURSDAY/Original Media/VO PORTLAND PROTEST FOX RAW.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (89 bytes)"
   },
   {
     "id": "FOX40-1707",
@@ -35844,7 +35916,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: VO UNITED ROCKET LAUNCH POSTPONED RAW.MOV. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/THURSDAY/Original Media/VO UNITED ROCKET LAUNCH POSTPONED RAW.MOV .mp4."
+    "description": "Broadcast news segment or field feed: VO UNITED ROCKET LAUNCH POSTPONED RAW.MOV. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/THURSDAY/Original Media/VO UNITED ROCKET LAUNCH POSTPONED RAW.MOV .mp4.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (104 bytes)"
   },
   {
     "id": "FOX40-1708",
@@ -35865,7 +35939,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: BOY GETS PHOTO SHOOT AFTER. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/THURSDAY/Original Media/BOY_GETS_PHOTO_SHOOT_AFTER_.mov."
+    "description": "Broadcast news segment or field feed: BOY GETS PHOTO SHOOT AFTER. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/THURSDAY/Original Media/BOY_GETS_PHOTO_SHOOT_AFTER_.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (89 bytes)"
   },
   {
     "id": "FOX40-1709",
@@ -35886,7 +35962,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: ADAM 00-5f7609dc. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/THURSDAY/Original Media/ADAM 00-5f7609dc.mov."
+    "description": "Broadcast news segment or field feed: ADAM 00-5f7609dc. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/THURSDAY/Original Media/ADAM 00-5f7609dc.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (114 bytes)"
   },
   {
     "id": "FOX40-1710",
@@ -38343,7 +38421,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: web sot mensch. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/WEDNESDAY/Original Media/web sot mensch.mov."
+    "description": "Broadcast news segment or field feed: web sot mensch. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/WEDNESDAY/Original Media/web sot mensch.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (112 bytes)"
   },
   {
     "id": "FOX40-1827",
@@ -38364,7 +38444,9 @@
     "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
     "composite_score": null,
-    "description": "Broadcast news segment or field feed: L3 REVEAL. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/WEDNESDAY/Original Media/L3_REVEAL.mov."
+    "description": "Broadcast news segment or field feed: L3 REVEAL. Captured from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/WEDNESDAY/Original Media/L3_REVEAL.mov.",
+    "quarantined": true,
+    "quarantine_reason": "Video stub under 10240 bytes (107 bytes)"
   },
   {
     "id": "FOX40-1828",

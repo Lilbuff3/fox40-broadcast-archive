@@ -118,8 +118,8 @@ The archive's master metadata database resides in `catalog/master_catalog.json` 
 | **High-Resolution Photography** | 63 | JPEG / TIFF | 300 DPI High-Resolution Stills | Historical Sacramento Zoo animal collection, station promos, anchor portraits |
 | **Apple ProRes 422 Masters** | 55 | ProRes 422 (`apcn`) | 40.5 Mbps 486i NTSC (`.mov`) | Master mezzanine transfers from analog 1-inch and Betacam SP tape decks |
 | **Audio Sonic Assets (48kHz)** | 39 | LPCM (`pcm_s24le` / `pcm_s16le`) | 1,536–2,304 kbps Broadcast WAV/AIFF | Stephen Arnold station sonic branding, news opens, whooshes, beds |
-| **4K Aerial Drone Flights** | 7 | H.264 / AVC (`mp4`) | 60–100 Mbps 3840x2160 progressive | DJI camera-original aerial surveys over Camp Fire (Paradise, CA) burn zone |
-| **Uncompressed 8-Bit YUV SDI** | 6 | Raw YUV 4:2:2 (`2vuy`) | **167.8 Mbps** mathematically lossless | Direct deck capture over SDI; zero DCT loss; top archival tier in repository |
+| **2.7K Aerial Drone Flights** | 7 | H.264 / AVC (`mov`) | 60–100 Mbps `2720x1530` progressive (5 of 7 FFprobe-verified; 2 pending probe) | DJI camera-original aerial surveys over Camp Fire (Paradise, CA) burn zone |
+| **Uncompressed 8-Bit YUV SDI** | 8 | Raw YUV 4:2:2 (`2vuy`) | **167.8 Mbps** mathematically lossless (4 `Untitled` + 4 named `FOR_AMY_2` reels) | Direct deck capture over SDI; zero DCT loss; top archival tier in repository |
 | **Documentation & Styleguides** | 5 | PDF / InDesign (`.indd`) | Vector / PostScript Documentation | Station graphical styleguides, city council presentation decks, FCC filings |
 | **Total Assets** | **1,981** | — | — | **Full Archive Catalog Database** |
 
@@ -168,13 +168,13 @@ All 30 Tier 1 assets represent singular, historically irreplaceable footage. Eve
 | `FOX40-0013` | Mario Flavio Garcia / Christie Wilson Murder Case (Landmark No-Body Conviction) | Apple ProRes 422 | 2.53 GB | 2005-10-15 | `1-cuJvcvm5Jq5gPFk-thFAHeAD-068cRX` | `Vault_01_True_Crime_Investigative` |
 | `FOX40-0014` | Michael Jordan Courtside vs. Sacramento Kings at Arco Arena (Nov 14, 1989) | Uncompressed 8-bit YUV (`2vuy`) | 1.77 GB | 1989-11-14 | `1bBHLUU0QnRcwxtIFvFLHEJr58zW-0HF4` | `Vault_02_Sports_Legends_and_Nostalgia` |
 | `FOX40-0015` | Sacramento Kings at Philadelphia 76ers: Allen Iverson & Kings First-Half Highlights (Reel 2) | Apple ProRes 422 | 73.25 MB | 2005-03-01 | `1MYFFpqojcjiVAy-UaIPO6kPvSpM76xHV` | `Vault_02_Sports_Legends_and_Nostalgia` |
-| `FOX40-0016` | 2018 Camp Fire (Paradise, CA) Raw Aerial Drone Flight 3: Flattened Commercial Center | 4K Drone | 2.43 GB | 2018-11-13 | `1wpjlK0c86REEG2ESohmgC-fIy7BWRUat` | `Vault_03_Historic_Disasters_and_Environment` |
-| `FOX40-0017` | 2018 Camp Fire (Paradise, CA) Raw Aerial Drone Flight 2: Skyway Corridor & Charred Vehicles | 4K Drone | 2.02 GB | 2018-11-13 | `1V79zsjrdJl2BCiLNAeoQaIYIzGqW7AO5` | `Vault_03_Historic_Disasters_and_Environment` |
-| `FOX40-0018` | 2018 Camp Fire (Paradise, CA) Raw Aerial Drone Flight 1: Ridge Skyline & Smoke Over Town | 4K Drone | 2.00 GB | 2018-11-13 | `1NlFJDslffHq8szGOYF-rJKP0awNeGd97` | `Vault_03_Historic_Disasters_and_Environment` |
-| `FOX40-0019` | 2018 Camp Fire (Paradise, CA) Raw Aerial Drone Flight 4: Residential Neighborhood Foundations | 4K Drone | 1.96 GB | 2018-11-13 | `1aFxKbEho1Q2iZkbIdMtSO4kHoWdKu8kS` | `Vault_03_Historic_Disasters_and_Environment` |
-| `FOX40-0020` | 2018 Camp Fire (Paradise, CA) Raw Aerial Drone Flight 6: Foothill Perimeter & Burn Scar | 4K Drone | 1.95 GB | 2018-11-13 | `1TCdyECoROB2yjNUgYuNXduvo71YG2Fcl` | `Vault_03_Historic_Disasters_and_Environment` |
-| `FOX40-0021` | 2018 Camp Fire (Paradise, CA) Raw Aerial Drone Flight 7: Broad Panoramic Town Survey | 4K Drone | 1.55 GB | 2018-11-13 | `1M1RGpWo7wMpLCg1bFvmZPpo-otnT7vZ8` | `Vault_03_Historic_Disasters_and_Environment` |
-| `FOX40-0022` | 2018 Camp Fire (Paradise, CA) Raw Aerial Drone Flight 5: Active Hotspots & Smoke Plumes | 4K Drone | 1.48 GB | 2018-11-13 | `14ao2wAJtb4NX55FqmNvF8OynO3CDdHET` | `Vault_03_Historic_Disasters_and_Environment` |
+| `FOX40-0016` | 2018 Camp Fire (Paradise, CA) Raw Aerial Drone Flight 3: Flattened Commercial Center | 2.7K Drone (`2720x1530`) | 2.43 GB | 2018-11-13 | `1wpjlK0c86REEG2ESohmgC-fIy7BWRUat` | `Vault_03_Historic_Disasters_and_Environment` |
+| `FOX40-0017` | 2018 Camp Fire (Paradise, CA) Raw Aerial Drone Flight 2: Skyway Corridor & Charred Vehicles | 2.7K Drone (`2720x1530`) | 2.02 GB | 2018-11-13 | `1V79zsjrdJl2BCiLNAeoQaIYIzGqW7AO5` | `Vault_03_Historic_Disasters_and_Environment` |
+| `FOX40-0018` | 2018 Camp Fire (Paradise, CA) Raw Aerial Drone Flight 1: Ridge Skyline & Smoke Over Town | 4K Drone (pending probe) | 2.00 GB | 2018-11-13 | `1NlFJDslffHq8szGOYF-rJKP0awNeGd97` | `Vault_03_Historic_Disasters_and_Environment` |
+| `FOX40-0019` | 2018 Camp Fire (Paradise, CA) Raw Aerial Drone Flight 4: Residential Neighborhood Foundations | 2.7K Drone (`2720x1530`) | 1.96 GB | 2018-11-13 | `1aFxKbEho1Q2iZkbIdMtSO4kHoWdKu8kS` | `Vault_03_Historic_Disasters_and_Environment` |
+| `FOX40-0020` | 2018 Camp Fire (Paradise, CA) Raw Aerial Drone Flight 6: Foothill Perimeter & Burn Scar | 2.7K Drone (`2720x1530`) | 1.95 GB | 2018-11-13 | `1TCdyECoROB2yjNUgYuNXduvo71YG2Fcl` | `Vault_03_Historic_Disasters_and_Environment` |
+| `FOX40-0021` | 2018 Camp Fire (Paradise, CA) Raw Aerial Drone Flight 7: Broad Panoramic Town Survey | 2.7K Drone (`2720x1530`) | 1.55 GB | 2018-11-13 | `1M1RGpWo7wMpLCg1bFvmZPpo-otnT7vZ8` | `Vault_03_Historic_Disasters_and_Environment` |
+| `FOX40-0022` | 2018 Camp Fire (Paradise, CA) Raw Aerial Drone Flight 5: Active Hotspots & Smoke Plumes | 4K Drone (pending probe) | 1.48 GB | 2018-11-13 | `14ao2wAJtb4NX55FqmNvF8OynO3CDdHET` | `Vault_03_Historic_Disasters_and_Environment` |
 | `FOX40-0023` | Curtis Dean Anderson Serial Kidnapping & Murder Case (Xiana Fairchild) | Apple ProRes 422 | 1.53 GB | 2000-02-15 | `1Uzg5Olv1n36v3GBn5z5-fDuDg5XMTGbv` | `Vault_01_True_Crime_Investigative` |
 | `FOX40-0024` | FOX 40 Newsroom Uncut Bloopers Reel 2: Studio Set Collapses & Cross-Talk Mishaps | Apple ProRes 422 | 6.58 GB | 1988–2018 | `1_lCA24WFToBkaM8OHIC9y_N8_Z1_bRrh` | `Vault_05_Station_History_Bloopers_and_Retro_TV` |
 | `FOX40-0025` | FOX 40 Newsroom Uncut Bloopers Reel 3: 30-Year Comprehensive Station Blooper Vault | Apple ProRes 422 | 6.25 GB | 1988–2018 | `1g_nzRBU5rPKW4fxXAq5enn7AcJEcUHud` | `Vault_05_Station_History_Bloopers_and_Retro_TV` |
@@ -184,9 +184,9 @@ All 30 Tier 1 assets represent singular, historically irreplaceable footage. Eve
 | `FOX40-0029` | Sacramento Kings 2002 Western Conference Finals Playoff Vault vs. LA Lakers | Apple ProRes 422 | 614.08 MB | 2002-05-20 | `1q5sBG3EPAq7LPCitDoSoDPdsNkYaxNYh` | `Vault_02_Sports_Legends_and_Nostalgia` |
 | `FOX40-0030` | Nike Air Jordan Sneaker Midnight Release Mall Riot | Apple ProRes 422 | 590.75 MB | 2000–2005 | `1lob1KkNCXPYUimcM2MKU30_gYMZI-sAY` | `Vault_02_Sports_Legends_and_Nostalgia` |
 
-### 4.2 Forensic Highlights of the 6 Uncompressed 8-Bit YUV (`2vuy`) Masters
+### 4.2 Forensic Highlights of the 8 Uncompressed 8-Bit YUV (`2vuy`) Masters
 
-The discovery of six uncompressed `2vuy` masters in folder `07_Videos_News_and_Stories` represents the highest tier of historical preservation in the archive:
+The discovery of eight uncompressed `2vuy` masters in `catalog/master_catalog.json` (4 `Untitled` reels — `FOX40-0001`, `FOX40-0014`, `FOX40-0027`, `FOX40-0608` — plus 4 FFprobe-verified named `FOR_AMY_2` reels — `FOX40-0047`, `FOX40-0049`, `FOX40-0051`, `FOX40-0054`) represents the highest tier of historical preservation in the archive:
 - **Mathematical Zero-Loss SDI Capture**: Encoded by Blackmagic Design hardware (`BMAG`) directly over Serial Digital Interface (SDI) off broadcast tape heads, these reels bypassed any DCT (discrete cosine transform) compression. Every chroma pair and luma sample is stored intact.
 - **Bitrate Profile**: Video stream bitrate is **167.79 Mbps** (SMPTE D1 720x486 @ 29.97i), multiplexed with 24-bit 48kHz LPCM stereo audio (2,304 kbps), yielding an overall file bitrate of **170.10 Mbps**.
 - **The Core Uncompressed Masters**:
@@ -200,7 +200,7 @@ The 69 Tier 2 assets encompass major California political history, regional disa
 - **California & National Politics (31 Assets)**:
   - `FOX40-0038`: **October 6, 2003 California Gubernatorial Recall Eve** (3.12 GB, ProRes 422) — Governor Gray Davis, State Senator Tom McClintock ("Stop the Car Tax"), and media frenzy the night before Arnold Schwarzenegger's election.
   - `FOX40-0036` & `FOX40-0037`: **Senator Dianne Feinstein Archives** (1991 US Senate campaign kickoff and 2006 Capitol policy retrospectives).
-  - `FOX40-0033` & `FOX40-0034`: **Pete Buttigieg 2019 Sacramento Town Hall** (raw camera master and isolated 48kHz multi-track audio).
+  - `FOX40-0033` & `FOX40-0034`: **Pete Buttigieg 2019 Sacramento Town Hall** (both verified `1280x720` `59.94 fps` progressive `mpeg2video`/`xdv9` masters; `FOX40-0034` carries the primary 1-channel `pcm_s16be` interview audio alongside 720p video, while `FOX40-0033` is the silent B-camera reverse angle).
   - Early 1990s Governor Pete Wilson press conferences and Sacramento Mayoral scrums.
 - **Station History, Bloopers & Retro TV (23 Assets)**:
   - `FOX40-0039` & `FOX40-0040`: **FOX 40 50th Anniversary Vault (Reels 1–7)** — Retrospectives covering the 1980s newsroom launch, millennium digital control room cutover, and anchor profiles.
