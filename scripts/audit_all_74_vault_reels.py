@@ -10,6 +10,17 @@ import threading
 import time
 from PIL import Image, ImageDraw
 
+try:
+    from scripts.video_filtergraph import (
+        build_contact_sheet_filter,
+        metadata_from_ffprobe_stream,
+    )
+except ImportError:
+    from video_filtergraph import (
+        build_contact_sheet_filter,
+        metadata_from_ffprobe_stream,
+    )
+
 GDRIVE_BIN = shutil.which("gdrive") or "gdrive"
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 CATALOG_PATH = REPO_ROOT / "catalog" / "master_catalog.json"
@@ -98,6 +109,12 @@ def inspect_one(idx, total, asset):
                     max_db = line.split("max_volume:")[-1].strip()
 
         # Extract 12 frames (4x3 grid of 480x270 tiles = 1920x810 + 50px header = 1920x860)
+        contact_vf = build_contact_sheet_filter(
+            video_path=video_path,
+            meta=metadata_from_ffprobe_stream(v_s),
+            target_w=480,
+            target_h=270,
+        )
         num_frames = 12
         extracted = []
         for i in range(num_frames):
@@ -106,7 +123,7 @@ def inspect_one(idx, total, asset):
             ff_cmd = [
                 "ffmpeg", "-y", "-ss", f"{ts:.2f}",
                 "-i", str(video_path),
-                "-vf", "bwdif=mode=0:parity=-1:deint=0,scale=480:270:force_original_aspect_ratio=decrease,pad=480:270:(ow-iw)/2:(oh-ih)/2",
+                "-vf", contact_vf,
                 "-frames:v", "1", "-q:v", "3",
                 str(f_jpg)
             ]

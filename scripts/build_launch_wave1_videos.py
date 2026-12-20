@@ -11,6 +11,11 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 import edge_tts
 
+try:
+    from scripts.video_filtergraph import build_segment_filter
+except ImportError:
+    from video_filtergraph import build_segment_filter
+
 GDRIVE_BIN = shutil.which("gdrive") or "gdrive"
 FFMPEG_BIN = shutil.which("ffmpeg") or r"C:\ProgramData\chocolatey\bin\ffmpeg.exe"
 FFPROBE_BIN = shutil.which("ffprobe") or r"C:\ProgramData\chocolatey\bin\ffprobe.exe"
@@ -621,21 +626,26 @@ def download_raw(drive_id, raw_name):
 def extract_normalized_segment(raw_path, seg_spec, out_seg_path, audio_bed_path=None):
     """
     Normalizes any archival source (4:3 SD interlaced, 16:9 HD, or 2.7K silent drone)
-    into a uniform 1080x810 @ 59.94 fps progressive (bwdif) MP4 with 48kHz stereo audio.
+    into a uniform 1080x810 @ 59.94 fps progressive MP4 with 48kHz stereo audio
+    using FFprobe-driven adaptive deinterlacing and SAR-aware framing.
     """
     ss = seg_spec["ss"]
     t = seg_spec["t"]
     crop_pre = seg_spec.get("pre_deinterlaced_crop")
     silent = seg_spec.get("silent_source", False)
+    framing = seg_spec.get("framing", "contain")
 
-    if crop_pre:
-        vf = f"{crop_pre},scale=1080:810:flags=lanczos,setsar=1,fps=60000/1001,format=yuv420p"
-    else:
-        vf = (
-            "bwdif=mode=1:parity=-1:deint=0,"
-            "scale=1080:810:force_original_aspect_ratio=increase:flags=lanczos,"
-            "crop=1080:810,setsar=1,fps=60000/1001,format=yuv420p"
-        )
+    vf = build_segment_filter(
+        video_path=raw_path,
+        target_w=1080,
+        target_h=810,
+        framing=framing,
+        target_fps="60000/1001",
+        pre_deinterlaced_crop=crop_pre,
+        ffprobe_bin=FFPROBE_BIN,
+        ffmpeg_bin=FFMPEG_BIN,
+        ss=ss,
+    )
 
     cmd = [FFMPEG_BIN, "-y", "-hide_banner", "-loglevel", "error", "-ss", str(ss), "-t", str(t), "-i", str(raw_path)]
     if silent and audio_bed_path and pathlib.Path(audio_bed_path).exists():

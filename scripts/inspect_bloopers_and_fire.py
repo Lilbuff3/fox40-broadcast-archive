@@ -6,6 +6,17 @@ import subprocess
 import sys
 from PIL import Image, ImageDraw
 
+try:
+    from scripts.video_filtergraph import (
+        build_contact_sheet_filter,
+        metadata_from_ffprobe_stream,
+    )
+except ImportError:
+    from video_filtergraph import (
+        build_contact_sheet_filter,
+        metadata_from_ffprobe_stream,
+    )
+
 GDRIVE_BIN = shutil.which("gdrive") or "gdrive"
 OUT_ROOT = pathlib.Path(r"C:\Users\adam\AppData\Local\Temp\fox40_blooper_fire_audit")
 OUT_ROOT.mkdir(parents=True, exist_ok=True)
@@ -64,6 +75,12 @@ def inspect_target(slug, file_id, expected_name):
         print("Audio: NONE (Silent video)", flush=True)
         
     # Extract 12 evenly spaced frames
+    contact_vf = build_contact_sheet_filter(
+        video_path=video_path,
+        meta=metadata_from_ffprobe_stream(v_stream),
+        target_w=640,
+        target_h=360,
+    )
     num_frames = 12
     extracted = []
     for i in range(num_frames):
@@ -72,7 +89,7 @@ def inspect_target(slug, file_id, expected_name):
         ff_cmd = [
             "ffmpeg", "-y", "-ss", f"{ts:.2f}",
             "-i", str(video_path),
-            "-vf", "bwdif=mode=0:parity=-1:deint=0,scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2",
+            "-vf", contact_vf,
             "-frames:v", "1", "-q:v", "2",
             str(out_jpg)
         ]
