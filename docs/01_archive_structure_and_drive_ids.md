@@ -24,9 +24,9 @@ This document establishes the definitive structural reorganization, editorial ta
 | **Total Storage Footprint** | 2,771.56 GiB | 471.21 GB (469.79 GB Video) | 100% deduplicated and verified across Google Drive |
 | **Broadcast Video Masters** | Opaque / Mixed | **1,498 broadcast masters** | Standard D1 486i NTSC, 1080i HD, and 4K aerial drone footage |
 | **Total Video Run Time** | Uncataloged | **~32.4 cumulative hours** | Spanning 1988 to 2020 Northern California and national events |
-| **Tier 1: Crown Jewel Assets** | 0 cataloged | **30 top-priority masters** | Dorothea Puente (7 reels), Jordan 1989, Dugard discovery, Camp Fire (7 reels), etc. |
-| **Tier 2: High Significance Assets** | 0 cataloged | **69 secondary masters** | Political retrospectives, blooper reels, anniversary specials, murder trials |
-| **Tier 3: Daily Broadcast / Stock** | 1,188 mixed | **1,882 reference assets** | Daily news packages, regional B-roll feeds, graphics, and music beds |
+| **Tier 1: Crown Jewel Assets** | 0 cataloged | **26 top-priority masters** | Dorothea Puente (7 reels), Jordan 1989, Dugard discovery, Camp Fire (7 reels), etc. |
+| **Tier 2: High Significance Assets** | 0 cataloged | **65 secondary masters** | Political retrospectives, blooper reels, anniversary specials, murder trials |
+| **Tier 3: Daily Broadcast / Stock** | 1,188 mixed | **1,890 reference assets** | Daily news packages, regional B-roll feeds, graphics, and music beds |
 | **Uncompressed 8-Bit YUV SDI Masters** | 0 identified | **6 pristine reels** | 168 Mbps `2vuy` raw deck captures (Jordan, Dugard, Motta/Reynolds Kings) |
 | **Apple ProRes 422 Broadcast Masters** | 0 identified | **55 10-bit master reels** | High-fidelity mezzanine archival transfers from 1-inch and Betacam SP decks |
 | **Google Drive Index Coverage** | Partial / Heuristic | **100.0% (1,981 / 1,981 files)** | Every single asset indexed with verified direct playback view link |
@@ -129,18 +129,14 @@ Below are the detailed operational specifications for each of the curated vaults
 ### 4.2 Vault 02: Sports Legends & Sneaker Culture
 - **Curated Directory Identifier**: `Vault_02_Sports_Legends_and_Nostalgia`
 - **Scope**: NBA legends (Michael Jordan, Scottie Pippen, Phil Jackson), Sacramento Kings coaching icons (Dick Motta, Jerry Reynolds, Rick Adelman, Peja Stojakovic), 2002 WCF playoffs, retro Air Jordan sneaker release mall riots, and CART motorsports.
-- **Total Assets Indexed**: **96 items** (26.59 GB total storage)
-- **Significance Distribution**: 6 Crown Jewels (Tier 1), 4 High Significance (Tier 2), 86 Reference/Daily (Tier 3)
+- **Total Assets Indexed**: **102 items** (26.59 GB total storage)
+- **Significance Distribution**: 4 Crown Jewels (Tier 1), 4 High Significance (Tier 2), 94 Reference/Daily (Tier 3)
 
 #### Key Assets in this Vault:
 | Catalog ID | Verified Title | Codec / Format | File Size | Capture Date | Drive Link |
 | :--- | :--- | :--- | ---: | :---: | :--- |
 | `FOX40-0014` | **Michael Jordan Courtside vs. Sacramento Kings at Arco A** | `Uncompressed 8-bit YUV` | 1.77 GB | 1989-11-14 | [View in Drive](https://drive.google.com/file/d/1bBHLUU0QnRcwxtIFvFLHEJr58zW-0HF4/view) |
-| `FOX40-0002` | **Sacramento Kings (Powder Blue Royals Throwbacks) vs. De** | `Apple ProRes 422` | 91.09 MB | 2005-03-01 | [View in Drive](https://drive.google.com/file/d/1DSeAMfSTcDYFjHSND-XYyrUlS8FvUzvm/view) |
-| `FOX40-0011` | **Sacramento Kings at Philadelphia 76ers: Allen Iverson &** | `Apple ProRes 422` | 138.39 MB | 2005-03-01 | [View in Drive](https://drive.google.com/file/d/1w_bKc1LgWf49Of5teVCRpS2SJ4BK_rMD/view) |
-| `FOX40-0015` | **Sacramento Kings at Philadelphia 76ers: Allen Iverson &** | `Apple ProRes 422` | 73.25 MB | 2005-03-01 | [View in Drive](https://drive.google.com/file/d/1MYFFpqojcjiVAy-UaIPO6kPvSpM76xHV/view) |
 | `FOX40-0027` | **Sacramento Kings Coaching Legends: Dick Motta, Jerry Re** | `Uncompressed 8-bit YUV` | 2.44 GB | 1989–2002 | [View in Drive](https://drive.google.com/file/d/1rLgfQk9VuVzN6qYHrAzs9tWhkKy9qW-p/view) |
-| `FOX40-0028` | **Sacramento Kings Pre-Game Warmups in Powder Blue Throwb** | `Apple ProRes 422` | 76.39 MB | 2005-03-01 | [View in Drive](https://drive.google.com/file/d/1lic3ys1BPfQl0T3ehsuiiaGi-5H2kQXv/view) |
 | `FOX40-0029` | **Sacramento Kings 2002 Western Conference Finals Playoff** | `Apple ProRes 422` | 614.08 MB | 2002-05-20 | [View in Drive](https://drive.google.com/file/d/1q5sBG3EPAq7LPCitDoSoDPdsNkYaxNYh/view) |
 | `FOX40-0030` | **Nike Air Jordan Sneaker Midnight Release Mall Riot** | `Apple ProRes 422` | 590.75 MB | 2000–2005 | [View in Drive](https://drive.google.com/file/d/1lob1KkNCXPYUimcM2MKU30_gYMZI-sAY/view) |
 | `FOX40-0091` | **Sacramento Kings Fan Fest 2019 Golden 1 Center Camera M** | `1080i Broadcast` | 2.16 GB | 2019-10-19 | [View in Drive](https://drive.google.com/file/d/1LjTDnfKOX2Iffdd826OKduLJ2g10otW5/view) |
@@ -209,8 +205,8 @@ Below are the detailed operational specifications for each of the curated vaults
 ### 4.5 Vault 05: Station History, Newsroom Bloopers & Retro TV
 - **Curated Directory Identifier**: `Vault_05_Station_History_Bloopers_and_Retro_TV`
 - **Scope**: Three massive uncut newsroom blooper compilations (18.92 GB / 62–84 mins), 50th Anniversary retrospective masters (13.63 GB), Fox Kids Club local interstitials, vintage station IDs, and career retrospectives for veteran anchors (Teri Barna, Dennis Shanahan, Rowena Shaddox, Donna Tetreault).
-- **Total Assets Indexed**: **43 items** (48.42 GB total storage)
-- **Significance Distribution**: 3 Crown Jewels (Tier 1), 23 High Significance (Tier 2), 17 Reference/Daily (Tier 3)
+- **Total Assets Indexed**: **41 items** (48.42 GB total storage)
+- **Significance Distribution**: 3 Crown Jewels (Tier 1), 19 High Significance (Tier 2), 19 Reference/Daily (Tier 3)
 
 #### Key Assets in this Vault:
 | Catalog ID | Verified Title | Codec / Format | File Size | Capture Date | Drive Link |
@@ -226,8 +222,6 @@ Below are the detailed operational specifications for each of the curated vaults
 | `FOX40-0044` | **FOX 40 50th Anniversary Vault (Reel 7): 50-Year Golden ** | `Apple ProRes 422` | 358.99 MB | 2018-07-11 | [View in Drive](https://drive.google.com/file/d/1nKRm16B9N00t8kcQyGkBAxOAb_GmjDW9/view) |
 | `FOX40-0046` | **Fox Kids Club Local Affiliate Interstitial Segment (199** | `Apple ProRes 422` | 181.06 MB | 1995–1998 | [View in Drive](https://drive.google.com/file/d/1Q2KI8PaeHG_rRbSXcJvsoF-AtaRQ4Ywu/view) |
 | `FOX40-0048` | **KTXL FOX 40 Vintage Station Promos & Ident Reel (1985–2** | `Apple ProRes 422` | 1.70 GB | 1985–2005 | [View in Drive](https://drive.google.com/file/d/1a9IDUTyynlQJuu0m6dXFgRd29HO7f4OS/view) |
-| `FOX40-0056` | **FOX 40 Political Anchor Career Retrospective: Dennis Sh** | `Apple ProRes 422` | 227.04 MB | 2018-07-26 | [View in Drive](https://drive.google.com/file/d/1SmQ5gSjfKqn_12DMdh6eIR-y20QFGSju/view) |
-| `FOX40-0057` | **FOX 40 Political Anchor Career Retrospective: Dennis Sh** | `Apple ProRes 422` | 19.72 MB | 2018-07-26 | [View in Drive](https://drive.google.com/file/d/1RagOf_HY_0ZckFbtBJeyMUmDQSxO40RE/view) |
 | `FOX40-0058` | **FOX 40 Anchor Career Retrospective: Teri Barna** | `Apple ProRes 422` | 3.91 GB | 2018-07-26 | [View in Drive](https://drive.google.com/file/d/1BFP3N8xKoHMYjOP9ihmerE7nafQQQSiU/view) |
 | `FOX40-0059` | **FOX 40 Political Anchor Career Retrospective: Dennis Sh** | `Apple ProRes 422` | 2.27 GB | 2018-07-26 | [View in Drive](https://drive.google.com/file/d/1t0N5EF3KaEDlccXdRIngO7-dmq6Zd6Xz/view) |
 | *...* | *[Plus 28 additional indexed assets in master_catalog.json]* | *Various* | *Various* | *Various* | *See Catalog* |
@@ -314,7 +308,7 @@ Below are the detailed operational specifications for each of the curated vaults
 
 ## 5. Comprehensive Inventory of Crown Jewels (Tier 1) & High Significance (Tier 2) Assets
 
-The following master inventory details all 30 Tier 1 Crown Jewel assets and top Tier 2 High Significance assets across the entire archive, cross-referenced with exact Google Drive file IDs, verified display titles, technical codecs, and editorial descriptions:
+The following master inventory details all 26 Tier 1 Crown Jewel assets and top Tier 2 High Significance assets across the entire archive, cross-referenced with exact Google Drive file IDs, verified display titles, technical codecs, and editorial descriptions:
 
 | Rank | ID | Verified Master Title | Content Pillar | Codec & Stream Quality | Size | Date | Google Drive File ID & View Link |
 | :-: | :--- | :--- | :--- | :--- | ---: | :---: | :--- |
@@ -330,9 +324,6 @@ The following master inventory details all 30 Tier 1 Crown Jewel assets and top 
 | **#4** | `FOX40-0012` | **The NorCal Rapist (Roy Charles Waller) Genetic Gen** | True Crime | `Apple ProRes 422` | 1.03 GB | 2018-09-21 | [`1sj9MxQoXPOoAbxK7QTtIg8rPVlCmXrjS`](https://drive.google.com/file/d/1sj9MxQoXPOoAbxK7QTtIg8rPVlCmXrjS/view) |
 | **#5** | `FOX40-0013` | **Mario Flavio Garcia / Christie Wilson Murder Case ** | True Crime | `Apple ProRes 422` | 2.53 GB | 2005-10-15 | [`1-cuJvcvm5Jq5gPFk-thFAHeAD-068cRX`](https://drive.google.com/file/d/1-cuJvcvm5Jq5gPFk-thFAHeAD-068cRX/view) |
 | **#6** | `FOX40-0014` | **Michael Jordan Courtside vs. Sacramento Kings at A** | Sports | `Uncompressed 8-bit YUV` | 1.77 GB | 1989-11-14 | [`1bBHLUU0QnRcwxtIFvFLHEJr58zW-0HF4`](https://drive.google.com/file/d/1bBHLUU0QnRcwxtIFvFLHEJr58zW-0HF4/view) |
-| `FOX40-0002` | **Sacramento Kings (Powder Blue Royals Throwbacks) vs. De** | `Apple ProRes 422` | 91.09 MB | 2005-03-01 | [View in Drive](https://drive.google.com/file/d/1DSeAMfSTcDYFjHSND-XYyrUlS8FvUzvm/view) |
-| `FOX40-0011` | **Sacramento Kings at Philadelphia 76ers: Allen Iverson &** | `Apple ProRes 422` | 138.39 MB | 2005-03-01 | [View in Drive](https://drive.google.com/file/d/1w_bKc1LgWf49Of5teVCRpS2SJ4BK_rMD/view) |
-| `FOX40-0015` | **Sacramento Kings at Philadelphia 76ers: Allen Iverson &** | `Apple ProRes 422` | 73.25 MB | 2005-03-01 | [View in Drive](https://drive.google.com/file/d/1MYFFpqojcjiVAy-UaIPO6kPvSpM76xHV/view) |
 | **#7** | `FOX40-0016` | **2018 Camp Fire (Paradise, CA) Raw Aerial Drone Fli** | Historic Disasters | `4K Drone` | 2.43 GB | 2018-11-13 | [`1wpjlK0c86REEG2ESohmgC-fIy7BWRUat`](https://drive.google.com/file/d/1wpjlK0c86REEG2ESohmgC-fIy7BWRUat/view) |
 | **#7** | `FOX40-0017` | **2018 Camp Fire (Paradise, CA) Raw Aerial Drone Fli** | Historic Disasters | `4K Drone` | 2.02 GB | 2018-11-13 | [`1V79zsjrdJl2BCiLNAeoQaIYIzGqW7AO5`](https://drive.google.com/file/d/1V79zsjrdJl2BCiLNAeoQaIYIzGqW7AO5/view) |
 | **#7** | `FOX40-0018` | **2018 Camp Fire (Paradise, CA) Raw Aerial Drone Fli** | Historic Disasters | `4K Drone` | 2.00 GB | 2018-11-13 | [`1NlFJDslffHq8szGOYF-rJKP0awNeGd97`](https://drive.google.com/file/d/1NlFJDslffHq8szGOYF-rJKP0awNeGd97/view) |
@@ -345,7 +336,6 @@ The following master inventory details all 30 Tier 1 Crown Jewel assets and top 
 | **#9** | `FOX40-0025` | **FOX 40 Newsroom Uncut Bloopers Reel 3: 30-Year Com** | Bloopers & Retro | `Apple ProRes 422` | 6.25 GB | 1988–2018 | [`1g_nzRBU5rPKW4fxXAq5enn7AcJEcUHud`](https://drive.google.com/file/d/1g_nzRBU5rPKW4fxXAq5enn7AcJEcUHud/view) |
 | **#9** | `FOX40-0026` | **FOX 40 Newsroom Uncut Bloopers Reel 1: Anchor Outt** | Bloopers & Retro | `Apple ProRes 422` | 6.09 GB | 1988–2018 | [`1oZA_GrAS169hvffUYnuQa5ccHLl3frwQ`](https://drive.google.com/file/d/1oZA_GrAS169hvffUYnuQa5ccHLl3frwQ/view) |
 | **#10** | `FOX40-0027` | **Sacramento Kings Coaching Legends: Dick Motta, Jer** | Sports | `Uncompressed 8-bit YUV` | 2.44 GB | 1989–2002 | [`1rLgfQk9VuVzN6qYHrAzs9tWhkKy9qW-p`](https://drive.google.com/file/d/1rLgfQk9VuVzN6qYHrAzs9tWhkKy9qW-p/view) |
-| `FOX40-0028` | **Sacramento Kings Pre-Game Warmups in Powder Blue Throwb** | `Apple ProRes 422` | 76.39 MB | 2005-03-01 | [View in Drive](https://drive.google.com/file/d/1lic3ys1BPfQl0T3ehsuiiaGi-5H2kQXv/view) |
 | **#11** | `FOX40-0029` | **Sacramento Kings 2002 Western Conference Finals Pl** | Sports | `Apple ProRes 422` | 614.08 MB | 2002-05-20 | [`1q5sBG3EPAq7LPCitDoSoDPdsNkYaxNYh`](https://drive.google.com/file/d/1q5sBG3EPAq7LPCitDoSoDPdsNkYaxNYh/view) |
 | **#12** | `FOX40-0030` | **Nike Air Jordan Sneaker Midnight Release Mall Riot** | Sports | `Apple ProRes 422` | 590.75 MB | 2000–2005 | [`1lob1KkNCXPYUimcM2MKU30_gYMZI-sAY`](https://drive.google.com/file/d/1lob1KkNCXPYUimcM2MKU30_gYMZI-sAY/view) |
 | **#13** | `FOX40-0031` | **Colusa County Double Homicide Investigation & Tria** | True Crime | `Apple ProRes 422` | 1.97 GB | 2005-08-12 | [`12xY2zCB-UmMV0omHtY_VJ3z8PT_3AreN`](https://drive.google.com/file/d/12xY2zCB-UmMV0omHtY_VJ3z8PT_3AreN/view) |
@@ -432,7 +422,7 @@ Every record in the machine-readable database `catalog/master_catalog.json` adhe
 The interactive catalog deliverable (`catalog/MASTER_CATALOG.html`) is a standalone, client-side, zero-dependency HTML5 application providing modern, responsive exploration of the complete archive:
 1. **Live Search**: Instant substring filtering across Title, Filename, Description, Date, Drive ID, and Original Path with instant debounce.
 2. **Pill-Based Taxonomy Filtering**: One-click toggling for all 7 Content Pillars (`Sports`, `True Crime`, `Historic Disasters`, `Politics`, `Bloopers & Retro`, `Scenic Stock`, `Daily News`).
-3. **Tier Filtering**: Filter directly for `Tier 1: Crown Jewels` (30 items), `Tier 2: High Significance` (69 items), or `Tier 3: Daily / Stock`.
+3. **Tier Filtering**: Filter directly for `Tier 1: Crown Jewels` (26 items), `Tier 2: High Significance` (65 items), or `Tier 3: Daily / Stock`.
 4. **Special Quality Toggles**: Dedicated filter pills for `Uncompressed SDI Only`, `Apple ProRes 422`, and `4K Drone Aerials`.
 5. **Direct Playback Integration**: Every asset row features a direct Google Drive View button (`https://drive.google.com/file/d/<drive_id>/view`) that opens Google Drive native video player for immediate browser streaming.
 6. **Technical Metadata Inspector**: Clicking "Inspect" on any asset opens a modal detail drawer displaying full stream specs, scene breakdown, original path, and Google Drive metadata.

@@ -1,0 +1,23 @@
+name: Validate Broadcast Archive Catalog
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run drive_id catalog validator
+        run: python3 scripts/validate_catalog.py
+
+      - name: Run catalog validation unit tests
+        run: python3 -m unittest discover -s tests -p "test_validate_catalog.py" -v

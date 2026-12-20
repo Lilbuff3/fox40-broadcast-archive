@@ -33,12 +33,12 @@
     "size_display": "91.09 MB",
     "date": "2005-03-01",
     "pillar": "Sports",
-    "tier": "Tier 1: Crown Jewels",
+    "tier": "Tier 3: Daily / Stock",
     "format": "Apple ProRes 422",
     "quality_badge": "Apple ProRes 422",
     "curated_vault": "Vault_02_Sports_Legends_and_Nostalgia",
-    "rank": 1,
-    "composite_score": 9.8,
+    "rank": null,
+    "composite_score": null,
     "description": "20.02-second Apple ProRes 422 broadcast master (720x486 @ 29.97i) of the 2004-05 Sacramento Kings wearing Powder Blue Rochester Royals throwback uniforms (#10 Mike Bibby, #9 Kenny Thomas, #25 Erik Daniels, #50 Eddie House) against the Detroit Pistons (#10 Lindsey Hunter)."
   },
   {
@@ -222,12 +222,12 @@
     "size_display": "138.39 MB",
     "date": "2005-03-01",
     "pillar": "Sports",
-    "tier": "Tier 1: Crown Jewels",
+    "tier": "Tier 3: Daily / Stock",
     "format": "Apple ProRes 422",
     "quality_badge": "Apple ProRes 422",
     "curated_vault": "Vault_02_Sports_Legends_and_Nostalgia",
-    "rank": 3,
-    "composite_score": 9.0,
+    "rank": null,
+    "composite_score": null,
     "description": "27.39-second Apple ProRes 422 broadcast master (720x486 @ 29.97i) from the Kings Television broadcast feed of the Sacramento Kings at the Philadelphia 76ers (3rd and 4th quarter action, 101-99 finish, featuring Allen Iverson and Corliss Williamson #34)."
   },
   {
@@ -306,12 +306,12 @@
     "size_display": "73.25 MB",
     "date": "2005-03-01",
     "pillar": "Sports",
-    "tier": "Tier 1: Crown Jewels",
+    "tier": "Tier 3: Daily / Stock",
     "format": "Apple ProRes 422",
     "quality_badge": "Apple ProRes 422",
     "curated_vault": "Vault_02_Sports_Legends_and_Nostalgia",
-    "rank": 6,
-    "composite_score": 8.7,
+    "rank": null,
+    "composite_score": null,
     "description": "14.58-second Apple ProRes 422 broadcast master (720x486 @ 29.97i) from the Kings Television broadcast feed of the Sacramento Kings at the Philadelphia 76ers (1st and 2nd quarter highlights featuring Allen Iverson #3 driving the lane)."
   },
   {
@@ -579,12 +579,12 @@
     "size_display": "76.39 MB",
     "date": "2005-03-01",
     "pillar": "Sports",
-    "tier": "Tier 1: Crown Jewels",
+    "tier": "Tier 3: Daily / Stock",
     "format": "Apple ProRes 422",
     "quality_badge": "Apple ProRes 422",
     "curated_vault": "Vault_02_Sports_Legends_and_Nostalgia",
-    "rank": 10,
-    "composite_score": 8.0,
+    "rank": null,
+    "composite_score": null,
     "description": "14.98-second Apple ProRes 422 courtside broadcast master (720x486 @ 29.97i) capturing Sacramento Kings players Cuttino Mobley, Kenny Thomas, and Corliss Williamson warming up in white-and-powder-blue throwback shooting shirts during the 2004-05 NBA season."
   },
   {
@@ -1156,7 +1156,7 @@
   },
   {
     "id": "FOX40-0056",
-    "title": "FOX 40 Political Anchor Career Retrospective: Dennis Shanahan",
+    "title": "FOX 40 News: 10PM DENNIS PKG",
     "filename": "10PM DENNIS PKG.mov",
     "orig_path": "NEWS MEDIA/AM NEWS/05 Friday/RAW/Final Cut Original Media/2020-04-01/10PM DENNIS PKG.mov",
     "drive_name": "NEWS_MEDIA__10PM_DENNIS_PKG_10258057.mov",
@@ -1165,19 +1165,19 @@
     "parent_folder": "05_Videos_Promos_and_Graphics",
     "size_bytes": 238070326,
     "size_display": "227.04 MB",
-    "date": "2018-07-26",
-    "pillar": "Bloopers & Retro",
-    "tier": "Tier 2: High Significance",
+    "date": "2020-04-01",
+    "pillar": "Daily News",
+    "tier": "Tier 3: Daily / Stock",
     "format": "Apple ProRes 422",
     "quality_badge": "Apple ProRes 422",
-    "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
+    "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
-    "composite_score": 6.6,
-    "description": "2.27 GB career retrospective master honoring FOX 40 political editor and senior news anchor Dennis Shanahan."
+    "composite_score": null,
+    "description": "Daily broadcast news package (227.04 MB): 10PM DENNIS PKG.mov. Captured from NEWS MEDIA/AM NEWS/05 Friday/RAW/Final Cut Original Media/2020-04-01."
   },
   {
     "id": "FOX40-0057",
-    "title": "FOX 40 Political Anchor Career Retrospective: Dennis Shanahan",
+    "title": "FOX 40 Talent Super Graphic: Dennis Shanahan",
     "filename": "DennisShannahan.mov",
     "orig_path": "AM Topical Donut/Talent Supers/Anchors/DennisShannahan.mov",
     "drive_name": "AM_Topical_Donut__DennisShannahan_3701.mov",
@@ -1186,15 +1186,15 @@
     "parent_folder": "05_Videos_Promos_and_Graphics",
     "size_bytes": 20680853,
     "size_display": "19.72 MB",
-    "date": "2018-07-26",
-    "pillar": "Bloopers & Retro",
-    "tier": "Tier 2: High Significance",
+    "date": "Unknown",
+    "pillar": "Daily News",
+    "tier": "Tier 3: Daily / Stock",
     "format": "Apple ProRes 422",
     "quality_badge": "Apple ProRes 422",
-    "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
+    "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
-    "composite_score": 6.6,
-    "description": "2.27 GB career retrospective master honoring FOX 40 political editor and senior news anchor Dennis Shanahan."
+    "composite_score": null,
+    "description": "On-air anchor talent super graphic (19.72 MB): DennisShannahan.mov from AM Topical Donut/Talent Supers/Anchors."
   },
   {
     "id": "FOX40-0058",
@@ -1278,11 +1278,11 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": 6.6,
-    "description": "1.99 GB retrospective master honoring award-winning investigative reporter Rowena Shaddox."
+    "description": "680.75 MB retrospective master honoring award-winning investigative reporter Rowena Shaddox."
   },
   {
     "id": "FOX40-0062",
-    "title": "FOX 40 Political Anchor Career Retrospective: Dennis Shanahan",
+    "title": "FOX 40 News: 10PM DENNIS PKG",
     "filename": "10PM DENNIS PKG.mov",
     "orig_path": "NEWS MEDIA/AM NEWS/03 Wednesday/RAW/10PM DENNIS PKG.mov",
     "drive_name": "NEWS_MEDIA__10PM_DENNIS_PKG_10258031.mov",
@@ -1291,15 +1291,15 @@
     "parent_folder": "07_Videos_News_and_Stories",
     "size_bytes": 238070326,
     "size_display": "227.04 MB",
-    "date": "2018-07-26",
-    "pillar": "Bloopers & Retro",
-    "tier": "Tier 2: High Significance",
+    "date": "2020-04-01",
+    "pillar": "Daily News",
+    "tier": "Tier 3: Daily / Stock",
     "format": "Apple ProRes 422",
     "quality_badge": "Apple ProRes 422",
-    "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
+    "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
-    "composite_score": 6.6,
-    "description": "2.27 GB career retrospective master honoring FOX 40 political editor and senior news anchor Dennis Shanahan."
+    "composite_score": null,
+    "description": "Daily broadcast news package (227.04 MB): 10PM DENNIS PKG.mov. Captured from NEWS MEDIA/AM NEWS/03 Wednesday/RAW."
   },
   {
     "id": "FOX40-0063",
@@ -1320,7 +1320,7 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": 6.6,
-    "description": "1.99 GB retrospective master honoring award-winning investigative reporter Rowena Shaddox."
+    "description": "147.21 MB retrospective master honoring award-winning investigative reporter Rowena Shaddox."
   },
   {
     "id": "FOX40-0064",
@@ -1341,7 +1341,7 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": 6.6,
-    "description": "1.99 GB retrospective master honoring award-winning investigative reporter Rowena Shaddox."
+    "description": "103.38 MB retrospective master honoring award-winning investigative reporter Rowena Shaddox."
   },
   {
     "id": "FOX40-0065",
@@ -1362,11 +1362,11 @@
     "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
     "rank": null,
     "composite_score": 6.6,
-    "description": "1.99 GB retrospective master honoring award-winning investigative reporter Rowena Shaddox."
+    "description": "66.21 MB retrospective master honoring award-winning investigative reporter Rowena Shaddox."
   },
   {
     "id": "FOX40-0066",
-    "title": "FOX 40 Political Anchor Career Retrospective: Dennis Shanahan",
+    "title": "Final Cut Backup Alias Stub: 10PM DENNIS PKG",
     "filename": "10PM DENNIS PKG.mov",
     "orig_path": "FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle/WEDNESDAY/Original Media/10PM DENNIS PKG.mov",
     "drive_name": "FINAL_CUT_BACKUP_GRAVEYARD__10PM_DENNIS_PKG_10258079.mov",
@@ -1375,15 +1375,15 @@
     "parent_folder": "07_Videos_News_and_Stories",
     "size_bytes": 111,
     "size_display": "111 B",
-    "date": "2018-07-26",
-    "pillar": "Bloopers & Retro",
-    "tier": "Tier 2: High Significance",
+    "date": "2019-08-23",
+    "pillar": "Daily News",
+    "tier": "Tier 3: Daily / Stock",
     "format": "Apple ProRes 422",
     "quality_badge": "Apple ProRes 422",
-    "curated_vault": "Vault_05_Station_History_Bloopers_and_Retro_TV",
+    "curated_vault": "Vault_07_Daily_Broadcast_News_Archive",
     "rank": null,
-    "composite_score": 6.6,
-    "description": "2.27 GB career retrospective master honoring FOX 40 political editor and senior news anchor Dennis Shanahan."
+    "composite_score": null,
+    "description": "111-byte Final Cut Pro backup alias stub from FINAL CUT BACKUP GRAVEYARD/AM NEWS/AM NEWS 20190823_1523_PDT.fcpbundle (not a playable broadcast master)."
   },
   {
     "id": "FOX40-0067",
@@ -1425,7 +1425,7 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.6,
-    "description": "3.71 GB uncut multi-camera studio interview with freshman US Representative Josh Harder after flipping California 10th Congressional District."
+    "description": "868.04 MB uncut multi-camera studio interview with freshman US Representative Josh Harder after flipping California 10th Congressional District."
   },
   {
     "id": "FOX40-0069",
@@ -1446,7 +1446,7 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.6,
-    "description": "3.71 GB uncut multi-camera studio interview with freshman US Representative Josh Harder after flipping California 10th Congressional District."
+    "description": "868.04 MB uncut multi-camera studio interview with freshman US Representative Josh Harder after flipping California 10th Congressional District."
   },
   {
     "id": "FOX40-0070",
@@ -1509,7 +1509,7 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9379_01.mov, 1021.50 MB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
   },
   {
     "id": "FOX40-0073",
@@ -1530,7 +1530,7 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9377_01.mov, 571.74 MB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
   },
   {
     "id": "FOX40-0074",
@@ -1551,7 +1551,7 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9375_01.mov, 271.37 MB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
   },
   {
     "id": "FOX40-0075",
@@ -1572,7 +1572,7 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9378_01.mov, 262.29 MB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
   },
   {
     "id": "FOX40-0076",
@@ -1593,7 +1593,7 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9371_01.mov, 246.07 MB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
   },
   {
     "id": "FOX40-0077",
@@ -1614,7 +1614,7 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9374_01.mov, 137.59 MB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
   },
   {
     "id": "FOX40-0078",
@@ -1635,7 +1635,7 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9365_01.mov, 133.07 MB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
   },
   {
     "id": "FOX40-0079",
@@ -1656,7 +1656,7 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9364_01.mov, 102.15 MB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
   },
   {
     "id": "FOX40-0080",
@@ -1677,7 +1677,7 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9376_01.mov, 85.27 MB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
   },
   {
     "id": "FOX40-0081",
@@ -1698,7 +1698,7 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9367_01.mov, 69.29 MB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
   },
   {
     "id": "FOX40-0082",
@@ -1719,7 +1719,7 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9366_01.mov, 60.59 MB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
   },
   {
     "id": "FOX40-0083",
@@ -1740,7 +1740,7 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9363_01.mov, 56.73 MB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
   },
   {
     "id": "FOX40-0084",
@@ -1761,7 +1761,7 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9369_01.mov, 56.10 MB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
   },
   {
     "id": "FOX40-0085",
@@ -1782,7 +1782,7 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9362_01.mov, 51.06 MB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
   },
   {
     "id": "FOX40-0086",
@@ -1803,7 +1803,7 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9361_01.mov, 49.61 MB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
   },
   {
     "id": "FOX40-0087",
@@ -1824,7 +1824,7 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9368_01.mov, 43.78 MB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
   },
   {
     "id": "FOX40-0088",
@@ -1845,7 +1845,7 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9373_01.mov, 32.27 MB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
   },
   {
     "id": "FOX40-0089",
@@ -1866,7 +1866,7 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9372_01.mov, 27.60 MB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
   },
   {
     "id": "FOX40-0090",
@@ -1887,7 +1887,7 @@
     "curated_vault": "Vault_04_California_and_National_Politics",
     "rank": null,
     "composite_score": 6.5,
-    "description": "Raw camera master tape (748_9380_01.mov, 1.32 GB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
+    "description": "Raw camera master tape (748_9370_01.mov, 27.14 MB) of October 5, 2019 grassroots recall rally at the California State Capitol steps."
   },
   {
     "id": "FOX40-0091",
@@ -1908,7 +1908,7 @@
     "curated_vault": "Vault_02_Sports_Legends_and_Nostalgia",
     "rank": null,
     "composite_score": 6.5,
-    "description": "1.84 GB second field camera master capturing Golden 1 Center concourse atmosphere, Slamson mascot, and fan festivities."
+    "description": "2.16 GB second field camera master capturing Golden 1 Center concourse atmosphere, Slamson mascot, and fan festivities."
   },
   {
     "id": "FOX40-0092",
@@ -1929,7 +1929,7 @@
     "curated_vault": "Vault_02_Sports_Legends_and_Nostalgia",
     "rank": null,
     "composite_score": 6.5,
-    "description": "1.84 GB uncut field camera master at Golden 1 Center: stadium intros, team practice, fan interactions, and player interviews."
+    "description": "1.52 GB uncut field camera master at Golden 1 Center: stadium intros, team practice, fan interactions, and player interviews."
   },
   {
     "id": "FOX40-0093",
