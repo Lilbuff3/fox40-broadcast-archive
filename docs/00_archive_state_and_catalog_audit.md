@@ -6,7 +6,7 @@
 **Author**: Worker 1 (Archive Catalog Worker, Milestone 1)  
 **Archive Root Container**: `FOX40_Broadcast_Archive` (Verified Google Drive ID: `16t_0OJihi6rkjzU24bkoj2WSsgphIVCx`)  
 **Physical Source Workstation Master**: 3 TB Enterprise Media Drive (`EDIT 06 MEDIA`)  
-**Catalog Database**: `catalog/master_catalog.json` (1,981 indexed production assets)  
+**Catalog Database**: `catalog/master_catalog.json` (1,822 unique deduplicated production assets)  
 **Interactive Catalog Portal**: `catalog/MASTER_CATALOG.html`  
 **Forensic Vault Specifications**: `catalog/vault_75_audit_results.json`  
 
@@ -19,9 +19,9 @@ This document establishes the definitive, canonical archive state audit for the 
 ### 1.1 Ingest Footprint & Deduplication Summary
 - **Physical Drive Baseline**: The source physical workstation hard drive (`EDIT 06 MEDIA`) originally contained **2,771.56 GiB across 258,544 files**.
 - **Scratch Cache Culling**: Forensic analysis isolated and eliminated **2,237.31 GB across 244,234 files** of transient Final Cut Pro X render caches (`NEWS MEDIA CASHE`), which contained no unique source material.
-- **Canonical Master Footprint**: The authentic, deduplicated archival collection consists of **1,981 unique usable production assets** totaling **471.21 GB** (`516,059,513,491 bytes`).
-- **Broadcast Video Masters**: **1,498 broadcast master video files** totaling **469.79 GB**, representing approximately **32.4 cumulative hours** of uncompressed SDI, Apple ProRes 422, D1 NTSC, 1080i high-definition, and 4K aerial drone footage.
-- **Cloud Ingest Integrity**: 100% of the 1,981 assets are indexed in `catalog/master_catalog.json` with active direct Google Drive playback URLs under root container `16t_0OJihi6rkjzU24bkoj2WSsgphIVCx`.
+- **Canonical Master Footprint**: The authentic, deduplicated archival collection consists of **1,822 unique usable production assets** totaling **447.78 GiB (480.80 GB)** (`480,801,428,756 bytes`), after merging 159 duplicate `drive_id` rows (32.84 GiB / 35.26 GB of duplicate inflation) into `alias_paths` provenance lists.
+- **Broadcast Video Masters**: **1,383 broadcast master video files** totaling **444.34 GiB (477.10 GB)**, representing approximately **32.4 cumulative hours** of uncompressed SDI, Apple ProRes 422, D1 NTSC, 1080i high-definition, and 4K aerial drone footage.
+- **Cloud Ingest Integrity**: 100% of the 1,822 unique assets are indexed in `catalog/master_catalog.json` with active direct Google Drive playback URLs under root container `16t_0OJihi6rkjzU24bkoj2WSsgphIVCx`.
 
 ### 1.2 Core Audit Objectives & Completion Highlights
 1. **Google Drive Root Container Rectification**: Replaced the non-functional legacy placeholder ID (`1Br9196213j3f22k9P0p6M-A91X1n0n1d`, 404 error) across project documentation with the verified live container ID **`16t_0OJihi6rkjzU24bkoj2WSsgphIVCx`** (`FOX40_Broadcast_Archive`).
@@ -37,6 +37,7 @@ To resolve discoverability bottlenecks without moving multi-gigabyte media files
 - **Layer 1 (Physical Ingest)**: Preserves the exact folder and file layout of the original workstation drive in Google Drive (`00` through `08`).
 - **Layer 2 (Curated Editorial Virtual Vaults)**: Categorizes assets across 8 thematic vaults via metadata tags in `catalog/master_catalog.json` and interactive UI filters in `catalog/MASTER_CATALOG.html`.
 
+<!-- CATALOG_SYNC:START:DUAL_LAYER_VAULT_DIAGRAM -->
 ```
 ═════════════════════════════════════════════════════════════════════════════════════════
                        FOX 40 ARCHIVE DUAL-LAYER ARCHITECTURE
@@ -59,93 +60,102 @@ To resolve discoverability bottlenecks without moving multi-gigabyte media files
                                           │ Mapped via Metadata Taxonomy & Google Drive Shortcuts
                                           ▼
    LAYER 2: CURATED EDITORIAL VIRTUAL VAULTS (Catalog Taxonomy & Distribution Engine)
-   ├── Vault_00_Production_Elements_and_Projects   (418 items • Styleguides, Lower Thirds, Audio)
-   ├── Vault_01_True_Crime_Investigative           (61 items • Puente 1–7, Dugard, NorCal Rapist)
-   ├── Vault_02_Sports_Legends_and_Nostalgia       (96 items • MJ 1989, Kings Motta/Reynolds, WCF)
-   ├── Vault_03_Historic_Disasters_and_Environment (50 items • Camp Fire Drones 1–7, 1994 Quake)
-   ├── Vault_04_California_and_National_Politics   (73 items • Recall Eve Davis/Arnold, Feinstein)
-   ├── Vault_05_Station_History_Bloopers_and_Retro (43 items • Bloopers 1–3, Anniversary Reels 2–7)
-   ├── Vault_06_Scenic_Stock_and_B_Roll           (78 items • Sacramento Skyline, Tower Bridge)
-   └── Vault_07_Daily_Broadcast_News_Archive       (1,162 items • 2018–2020 Broadcast Packages)
+   ├── Vault_00_Production_Elements_and_Projects     (373 items • Styleguides, Lower Thirds, Audio)
+   ├── Vault_01_True_Crime_Investigative             (57 items • Puente 1–7, Dugard, NorCal Rapist)
+   ├── Vault_02_Sports_Legends_and_Nostalgia         (101 items • MJ 1989, Kings Motta/Reynolds, WCF)
+   ├── Vault_03_Historic_Disasters_and_Environment   (47 items • Camp Fire Drones 1–7, 1994 Quake)
+   ├── Vault_04_California_and_National_Politics     (69 items • Recall Eve Davis/Arnold, Feinstein)
+   ├── Vault_05_Station_History_Bloopers_and_Retro_T (45 items • Bloopers 1–3, Anniversary Reels 2–7)
+   ├── Vault_06_Scenic_Stock_and_B_Roll              (78 items • Sacramento Skyline, Tower Bridge)
+   └── Vault_07_Daily_Broadcast_News_Archive         (1,052 items • 2018–2020 Broadcast Packages)
 ═════════════════════════════════════════════════════════════════════════════════════════
 ```
+<!-- CATALOG_SYNC:END:DUAL_LAYER_VAULT_DIAGRAM -->
 
 ### 2.1 Physical Google Drive Ingest Registry (Verified Live)
 
-| Folder Identifier | Folder Name | Google Drive Folder ID | Item Count | Storage Footprint | Primary Content & Archival Role |
+<!-- CATALOG_SYNC:START:PHYSICAL_INGEST_TABLE_FULL -->
+| Folder Identifier | Folder Name | Google Drive Folder ID | Item Count | Storage Footprint (GiB / GB) | Primary Content & Archival Role |
 | :---: | :--- | :--- | ---: | ---: | :--- |
 | `00` | `00_Archive_Catalog_and_Strategy` | `1Akplvvz_2C5taqNyqntn25lZ86L6Q7bI` | 10 | 120.4 MB | Architectural blueprints, master catalogs, ranking docs, posting pack |
-| `01` | `01_Documents_and_Scripts` | `1e60-kqb1vHWhSHEwmAqQOmCItiYhkwXM` | 5 | 85.68 MB | Station brand styleguides (InDesign/PDF), City Council presentations |
-| `02` | `02_Graphics_and_Photos` | `1KLq_bL4hCNykDEhFEM3zG962vOxLyWCP` | 359 | 1.13 GB | Channel bugs, lower thirds, topical templates, Sacramento Zoo photo archive |
-| `03` | `03_Audio_and_Music` | `15U6_kIJ-xfGUrkEjKvwMKbJaPiZWvzWt` | 38 | 102.83 MB | Stephen Arnold Music station sonic branding, news opens, stingers (48kHz WAV) |
-| `04` | `04_Project_Files` | `1reHoiMRGzf3QItKmml96fPDwtkjePPFq` | 81 | 8.57 MB | Final Cut Pro (`.fcp`), Premiere Pro (`.prproj`), Motion (`.motn`) editing files |
-| `05` | `05_Videos_Promos_and_Graphics` | `1jqEQ8Z16NlgiItvXP6occ_oP_ugj2uc8` | 272 | 112.18 GB | Station promo opens, topical donuts, 1994 Northridge Quake news packages |
-| `06` | `06_Videos_Bloopers_and_Specials` | `1jA7TXGdzI9D5xYhW3hVEFX10vwi8d-bu` | 39 | 33.79 GB | Dorothea Puente 7-reel vault, Bloopers 1–3, 50th Anniversary Specials 2–7 |
-| `07` | `07_Videos_News_and_Stories` | `1CrrSV9HIX34aqE20x579swGSsGEzlsSL` | 1,188 | 323.83 GB | Mystery reels (`Untitled 02–14`), Camp Fire 4K drones, daily news packages |
+| `01` | `01_Documents_and_Scripts` | `1e60-kqb1vHWhSHEwmAqQOmCItiYhkwXM` | 5 | 85.68 MiB / 89.85 MB | Station brand styleguides (InDesign/PDF), City Council presentations |
+| `02` | `02_Graphics_and_Photos` | `1KLq_bL4hCNykDEhFEM3zG962vOxLyWCP` | 341 | 1.13 GiB / 1.21 GB | Channel bugs, lower thirds, topical templates, Sacramento Zoo photo archive |
+| `03` | `03_Audio_and_Music` | `15U6_kIJ-xfGUrkEjKvwMKbJaPiZWvzWt` | 24 | 71.28 MiB / 74.74 MB | Stephen Arnold Music station sonic branding, news opens, stingers (48kHz WAV) |
+| `04` | `04_Project_Files` | `1reHoiMRGzf3QItKmml96fPDwtkjePPFq` | 68 | 7.46 MiB / 7.82 MB | Final Cut Pro (`.fcp`), Premiere Pro (`.prproj`), Motion (`.motn`) editing files |
+| `05` | `05_Videos_Promos_and_Graphics` | `1jqEQ8Z16NlgiItvXP6occ_oP_ugj2uc8` | 224 | 88.60 GiB / 95.13 GB | Station promo opens, topical donuts, 1994 Northridge Quake news packages |
+| `06` | `06_Videos_Bloopers_and_Specials` | `1jA7TXGdzI9D5xYhW3hVEFX10vwi8d-bu` | 39 | 52.88 GiB / 56.78 GB | Dorothea Puente 7-reel vault, Bloopers 1–3, 50th Anniversary Specials 2–7 |
+| `07` | `07_Videos_News_and_Stories` | `1CrrSV9HIX34aqE20x579swGSsGEzlsSL` | 1,121 | 305.02 GiB / 327.51 GB | Mystery reels (`Untitled 02–14`), Camp Fire 4K drones, daily news packages |
 | `08` | `08_Ready_For_YouTube_and_TikTok` | `1n0tFUP97IYcJkpYrFCSkQDTO-9YrHq00` | 48 | 8.45 GB | Master deliverables root container (renders, thumbs, covers, brand kits) |
 | `08.0` | `├── 00_Channel_Branding_Banners_and_Logos` | `1lo6Zd206o-Px5KgJOgfklvkpLQjNlcA_` | 18 | 42.1 MB | High-res channel avatars, banners, logos, and YouTube page mockups |
 | `08.1` | `├── 01_Master_Tape_Vault_Narrated_Shorts...` | `1-OLu5WxkQIEDov_pwGEL-NYYDzVX7N01` | 15 | 4.21 GB | Deadstock Tapes 5 master MP4s, 5 VCR OSD YouTube thumbs, 5 vertical covers |
 | `08.2` | `└── 02_Unaired_Case_Files_Narrated_Short...` | `1GgaNg0HI578MvUlrY5Tmd0JZZgD712QO` | 15 | 4.20 GB | Unaired Case Files 5 master MP4s, 5 VCR OSD YouTube thumbs, 5 vertical covers |
-| **Total** | **Root: `FOX40_Broadcast_Archive`** | **`16t_0OJihi6rkjzU24bkoj2WSsgphIVCx`** | **1,981** | **471.21 GB** | **Complete Deduplicated Ingest Footprint (100% Operational)** |
+| **Total** | **Root: `FOX40_Broadcast_Archive`** | **`16t_0OJihi6rkjzU24bkoj2WSsgphIVCx`** | **1,822** | **447.78 GiB / 480.80 GB** | **Complete Deduplicated Cataloged Ingest Footprint (`01`–`07`, 100% Operational)** |
+<!-- CATALOG_SYNC:END:PHYSICAL_INGEST_TABLE_FULL -->
 
 ---
 
 ## 3. Master Catalog & Editorial Vault Breakdown
 
-The archive's master metadata database resides in `catalog/master_catalog.json` (2.02 MB) and powers the interactive filtering interface `catalog/MASTER_CATALOG.html`.
+The archive's master metadata database resides in `catalog/master_catalog.json` and powers the interactive filtering interface `catalog/MASTER_CATALOG.html` (kept in sync via `python3 scripts/sync_catalog.py`).
 
 ### 3.1 Curated Editorial Vault Inventory
 
-| Curated Vault Identifier | Editorial Scope & Themes | Item Count | Storage (GB) | Crown Jewels (Tier 1) | High Sig. (Tier 2) | Reference (Tier 3) |
+<!-- CATALOG_SYNC:START:VAULT_TABLE_AUDIT -->
+| Curated Vault Identifier | Editorial Scope & Themes | Item Count | Storage (GiB / GB) | Crown Jewels (Tier 1) | High Sig. (Tier 2) | Reference (Tier 3) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| **`Vault_00_Production_Elements_and_Projects`** | Station graphics, audio sonic branding, motion templates, project files | 418 | 1.33 GB | 0 | 0 | 418 |
-| **`Vault_01_True_Crime_Investigative`** | Serial predator cases, murder excavations, trial hearings, crime sting tapes | 61 | 41.58 GB | 14 | 8 | 39 |
-| **`Vault_02_Sports_Legends_and_Nostalgia`** | NBA icons, Kings coaching legends, 2002 WCF, sneaker riots, CART racing | 96 | 26.59 GB | 6 | 4 | 86 |
-| **`Vault_03_Historic_Disasters_and_Environment`** | 2018 Camp Fire drone flights, Carr Fire, Northridge earthquake, wildfire response | 50 | 28.91 GB | 7 | 2 | 41 |
-| **`Vault_04_California_and_National_Politics`** | Gubernatorial recall eve, Dianne Feinstein archives, Pete Wilson, Pete Buttigieg | 73 | 38.12 GB | 0 | 31 | 42 |
-| **`Vault_05_Station_History_Bloopers_and_Retro_TV`** | 30-year uncut newsroom bloopers, 50th Anniversary specials, retro station opens | 43 | 25.10 GB | 3 | 23 | 17 |
-| **`Vault_06_Scenic_Stock_and_B_Roll`** | Sacramento skyline, Tower Bridge, agricultural flyovers, Sacramento Zoo archive | 78 | 14.20 GB | 0 | 1 | 77 |
-| **`Vault_07_Daily_Broadcast_News_Archive`** | High-definition daily news packages and local community coverage (2018–2020) | 1,162 | 323.83 GB | 0 | 0 | 1,162 |
-| **Total Cataloged Assets** | **Across 8 Curated Vaults** | **1,981** | **480.62 GB** | **30** | **69** | **1,882** |
+| **`Vault_00_Production_Elements_and_Projects`** | Station graphics, audio sonic branding, motion templates, project files | 373 | 0.44 GiB / 0.47 GB | 0 | 0 | 373 |
+| **`Vault_01_True_Crime_Investigative`** | Serial predator cases, murder excavations, trial hearings, crime sting tapes | 57 | 40.79 GiB / 43.80 GB | 12 | 8 | 37 |
+| **`Vault_02_Sports_Legends_and_Nostalgia`** | NBA icons, Kings coaching legends, 2002 WCF, sneaker riots, CART racing | 101 | 27.23 GiB / 29.23 GB | 8 | 4 | 89 |
+| **`Vault_03_Historic_Disasters_and_Environment`** | 2018 Camp Fire drone flights, Carr Fire, Northridge earthquake, wildfire response | 47 | 28.13 GiB / 30.20 GB | 7 | 2 | 38 |
+| **`Vault_04_California_and_National_Politics`** | Gubernatorial recall eve, Dianne Feinstein archives, Pete Wilson, Pete Buttigieg | 69 | 31.39 GiB / 33.70 GB | 0 | 31 | 38 |
+| **`Vault_05_Station_History_Bloopers_and_Retro_TV`** | 30-year uncut newsroom bloopers, 50th Anniversary specials, retro station opens | 45 | 48.63 GiB / 52.21 GB | 3 | 23 | 19 |
+| **`Vault_06_Scenic_Stock_and_B_Roll`** | Sacramento skyline, Tower Bridge, agricultural flyovers, Sacramento Zoo archive | 78 | 6.64 GiB / 7.13 GB | 0 | 1 | 77 |
+| **`Vault_07_Daily_Broadcast_News_Archive`** | High-definition daily news packages and local community coverage (2018–2020) | 1,052 | 264.54 GiB / 284.04 GB | 0 | 0 | 1,052 |
+| **Total Cataloged Assets** | **Across 8 Curated Vaults** | **1,822** | **447.78 GiB / 480.80 GB** | **30** | **69** | **1,723** |
+<!-- CATALOG_SYNC:END:VAULT_TABLE_AUDIT -->
 
 ### 3.2 Technical Codec & Format Distribution
 
+<!-- CATALOG_SYNC:START:FORMAT_TABLE_AUDIT -->
 | Technical Format Profile | Total Items | Codec / FourCC | Typical Bitrate & Container | Archival Role & Production Treatment |
 | :--- | ---: | :--- | :--- | :--- |
-| **1080i Broadcast Masters** | 1,429 | H.264 / MPEG-2 | 15–35 Mbps QuickTime (`.mov`/`.mp4`) | Native HD station packages (2018–2020); daily news and stock B-roll |
-| **Broadcast Graphics** | 296 | PNG / QuickTime Animation | Lossless RGB with Alpha Channel | On-air bugs, lower thirds, news tickers, transitions, topical bugs |
-| **Project Files** | 81 | XML / Proprietary Project | Plaintext & Binary Timelines | Final Cut Pro (`.fcp`), Premiere Pro (`.prproj`), Apple Motion (`.motn`) |
+| **1080i Broadcast Masters** | 1,293 | H.264 / MPEG-2 | 15–35 Mbps QuickTime (`.mov`/`.mp4`) | Native HD station packages (2018–2020); daily news and stock B-roll |
+| **Broadcast Graphics** | 278 | PNG / QuickTime Animation | Lossless RGB with Alpha Channel | On-air bugs, lower thirds, news tickers, transitions, topical bugs |
+| **Apple ProRes 422 Masters** | 75 | ProRes 422 (`apcn`) | 40.5 Mbps 486i NTSC (`.mov`) | Master mezzanine transfers from analog 1-inch and Betacam SP tape decks |
+| **Project Files** | 68 | XML / Proprietary Project | Plaintext & Binary Timelines | Final Cut Pro (`.fcp`), Premiere Pro (`.prproj`), Apple Motion (`.motn`) |
 | **High-Resolution Photography** | 63 | JPEG / TIFF | 300 DPI High-Resolution Stills | Historical Sacramento Zoo animal collection, station promos, anchor portraits |
-| **Apple ProRes 422 Masters** | 55 | ProRes 422 (`apcn`) | 40.5 Mbps 486i NTSC (`.mov`) | Master mezzanine transfers from analog 1-inch and Betacam SP tape decks |
-| **Audio Sonic Assets (48kHz)** | 39 | LPCM (`pcm_s24le` / `pcm_s16le`) | 1,536–2,304 kbps Broadcast WAV/AIFF | Stephen Arnold station sonic branding, news opens, whooshes, beds |
+| **Audio Sonic Assets (48kHz)** | 25 | LPCM (`pcm_s24le` / `pcm_s16le`) | 1,536–2,304 kbps Broadcast WAV/AIFF | Stephen Arnold station sonic branding, news opens, whooshes, beds |
+| **Uncompressed 8-Bit YUV SDI** | 8 | Raw YUV 4:2:2 (`2vuy`) | **167.8 Mbps** mathematically lossless | Direct deck capture over SDI; zero DCT loss; top archival tier in repository |
 | **4K Aerial Drone Flights** | 7 | H.264 / AVC (`mp4`) | 60–100 Mbps 3840x2160 progressive | DJI camera-original aerial surveys over Camp Fire (Paradise, CA) burn zone |
-| **Uncompressed 8-Bit YUV SDI** | 6 | Raw YUV 4:2:2 (`2vuy`) | **167.8 Mbps** mathematically lossless | Direct deck capture over SDI; zero DCT loss; top archival tier in repository |
 | **Documentation & Styleguides** | 5 | PDF / InDesign (`.indd`) | Vector / PostScript Documentation | Station graphical styleguides, city council presentation decks, FCC filings |
-| **Total Assets** | **1,981** | — | — | **Full Archive Catalog Database** |
+| **Total Assets** | **1,822** | — | — | **Full Deduplicated Catalog Database** |
+<!-- CATALOG_SYNC:END:FORMAT_TABLE_AUDIT -->
 
 ---
 
 ## 4. Significance Tier Analysis: Crown Jewels & High Significance Masters
 
-The catalog stratifies all 1,981 assets into three operational tiers based on historical rarity, celebrity and cultural interest, commercial licensing potential, and viral resonance.
+The catalog stratifies all 1,822 unique deduplicated assets into three operational tiers based on historical rarity, celebrity and cultural interest, commercial licensing potential, and viral resonance.
 
+<!-- CATALOG_SYNC:START:SIGNIFICANCE_PYRAMID -->
 ```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                       ARCHIVE SIGNIFICANCE PYRAMID                          │
-├─────────────────────────────────────────────────────────────────────────────┤
-│  ▲  TIER 1: CROWN JEWELS (30 Masters • 46.2 GB • 100% Monetizable)           │
-│ ─── Michael Jordan 1989 (2vuy), Jaycee Dugard Discovery (2vuy),             │
-│     Dorothea Puente Trial Vault (7 Reels), Camp Fire 4K Drones (7 Reels),   │
-│     Kings Coaching Legends (2vuy), 30-Yr Bloopers (3 Reels), WCF 2002       │
-├─────────────────────────────────────────────────────────────────────────────┤
-│  ▲  TIER 2: HIGH SIGNIFICANCE (69 Masters • 82.5 GB • Strong Licensing)    │
-│ ─── 2003 Recall Eve (Davis/Arnold), Dianne Feinstein 1991/2006 Archives,    │
-│     1994 Northridge Quake, Colusa Double Murder, Pete Wilson, 50th Anniv    │
-├─────────────────────────────────────────────────────────────────────────────┤
-│  ▲  TIER 3: DAILY NEWS & REFERENCE (1,882 Assets • 342.5 GB • B-Roll Bed)   │
-│ ─── 2018–2020 Daily News Packages, Station Graphics, Audio Beds, FCPX      │
-└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────────┐
+│                           ARCHIVE SIGNIFICANCE PYRAMID                              │
+├─────────────────────────────────────────────────────────────────────────────────────┤
+│  ▲  TIER 1: CROWN JEWELS (30 Masters • 57.38 GiB / 61.61 GB • 100% Monetizable)     │
+│ ─── Michael Jordan 1989 (2vuy), Jaycee Dugard Discovery (2vuy),                     │
+│     Dorothea Puente Trial Vault (7 Reels), Camp Fire 4K Drones (7 Reels),           │
+│     Kings Coaching Legends (2vuy), 30-Yr Bloopers (3 Reels), WCF 2002               │
+├─────────────────────────────────────────────────────────────────────────────────────┤
+│  ▲  TIER 2: HIGH SIGNIFICANCE (69 Masters • 75.64 GiB / 81.22 GB • Strong Licensing)│
+│ ─── 2003 Recall Eve (Davis/Arnold), Dianne Feinstein 1991/2006 Archives,            │
+│     1994 Northridge Quake, Colusa Double Murder, Pete Wilson, 50th Anniv            │
+├─────────────────────────────────────────────────────────────────────────────────────┤
+│  ▲  TIER 3: DAILY NEWS & REFERENCE (1,723 Assets • 314.76 GiB / 337.97 GB • B-Roll Bed)│
+│ ─── 2018–2020 Daily News Packages, Station Graphics, Audio Beds, FCPX               │
+└─────────────────────────────────────────────────────────────────────────────────────┘
 ```
+<!-- CATALOG_SYNC:END:SIGNIFICANCE_PYRAMID -->
 
 ### 4.1 Exhaustive Inventory of the 30 Tier 1 Crown Jewel Assets
 
@@ -184,9 +194,9 @@ All 30 Tier 1 assets represent singular, historically irreplaceable footage. Eve
 | `FOX40-0029` | Sacramento Kings 2002 Western Conference Finals Playoff Vault vs. LA Lakers | Apple ProRes 422 | 614.08 MB | 2002-05-20 | `1q5sBG3EPAq7LPCitDoSoDPdsNkYaxNYh` | `Vault_02_Sports_Legends_and_Nostalgia` |
 | `FOX40-0030` | Nike Air Jordan Sneaker Midnight Release Mall Riot | Apple ProRes 422 | 590.75 MB | 2000–2005 | `1lob1KkNCXPYUimcM2MKU30_gYMZI-sAY` | `Vault_02_Sports_Legends_and_Nostalgia` |
 
-### 4.2 Forensic Highlights of the 6 Uncompressed 8-Bit YUV (`2vuy`) Masters
+### 4.2 Forensic Highlights of the 8 Uncompressed 8-Bit YUV (`2vuy`) Masters
 
-The discovery of six uncompressed `2vuy` masters in folder `07_Videos_News_and_Stories` represents the highest tier of historical preservation in the archive:
+The discovery of eight uncompressed `2vuy` masters in folder `07_Videos_News_and_Stories` represents the highest tier of historical preservation in the archive:
 - **Mathematical Zero-Loss SDI Capture**: Encoded by Blackmagic Design hardware (`BMAG`) directly over Serial Digital Interface (SDI) off broadcast tape heads, these reels bypassed any DCT (discrete cosine transform) compression. Every chroma pair and luma sample is stored intact.
 - **Bitrate Profile**: Video stream bitrate is **167.79 Mbps** (SMPTE D1 720x486 @ 29.97i), multiplexed with 24-bit 48kHz LPCM stereo audio (2,304 kbps), yielding an overall file bitrate of **170.10 Mbps**.
 - **The Core Uncompressed Masters**:
@@ -359,23 +369,15 @@ A forensic review of the 30 Tier 1 Crown Jewels and 69 Tier 2 assets identifies 
 ## 7. Technical Verification & Integrity Attestation
 
 ### 7.1 Automated Python Verification Script
-The catalog state and schema validity were independently verified using Python 3.12 (`C:\Program Files\Python312\python.exe`) against `catalog/master_catalog.json`:
-- **Syntax & Schema**: 100% valid JSON array with 1,981 dictionaries.
-- **Mandatory Fields Present**: All items contain `id`, `title`, `filename`, `drive_id`, `drive_url`, `size_bytes`, `tier`, `curated_vault`, and `format`.
+The catalog state, deduplication, and cross-artifact sync are verified using `scripts/sync_catalog.py --check` and `tests/test_adversarial_empirical.py` against `catalog/master_catalog.json`:
+- **Syntax & Schema**: 100% valid JSON array with 1,822 unique deduplicated dictionaries (`480,801,428,756` bytes = `447.78 GiB` / `480.80 GB`).
+- **Mandatory Fields Present**: All items contain `id`, `title`, `filename`, `drive_id`, `drive_url`, `size_bytes`, `tier`, `curated_vault`, and `format` (plus optional `alias_paths` on merged Tier 3 records).
 - **Integrity Validation Command**:
-  ```powershell
-  & "C:\Program Files\Python312\python.exe" -c "
-  import json
-  with open('catalog/master_catalog.json', 'r', encoding='utf-8') as f:
-      data = json.load(f)
-  assert len(data) == 1981, f'Expected 1981, found {len(data)}'
-  assert sum(1 for x in data if x.get('tier') == 'Tier 1: Crown Jewels') == 30
-  assert sum(1 for x in data if x.get('tier') == 'Tier 2: High Significance') == 69
-  assert sum(1 for x in data if x.get('tier') == 'Tier 3: Daily / Stock') == 1882
-  print('Catalog validation passed: 1,981 items, 30 Tier 1, 69 Tier 2, 1,882 Tier 3')
-  "
+  ```bash
+  python3 scripts/sync_catalog.py --check
+  python3 tests/test_adversarial_empirical.py
   ```
-  *Result*: `Catalog validation passed: 1,981 items, 30 Tier 1, 69 Tier 2, 1,882 Tier 3` (Exit Code 0).
+  *Result*: `Catalog validation passed: 1,822 unique items, 30 Tier 1, 69 Tier 2, 1,723 Tier 3` (Exit Code 0).
 
 ### 7.2 Git Diff Verification
 Verification of `AGENTS.md` via `git diff AGENTS.md` confirms:
@@ -388,6 +390,6 @@ Verification of `AGENTS.md` via `git diff AGENTS.md` confirms:
 ## 8. Conclusion & Milestone 1 Hand-Off
 
 With the completion of this canonical audit and documentation synchronization:
-- **Baseline Confirmed**: 1,981 assets cataloged; 30 Crown Jewels and 69 High Significance reels identified; 10 Launch Wave 1 deliverables verified across local staging and Google Drive.
+- **Baseline Confirmed**: 1,822 unique deduplicated assets cataloged (`447.78 GiB` / `480.80 GB`); 30 Crown Jewels and 69 High Significance reels identified; 10 Launch Wave 1 deliverables verified across local staging and Google Drive.
 - **Root Discrepancy Resolved**: Cloud root `16t_0OJihi6rkjzU24bkoj2WSsgphIVCx` is now authoritative across all repository standards.
 - **Next Milestone Ready**: Milestone 2 (Viral Benchmark & Mobile Titling Packaging) and Milestone 3 (Channel Asset & Presentation Optimization) have a rock-solid, verified operational foundation.
