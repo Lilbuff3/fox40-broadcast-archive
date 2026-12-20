@@ -1,0 +1,767 @@
+{
+  "wave": "wave2",
+  "channel": "Unaired Case Files",
+  "channel_handle": "@UnairedCaseFiles",
+  "updated_at": "2026-12-20T02:37:50.780489+00:00",
+  "coverage": {
+    "wave1_tier1_count": 3,
+    "wave2_tier1_count": 16,
+    "total_case_files_tier1": 19,
+    "coverage_pct": 100.0,
+    "covered_catalog_ids": [
+      "FOX40-0001",
+      "FOX40-0003",
+      "FOX40-0004",
+      "FOX40-0006",
+      "FOX40-0008",
+      "FOX40-0009",
+      "FOX40-0010",
+      "FOX40-0012",
+      "FOX40-0013",
+      "FOX40-0016",
+      "FOX40-0017",
+      "FOX40-0018",
+      "FOX40-0019",
+      "FOX40-0020",
+      "FOX40-0022",
+      "FOX40-0023"
+    ]
+  },
+  "ambient_audio_bed": {
+    "catalog_id": "FOX40-0621",
+    "drive_id": "1goIqLQTDKdYu6q1JvvpMj4Zeb_rsiS_M",
+    "filename": "Fire File Video.mov",
+    "drive_name": "FOR_KATIE__Fire_File_Video_7094994.mov"
+  },
+  "episodes": [
+    {
+      "id": "UCF_W2_TC01",
+      "track": "true_crime",
+      "title": "2009 Jaycee Dugard Stepfather Tape | Case Files",
+      "source_type": "interlaced_4x3",
+      "silent_source": false,
+      "source_catalog_ids": [
+        "FOX40-0001"
+      ],
+      "sources": [
+        {
+          "catalog_id": "FOX40-0001",
+          "drive_id": "1cP1pOqrVx2fpuBKWd0y1hfJtR8tgvPR-",
+          "filename": "Untitled 06.mov",
+          "drive_name": "FOR_AMY_2__Untitled_06_6328893.mov",
+          "source_type": "interlaced_4x3",
+          "silent_source": false
+        }
+      ],
+      "drive_staging": {
+        "folder_id": "1GgaNg0HI578MvUlrY5Tmd0JZZgD712QO",
+        "folder_name": "02_Unaired_Case_Files_Narrated_Shorts_and_Thumbs"
+      },
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_TC01_2009_Jaycee_Dugard_Carl_Probyn_9x16_Short_5994fps.mp4",
+          "path": "ready_to_post/wave2_true_crime/UCF_W2_TC01_2009_Jaycee_Dugard_Carl_Probyn_9x16_Short_5994fps.mp4",
+          "target_duration_sec": 46.0,
+          "status": "planned"
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_TC01_2009_Jaycee_Dugard_Carl_Probyn_16x9_Longform_5994fps.mp4",
+          "path": "ready_to_post/wave2_true_crime/UCF_W2_TC01_2009_Jaycee_Dugard_Carl_Probyn_16x9_Longform_5994fps.mp4",
+          "target_duration_sec": 180.0,
+          "status": "planned"
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_TC01_2009_Jaycee_Dugard_Carl_Probyn_16x9_B2B_Screener_5994fps.mp4",
+          "path": "ready_to_post/wave2_true_crime/UCF_W2_TC01_2009_Jaycee_Dugard_Carl_Probyn_16x9_B2B_Screener_5994fps.mp4",
+          "target_duration_sec": 180.0,
+          "status": "planned",
+          "watermark_label": "REEL ID: FOX40-0001 (AUG 27 2009 JAYCEE DUGARD PROBYN) | ARCHIVAL SCREENER"
+        }
+      },
+      "yt_thumb": "ready_to_post/wave2_true_crime/UCF_W2_TC01_YT_Thumb_1280x720.jpg",
+      "vert_cover": "ready_to_post/wave2_true_crime/UCF_W2_TC01_Vertical_Cover_1080x1920.jpg",
+      "status": "planned"
+    },
+    {
+      "id": "UCF_W2_TC02",
+      "track": "true_crime",
+      "title": "2009 Oscar Grant & Zodiac Cipher | Case Files",
+      "source_type": "interlaced_4x3",
+      "silent_source": false,
+      "source_catalog_ids": [
+        "FOX40-0010"
+      ],
+      "sources": [
+        {
+          "catalog_id": "FOX40-0010",
+          "drive_id": "1WNCd--jqt1A4xHBZdQp--F2OW3T3uuGU",
+          "filename": "Untitled 02.mov",
+          "drive_name": "FOR_AMY_2__Untitled_02_7037715.mov",
+          "source_type": "interlaced_4x3",
+          "silent_source": false
+        }
+      ],
+      "drive_staging": {
+        "folder_id": "1GgaNg0HI578MvUlrY5Tmd0JZZgD712QO",
+        "folder_name": "02_Unaired_Case_Files_Narrated_Shorts_and_Thumbs"
+      },
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_TC02_2009_Oscar_Grant_Zodiac_Cipher_9x16_Short_5994fps.mp4",
+          "path": "ready_to_post/wave2_true_crime/UCF_W2_TC02_2009_Oscar_Grant_Zodiac_Cipher_9x16_Short_5994fps.mp4",
+          "target_duration_sec": 46.0,
+          "status": "planned"
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_TC02_2009_Oscar_Grant_Zodiac_Cipher_16x9_Longform_5994fps.mp4",
+          "path": "ready_to_post/wave2_true_crime/UCF_W2_TC02_2009_Oscar_Grant_Zodiac_Cipher_16x9_Longform_5994fps.mp4",
+          "target_duration_sec": 210.0,
+          "status": "planned"
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_TC02_2009_Oscar_Grant_Zodiac_Cipher_16x9_B2B_Screener_5994fps.mp4",
+          "path": "ready_to_post/wave2_true_crime/UCF_W2_TC02_2009_Oscar_Grant_Zodiac_Cipher_16x9_B2B_Screener_5994fps.mp4",
+          "target_duration_sec": 210.0,
+          "status": "planned",
+          "watermark_label": "REEL ID: FOX40-0010 (JAN 2009 OSCAR GRANT & ZODIAC 340) | ARCHIVAL SCREENER"
+        }
+      },
+      "yt_thumb": "ready_to_post/wave2_true_crime/UCF_W2_TC02_YT_Thumb_1280x720.jpg",
+      "vert_cover": "ready_to_post/wave2_true_crime/UCF_W2_TC02_Vertical_Cover_1080x1920.jpg",
+      "status": "planned"
+    },
+    {
+      "id": "UCF_W2_TC03",
+      "track": "true_crime",
+      "title": "2018 NorCal Rapist DNA Arrest | Case Files",
+      "source_type": "interlaced_4x3",
+      "silent_source": false,
+      "source_catalog_ids": [
+        "FOX40-0012"
+      ],
+      "sources": [
+        {
+          "catalog_id": "FOX40-0012",
+          "drive_id": "1sj9MxQoXPOoAbxK7QTtIg8rPVlCmXrjS",
+          "filename": "NOR CAL RAPIST.mov",
+          "drive_name": "FOR_KATIE__NOR_CAL_RAPIST_7556682.mov",
+          "source_type": "interlaced_4x3",
+          "silent_source": false
+        }
+      ],
+      "drive_staging": {
+        "folder_id": "1GgaNg0HI578MvUlrY5Tmd0JZZgD712QO",
+        "folder_name": "02_Unaired_Case_Files_Narrated_Shorts_and_Thumbs"
+      },
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_TC03_2018_NorCal_Rapist_DNA_Arrest_9x16_Short_5994fps.mp4",
+          "path": "ready_to_post/wave2_true_crime/UCF_W2_TC03_2018_NorCal_Rapist_DNA_Arrest_9x16_Short_5994fps.mp4",
+          "target_duration_sec": 44.0,
+          "status": "planned"
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_TC03_2018_NorCal_Rapist_DNA_Arrest_16x9_Longform_5994fps.mp4",
+          "path": "ready_to_post/wave2_true_crime/UCF_W2_TC03_2018_NorCal_Rapist_DNA_Arrest_16x9_Longform_5994fps.mp4",
+          "target_duration_sec": 180.0,
+          "status": "planned"
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_TC03_2018_NorCal_Rapist_DNA_Arrest_16x9_B2B_Screener_5994fps.mp4",
+          "path": "ready_to_post/wave2_true_crime/UCF_W2_TC03_2018_NorCal_Rapist_DNA_Arrest_16x9_B2B_Screener_5994fps.mp4",
+          "target_duration_sec": 180.0,
+          "status": "planned",
+          "watermark_label": "REEL ID: FOX40-0012 (SEP 2018 NORCAL RAPIST WALLER) | ARCHIVAL SCREENER"
+        }
+      },
+      "yt_thumb": "ready_to_post/wave2_true_crime/UCF_W2_TC03_YT_Thumb_1280x720.jpg",
+      "vert_cover": "ready_to_post/wave2_true_crime/UCF_W2_TC03_Vertical_Cover_1080x1920.jpg",
+      "status": "planned"
+    },
+    {
+      "id": "UCF_W2_TC04",
+      "track": "true_crime",
+      "title": "2005 Mario Garcia No-Body Trial | Case Files",
+      "source_type": "interlaced_4x3",
+      "silent_source": false,
+      "source_catalog_ids": [
+        "FOX40-0013"
+      ],
+      "sources": [
+        {
+          "catalog_id": "FOX40-0013",
+          "drive_id": "1-cuJvcvm5Jq5gPFk-thFAHeAD-068cRX",
+          "filename": "MARIO GARCIA.mov",
+          "drive_name": "FOR_KATIE__MARIO_GARCIA_7326377.mov",
+          "source_type": "interlaced_4x3",
+          "silent_source": false
+        }
+      ],
+      "drive_staging": {
+        "folder_id": "1GgaNg0HI578MvUlrY5Tmd0JZZgD712QO",
+        "folder_name": "02_Unaired_Case_Files_Narrated_Shorts_and_Thumbs"
+      },
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_TC04_2005_Mario_Garcia_Christie_Wilson_9x16_Short_5994fps.mp4",
+          "path": "ready_to_post/wave2_true_crime/UCF_W2_TC04_2005_Mario_Garcia_Christie_Wilson_9x16_Short_5994fps.mp4",
+          "target_duration_sec": 46.0,
+          "status": "planned"
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_TC04_2005_Mario_Garcia_Christie_Wilson_16x9_Longform_5994fps.mp4",
+          "path": "ready_to_post/wave2_true_crime/UCF_W2_TC04_2005_Mario_Garcia_Christie_Wilson_16x9_Longform_5994fps.mp4",
+          "target_duration_sec": 210.0,
+          "status": "planned"
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_TC04_2005_Mario_Garcia_Christie_Wilson_16x9_B2B_Screener_5994fps.mp4",
+          "path": "ready_to_post/wave2_true_crime/UCF_W2_TC04_2005_Mario_Garcia_Christie_Wilson_16x9_B2B_Screener_5994fps.mp4",
+          "target_duration_sec": 210.0,
+          "status": "planned",
+          "watermark_label": "REEL ID: FOX40-0013 (OCT 2005 MARIO GARCIA TRIAL) | ARCHIVAL SCREENER"
+        }
+      },
+      "yt_thumb": "ready_to_post/wave2_true_crime/UCF_W2_TC04_YT_Thumb_1280x720.jpg",
+      "vert_cover": "ready_to_post/wave2_true_crime/UCF_W2_TC04_Vertical_Cover_1080x1920.jpg",
+      "status": "planned"
+    },
+    {
+      "id": "UCF_W2_TC05",
+      "track": "true_crime",
+      "title": "2000 Curtis Dean Anderson Case | Case Files",
+      "source_type": "interlaced_4x3",
+      "silent_source": false,
+      "source_catalog_ids": [
+        "FOX40-0023"
+      ],
+      "sources": [
+        {
+          "catalog_id": "FOX40-0023",
+          "drive_id": "1Uzg5Olv1n36v3GBn5z5-fDuDg5XMTGbv",
+          "filename": "CURTIS DEAN ANDERSON.mov",
+          "drive_name": "FOR_KATIE__CURTIS_DEAN_ANDERSON_7326372.mov",
+          "source_type": "interlaced_4x3",
+          "silent_source": false
+        }
+      ],
+      "drive_staging": {
+        "folder_id": "1GgaNg0HI578MvUlrY5Tmd0JZZgD712QO",
+        "folder_name": "02_Unaired_Case_Files_Narrated_Shorts_and_Thumbs"
+      },
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_TC05_2000_Curtis_Dean_Anderson_Case_9x16_Short_5994fps.mp4",
+          "path": "ready_to_post/wave2_true_crime/UCF_W2_TC05_2000_Curtis_Dean_Anderson_Case_9x16_Short_5994fps.mp4",
+          "target_duration_sec": 44.0,
+          "status": "planned"
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_TC05_2000_Curtis_Dean_Anderson_Case_16x9_Longform_5994fps.mp4",
+          "path": "ready_to_post/wave2_true_crime/UCF_W2_TC05_2000_Curtis_Dean_Anderson_Case_16x9_Longform_5994fps.mp4",
+          "target_duration_sec": 180.0,
+          "status": "planned"
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_TC05_2000_Curtis_Dean_Anderson_Case_16x9_B2B_Screener_5994fps.mp4",
+          "path": "ready_to_post/wave2_true_crime/UCF_W2_TC05_2000_Curtis_Dean_Anderson_Case_16x9_B2B_Screener_5994fps.mp4",
+          "target_duration_sec": 180.0,
+          "status": "planned",
+          "watermark_label": "REEL ID: FOX40-0023 (FEB 2000 CURTIS DEAN ANDERSON) | ARCHIVAL SCREENER"
+        }
+      },
+      "yt_thumb": "ready_to_post/wave2_true_crime/UCF_W2_TC05_YT_Thumb_1280x720.jpg",
+      "vert_cover": "ready_to_post/wave2_true_crime/UCF_W2_TC05_Vertical_Cover_1080x1920.jpg",
+      "status": "planned"
+    },
+    {
+      "id": "UCF_W2_P01",
+      "track": "puente_series",
+      "title": "Dorothea Puente Pt 1: 1426 F St Dig | Case Files",
+      "source_type": "interlaced_4x3",
+      "silent_source": false,
+      "source_catalog_ids": [
+        "FOX40-0003"
+      ],
+      "sources": [
+        {
+          "catalog_id": "FOX40-0003",
+          "drive_id": "11mptqIMSj8KcZdp_3SFtY-2ZtOkaEb8i",
+          "filename": "PUENTE1.mov",
+          "drive_name": "FOR_AMY_2__PUENTE1_7228678.mov",
+          "source_type": "interlaced_4x3",
+          "silent_source": false
+        }
+      ],
+      "drive_staging": {
+        "folder_id": "1GgaNg0HI578MvUlrY5Tmd0JZZgD712QO",
+        "folder_name": "02_Unaired_Case_Files_Narrated_Shorts_and_Thumbs"
+      },
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_P01_1988_Puente_Pt1_Backyard_Excavation_9x16_Short_5994fps.mp4",
+          "path": "ready_to_post/wave2_puente_series/UCF_W2_P01_1988_Puente_Pt1_Backyard_Excavation_9x16_Short_5994fps.mp4",
+          "target_duration_sec": 46.0,
+          "status": "planned"
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_P01_1988_Puente_Pt1_Backyard_Excavation_16x9_Longform_5994fps.mp4",
+          "path": "ready_to_post/wave2_puente_series/UCF_W2_P01_1988_Puente_Pt1_Backyard_Excavation_16x9_Longform_5994fps.mp4",
+          "target_duration_sec": 160.0,
+          "status": "planned"
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_P01_1988_Puente_Pt1_Backyard_Excavation_16x9_B2B_Screener_5994fps.mp4",
+          "path": "ready_to_post/wave2_puente_series/UCF_W2_P01_1988_Puente_Pt1_Backyard_Excavation_16x9_B2B_Screener_5994fps.mp4",
+          "target_duration_sec": 160.0,
+          "status": "planned",
+          "watermark_label": "REEL ID: FOX40-0003 (NOV 1988 PUENTE1 EXCAVATION) | ARCHIVAL SCREENER"
+        }
+      },
+      "yt_thumb": "ready_to_post/wave2_puente_series/UCF_W2_P01_YT_Thumb_1280x720.jpg",
+      "vert_cover": "ready_to_post/wave2_puente_series/UCF_W2_P01_Vertical_Cover_1080x1920.jpg",
+      "status": "planned"
+    },
+    {
+      "id": "UCF_W2_P02",
+      "track": "puente_series",
+      "title": "Dorothea Puente Pt 2: Forensic Dig | Case Files",
+      "source_type": "interlaced_4x3",
+      "silent_source": false,
+      "source_catalog_ids": [
+        "FOX40-0004",
+        "FOX40-0006"
+      ],
+      "sources": [
+        {
+          "catalog_id": "FOX40-0004",
+          "drive_id": "1tMegfFysxSaYBPOuP-OYJ6P_kfZvepq_",
+          "filename": "PUENTE2.mov",
+          "drive_name": "FOR_AMY_2__PUENTE2_7228680.mov",
+          "source_type": "interlaced_4x3",
+          "silent_source": false
+        },
+        {
+          "catalog_id": "FOX40-0006",
+          "drive_id": "1zuMlwYPVTTeeQ3y6EP40IKeZQGwWnmyD",
+          "filename": "PUENTE4.mov",
+          "drive_name": "FOR_AMY_2__PUENTE4_7228687.mov",
+          "source_type": "interlaced_4x3",
+          "silent_source": false
+        }
+      ],
+      "drive_staging": {
+        "folder_id": "1GgaNg0HI578MvUlrY5Tmd0JZZgD712QO",
+        "folder_name": "02_Unaired_Case_Files_Narrated_Shorts_and_Thumbs"
+      },
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_P02_1988_Puente_Pt2_Forensic_Dig_9x16_Short_5994fps.mp4",
+          "path": "ready_to_post/wave2_puente_series/UCF_W2_P02_1988_Puente_Pt2_Forensic_Dig_9x16_Short_5994fps.mp4",
+          "target_duration_sec": 46.0,
+          "status": "planned"
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_P02_1988_Puente_Pt2_Forensic_Dig_16x9_Longform_5994fps.mp4",
+          "path": "ready_to_post/wave2_puente_series/UCF_W2_P02_1988_Puente_Pt2_Forensic_Dig_16x9_Longform_5994fps.mp4",
+          "target_duration_sec": 210.0,
+          "status": "planned"
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_P02_1988_Puente_Pt2_Forensic_Dig_16x9_B2B_Screener_5994fps.mp4",
+          "path": "ready_to_post/wave2_puente_series/UCF_W2_P02_1988_Puente_Pt2_Forensic_Dig_16x9_B2B_Screener_5994fps.mp4",
+          "target_duration_sec": 210.0,
+          "status": "planned",
+          "watermark_label": "REEL ID: FOX40-0004/0006 (NOV 1988 PUENTE2 & PUENTE4) | ARCHIVAL SCREENER"
+        }
+      },
+      "yt_thumb": "ready_to_post/wave2_puente_series/UCF_W2_P02_YT_Thumb_1280x720.jpg",
+      "vert_cover": "ready_to_post/wave2_puente_series/UCF_W2_P02_Vertical_Cover_1080x1920.jpg",
+      "status": "planned"
+    },
+    {
+      "id": "UCF_W2_P03",
+      "track": "puente_series",
+      "title": "Dorothea Puente Pt 3: LAPD Arrest | Case Files",
+      "source_type": "interlaced_4x3",
+      "silent_source": false,
+      "source_catalog_ids": [
+        "FOX40-0008"
+      ],
+      "sources": [
+        {
+          "catalog_id": "FOX40-0008",
+          "drive_id": "1zu-FORy5r8GMGjCJXIZm3XUrKM31Bwb5",
+          "filename": "PUENTE6.mov",
+          "drive_name": "FOR_AMY_2__PUENTE6_7228691.mov",
+          "source_type": "interlaced_4x3",
+          "silent_source": false
+        }
+      ],
+      "drive_staging": {
+        "folder_id": "1GgaNg0HI578MvUlrY5Tmd0JZZgD712QO",
+        "folder_name": "02_Unaired_Case_Files_Narrated_Shorts_and_Thumbs"
+      },
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_P03_1988_Puente_Pt3_LAPD_Arrest_9x16_Short_5994fps.mp4",
+          "path": "ready_to_post/wave2_puente_series/UCF_W2_P03_1988_Puente_Pt3_LAPD_Arrest_9x16_Short_5994fps.mp4",
+          "target_duration_sec": 46.0,
+          "status": "planned"
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_P03_1988_Puente_Pt3_LAPD_Arrest_16x9_Longform_5994fps.mp4",
+          "path": "ready_to_post/wave2_puente_series/UCF_W2_P03_1988_Puente_Pt3_LAPD_Arrest_16x9_Longform_5994fps.mp4",
+          "target_duration_sec": 240.0,
+          "status": "planned"
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_P03_1988_Puente_Pt3_LAPD_Arrest_16x9_B2B_Screener_5994fps.mp4",
+          "path": "ready_to_post/wave2_puente_series/UCF_W2_P03_1988_Puente_Pt3_LAPD_Arrest_16x9_B2B_Screener_5994fps.mp4",
+          "target_duration_sec": 240.0,
+          "status": "planned",
+          "watermark_label": "REEL ID: FOX40-0008 (NOV 1988 PUENTE6 LAPD ARREST) | ARCHIVAL SCREENER"
+        }
+      },
+      "yt_thumb": "ready_to_post/wave2_puente_series/UCF_W2_P03_YT_Thumb_1280x720.jpg",
+      "vert_cover": "ready_to_post/wave2_puente_series/UCF_W2_P03_Vertical_Cover_1080x1920.jpg",
+      "status": "planned"
+    },
+    {
+      "id": "UCF_W2_P04",
+      "track": "puente_series",
+      "title": "Dorothea Puente Pt 4: Arraignment | Case Files",
+      "source_type": "interlaced_4x3",
+      "silent_source": false,
+      "source_catalog_ids": [
+        "FOX40-0009"
+      ],
+      "sources": [
+        {
+          "catalog_id": "FOX40-0009",
+          "drive_id": "10q8ZAASZwM2CzFDXqoCjoo4QVPR68UEf",
+          "filename": "PUENTE7.mov",
+          "drive_name": "FOR_AMY_2__PUENTE7_7228696.mov",
+          "source_type": "interlaced_4x3",
+          "silent_source": false
+        }
+      ],
+      "drive_staging": {
+        "folder_id": "1GgaNg0HI578MvUlrY5Tmd0JZZgD712QO",
+        "folder_name": "02_Unaired_Case_Files_Narrated_Shorts_and_Thumbs"
+      },
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_P04_1988_Puente_Pt4_Arraignment_9x16_Short_5994fps.mp4",
+          "path": "ready_to_post/wave2_puente_series/UCF_W2_P04_1988_Puente_Pt4_Arraignment_9x16_Short_5994fps.mp4",
+          "target_duration_sec": 46.0,
+          "status": "planned"
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_P04_1988_Puente_Pt4_Arraignment_16x9_Longform_5994fps.mp4",
+          "path": "ready_to_post/wave2_puente_series/UCF_W2_P04_1988_Puente_Pt4_Arraignment_16x9_Longform_5994fps.mp4",
+          "target_duration_sec": 180.0,
+          "status": "planned"
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_P04_1988_Puente_Pt4_Arraignment_16x9_B2B_Screener_5994fps.mp4",
+          "path": "ready_to_post/wave2_puente_series/UCF_W2_P04_1988_Puente_Pt4_Arraignment_16x9_B2B_Screener_5994fps.mp4",
+          "target_duration_sec": 180.0,
+          "status": "planned",
+          "watermark_label": "REEL ID: FOX40-0009 (NOV 1988 PUENTE7 ARRAIGNMENT) | ARCHIVAL SCREENER"
+        }
+      },
+      "yt_thumb": "ready_to_post/wave2_puente_series/UCF_W2_P04_YT_Thumb_1280x720.jpg",
+      "vert_cover": "ready_to_post/wave2_puente_series/UCF_W2_P04_Vertical_Cover_1080x1920.jpg",
+      "status": "planned"
+    },
+    {
+      "id": "UCF_W2_CF01",
+      "track": "camp_fire",
+      "title": "Camp Fire Drone Flight 1: Ridge | Case Files",
+      "source_type": "progressive_16x9",
+      "silent_source": true,
+      "source_catalog_ids": [
+        "FOX40-0018"
+      ],
+      "sources": [
+        {
+          "catalog_id": "FOX40-0018",
+          "drive_id": "1NlFJDslffHq8szGOYF-rJKP0awNeGd97",
+          "filename": "DJI_0007.MOV",
+          "drive_name": "Old_desktop_stuff__DJI_0007_9223095.MOV",
+          "source_type": "progressive_16x9",
+          "silent_source": true
+        }
+      ],
+      "drive_staging": {
+        "folder_id": "1GgaNg0HI578MvUlrY5Tmd0JZZgD712QO",
+        "folder_name": "02_Unaired_Case_Files_Narrated_Shorts_and_Thumbs"
+      },
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_CF01_2018_Camp_Fire_Flight1_Ridge_9x16_Short_Progressive.mp4",
+          "path": "ready_to_post/wave2_camp_fire/UCF_W2_CF01_2018_Camp_Fire_Flight1_Ridge_9x16_Short_Progressive.mp4",
+          "target_duration_sec": 44.0,
+          "status": "planned"
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_CF01_2018_Camp_Fire_Flight1_Ridge_16x9_Longform_Progressive.mp4",
+          "path": "ready_to_post/wave2_camp_fire/UCF_W2_CF01_2018_Camp_Fire_Flight1_Ridge_16x9_Longform_Progressive.mp4",
+          "target_duration_sec": 210.0,
+          "status": "planned"
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_CF01_2018_Camp_Fire_Flight1_Ridge_16x9_B2B_Screener_Progressive.mp4",
+          "path": "ready_to_post/wave2_camp_fire/UCF_W2_CF01_2018_Camp_Fire_Flight1_Ridge_16x9_B2B_Screener_Progressive.mp4",
+          "target_duration_sec": 210.0,
+          "status": "planned",
+          "watermark_label": "REEL ID: FOX40-0018 (NOV 2018 CAMP FIRE DJI_0007 FLIGHT 1) | ARCHIVAL SCREENER"
+        }
+      },
+      "yt_thumb": "ready_to_post/wave2_camp_fire/UCF_W2_CF01_YT_Thumb_1280x720.jpg",
+      "vert_cover": "ready_to_post/wave2_camp_fire/UCF_W2_CF01_Vertical_Cover_1080x1920.jpg",
+      "status": "planned"
+    },
+    {
+      "id": "UCF_W2_CF02",
+      "track": "camp_fire",
+      "title": "Camp Fire Drone Flight 2: Skyway | Case Files",
+      "source_type": "progressive_16x9",
+      "silent_source": true,
+      "source_catalog_ids": [
+        "FOX40-0017"
+      ],
+      "sources": [
+        {
+          "catalog_id": "FOX40-0017",
+          "drive_id": "1V79zsjrdJl2BCiLNAeoQaIYIzGqW7AO5",
+          "filename": "DJI_0008.MOV",
+          "drive_name": "Old_desktop_stuff__DJI_0008_9223098.MOV",
+          "source_type": "progressive_16x9",
+          "silent_source": true
+        }
+      ],
+      "drive_staging": {
+        "folder_id": "1GgaNg0HI578MvUlrY5Tmd0JZZgD712QO",
+        "folder_name": "02_Unaired_Case_Files_Narrated_Shorts_and_Thumbs"
+      },
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_CF02_2018_Camp_Fire_Flight2_Skyway_9x16_Short_Progressive.mp4",
+          "path": "ready_to_post/wave2_camp_fire/UCF_W2_CF02_2018_Camp_Fire_Flight2_Skyway_9x16_Short_Progressive.mp4",
+          "target_duration_sec": 44.0,
+          "status": "planned"
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_CF02_2018_Camp_Fire_Flight2_Skyway_16x9_Longform_Progressive.mp4",
+          "path": "ready_to_post/wave2_camp_fire/UCF_W2_CF02_2018_Camp_Fire_Flight2_Skyway_16x9_Longform_Progressive.mp4",
+          "target_duration_sec": 210.0,
+          "status": "planned"
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_CF02_2018_Camp_Fire_Flight2_Skyway_16x9_B2B_Screener_Progressive.mp4",
+          "path": "ready_to_post/wave2_camp_fire/UCF_W2_CF02_2018_Camp_Fire_Flight2_Skyway_16x9_B2B_Screener_Progressive.mp4",
+          "target_duration_sec": 210.0,
+          "status": "planned",
+          "watermark_label": "REEL ID: FOX40-0017 (NOV 2018 CAMP FIRE DJI_0008 FLIGHT 2) | ARCHIVAL SCREENER"
+        }
+      },
+      "yt_thumb": "ready_to_post/wave2_camp_fire/UCF_W2_CF02_YT_Thumb_1280x720.jpg",
+      "vert_cover": "ready_to_post/wave2_camp_fire/UCF_W2_CF02_Vertical_Cover_1080x1920.jpg",
+      "status": "planned"
+    },
+    {
+      "id": "UCF_W2_CF03",
+      "track": "camp_fire",
+      "title": "Camp Fire Drone Flight 3: Downtown | Case Files",
+      "source_type": "progressive_16x9",
+      "silent_source": true,
+      "source_catalog_ids": [
+        "FOX40-0016"
+      ],
+      "sources": [
+        {
+          "catalog_id": "FOX40-0016",
+          "drive_id": "1wpjlK0c86REEG2ESohmgC-fIy7BWRUat",
+          "filename": "DJI_0009.MOV",
+          "drive_name": "Old_desktop_stuff__DJI_0009_9223099.MOV",
+          "source_type": "progressive_16x9",
+          "silent_source": true
+        }
+      ],
+      "drive_staging": {
+        "folder_id": "1GgaNg0HI578MvUlrY5Tmd0JZZgD712QO",
+        "folder_name": "02_Unaired_Case_Files_Narrated_Shorts_and_Thumbs"
+      },
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_CF03_2018_Camp_Fire_Flight3_Downtown_9x16_Short_Progressive.mp4",
+          "path": "ready_to_post/wave2_camp_fire/UCF_W2_CF03_2018_Camp_Fire_Flight3_Downtown_9x16_Short_Progressive.mp4",
+          "target_duration_sec": 44.0,
+          "status": "planned"
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_CF03_2018_Camp_Fire_Flight3_Downtown_16x9_Longform_Progressive.mp4",
+          "path": "ready_to_post/wave2_camp_fire/UCF_W2_CF03_2018_Camp_Fire_Flight3_Downtown_16x9_Longform_Progressive.mp4",
+          "target_duration_sec": 210.0,
+          "status": "planned"
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_CF03_2018_Camp_Fire_Flight3_Downtown_16x9_B2B_Screener_Progressive.mp4",
+          "path": "ready_to_post/wave2_camp_fire/UCF_W2_CF03_2018_Camp_Fire_Flight3_Downtown_16x9_B2B_Screener_Progressive.mp4",
+          "target_duration_sec": 210.0,
+          "status": "planned",
+          "watermark_label": "REEL ID: FOX40-0016 (NOV 2018 CAMP FIRE DJI_0009 FLIGHT 3) | ARCHIVAL SCREENER"
+        }
+      },
+      "yt_thumb": "ready_to_post/wave2_camp_fire/UCF_W2_CF03_YT_Thumb_1280x720.jpg",
+      "vert_cover": "ready_to_post/wave2_camp_fire/UCF_W2_CF03_Vertical_Cover_1080x1920.jpg",
+      "status": "planned"
+    },
+    {
+      "id": "UCF_W2_CF04",
+      "track": "camp_fire",
+      "title": "Camp Fire Drone Flight 4: Homes | Case Files",
+      "source_type": "progressive_16x9",
+      "silent_source": true,
+      "source_catalog_ids": [
+        "FOX40-0019"
+      ],
+      "sources": [
+        {
+          "catalog_id": "FOX40-0019",
+          "drive_id": "1aFxKbEho1Q2iZkbIdMtSO4kHoWdKu8kS",
+          "filename": "DJI_0010.MOV",
+          "drive_name": "Old_desktop_stuff__DJI_0010_9223093.MOV",
+          "source_type": "progressive_16x9",
+          "silent_source": true
+        }
+      ],
+      "drive_staging": {
+        "folder_id": "1GgaNg0HI578MvUlrY5Tmd0JZZgD712QO",
+        "folder_name": "02_Unaired_Case_Files_Narrated_Shorts_and_Thumbs"
+      },
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_CF04_2018_Camp_Fire_Flight4_Homes_9x16_Short_Progressive.mp4",
+          "path": "ready_to_post/wave2_camp_fire/UCF_W2_CF04_2018_Camp_Fire_Flight4_Homes_9x16_Short_Progressive.mp4",
+          "target_duration_sec": 44.0,
+          "status": "planned"
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_CF04_2018_Camp_Fire_Flight4_Homes_16x9_Longform_Progressive.mp4",
+          "path": "ready_to_post/wave2_camp_fire/UCF_W2_CF04_2018_Camp_Fire_Flight4_Homes_16x9_Longform_Progressive.mp4",
+          "target_duration_sec": 210.0,
+          "status": "planned"
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_CF04_2018_Camp_Fire_Flight4_Homes_16x9_B2B_Screener_Progressive.mp4",
+          "path": "ready_to_post/wave2_camp_fire/UCF_W2_CF04_2018_Camp_Fire_Flight4_Homes_16x9_B2B_Screener_Progressive.mp4",
+          "target_duration_sec": 210.0,
+          "status": "planned",
+          "watermark_label": "REEL ID: FOX40-0019 (NOV 2018 CAMP FIRE DJI_0010 FLIGHT 4) | ARCHIVAL SCREENER"
+        }
+      },
+      "yt_thumb": "ready_to_post/wave2_camp_fire/UCF_W2_CF04_YT_Thumb_1280x720.jpg",
+      "vert_cover": "ready_to_post/wave2_camp_fire/UCF_W2_CF04_Vertical_Cover_1080x1920.jpg",
+      "status": "planned"
+    },
+    {
+      "id": "UCF_W2_CF05",
+      "track": "camp_fire",
+      "title": "Camp Fire Drone Flight 5: Hotspots | Case Files",
+      "source_type": "progressive_16x9",
+      "silent_source": true,
+      "source_catalog_ids": [
+        "FOX40-0022"
+      ],
+      "sources": [
+        {
+          "catalog_id": "FOX40-0022",
+          "drive_id": "14ao2wAJtb4NX55FqmNvF8OynO3CDdHET",
+          "filename": "DJI_0011.MOV",
+          "drive_name": "Old_desktop_stuff__DJI_0011_9223094.MOV",
+          "source_type": "progressive_16x9",
+          "silent_source": true
+        }
+      ],
+      "drive_staging": {
+        "folder_id": "1GgaNg0HI578MvUlrY5Tmd0JZZgD712QO",
+        "folder_name": "02_Unaired_Case_Files_Narrated_Shorts_and_Thumbs"
+      },
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_CF05_2018_Camp_Fire_Flight5_Hotspots_9x16_Short_Progressive.mp4",
+          "path": "ready_to_post/wave2_camp_fire/UCF_W2_CF05_2018_Camp_Fire_Flight5_Hotspots_9x16_Short_Progressive.mp4",
+          "target_duration_sec": 44.0,
+          "status": "planned"
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_CF05_2018_Camp_Fire_Flight5_Hotspots_16x9_Longform_Progressive.mp4",
+          "path": "ready_to_post/wave2_camp_fire/UCF_W2_CF05_2018_Camp_Fire_Flight5_Hotspots_16x9_Longform_Progressive.mp4",
+          "target_duration_sec": 180.0,
+          "status": "planned"
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_CF05_2018_Camp_Fire_Flight5_Hotspots_16x9_B2B_Screener_Progressive.mp4",
+          "path": "ready_to_post/wave2_camp_fire/UCF_W2_CF05_2018_Camp_Fire_Flight5_Hotspots_16x9_B2B_Screener_Progressive.mp4",
+          "target_duration_sec": 180.0,
+          "status": "planned",
+          "watermark_label": "REEL ID: FOX40-0022 (NOV 2018 CAMP FIRE DJI_0011 FLIGHT 5) | ARCHIVAL SCREENER"
+        }
+      },
+      "yt_thumb": "ready_to_post/wave2_camp_fire/UCF_W2_CF05_YT_Thumb_1280x720.jpg",
+      "vert_cover": "ready_to_post/wave2_camp_fire/UCF_W2_CF05_Vertical_Cover_1080x1920.jpg",
+      "status": "planned"
+    },
+    {
+      "id": "UCF_W2_CF06",
+      "track": "camp_fire",
+      "title": "Camp Fire Drone Flight 6: Burn Scar | Case Files",
+      "source_type": "progressive_16x9",
+      "silent_source": true,
+      "source_catalog_ids": [
+        "FOX40-0020"
+      ],
+      "sources": [
+        {
+          "catalog_id": "FOX40-0020",
+          "drive_id": "1TCdyECoROB2yjNUgYuNXduvo71YG2Fcl",
+          "filename": "DJI_0012.MOV",
+          "drive_name": "Old_desktop_stuff__DJI_0012_9223097.MOV",
+          "source_type": "progressive_16x9",
+          "silent_source": true
+        }
+      ],
+      "drive_staging": {
+        "folder_id": "1GgaNg0HI578MvUlrY5Tmd0JZZgD712QO",
+        "folder_name": "02_Unaired_Case_Files_Narrated_Shorts_and_Thumbs"
+      },
+      "outputs": {
+        "9x16_short": {
+          "filename": "UCF_W2_CF06_2018_Camp_Fire_Flight6_Burn_Scar_9x16_Short_Progressive.mp4",
+          "path": "ready_to_post/wave2_camp_fire/UCF_W2_CF06_2018_Camp_Fire_Flight6_Burn_Scar_9x16_Short_Progressive.mp4",
+          "target_duration_sec": 44.0,
+          "status": "planned"
+        },
+        "16x9_longform": {
+          "filename": "UCF_W2_CF06_2018_Camp_Fire_Flight6_Burn_Scar_16x9_Longform_Progressive.mp4",
+          "path": "ready_to_post/wave2_camp_fire/UCF_W2_CF06_2018_Camp_Fire_Flight6_Burn_Scar_16x9_Longform_Progressive.mp4",
+          "target_duration_sec": 210.0,
+          "status": "planned"
+        },
+        "16x9_screener": {
+          "filename": "UCF_W2_CF06_2018_Camp_Fire_Flight6_Burn_Scar_16x9_B2B_Screener_Progressive.mp4",
+          "path": "ready_to_post/wave2_camp_fire/UCF_W2_CF06_2018_Camp_Fire_Flight6_Burn_Scar_16x9_B2B_Screener_Progressive.mp4",
+          "target_duration_sec": 210.0,
+          "status": "planned",
+          "watermark_label": "REEL ID: FOX40-0020 (NOV 2018 CAMP FIRE DJI_0012 FLIGHT 6) | ARCHIVAL SCREENER"
+        }
+      },
+      "yt_thumb": "ready_to_post/wave2_camp_fire/UCF_W2_CF06_YT_Thumb_1280x720.jpg",
+      "vert_cover": "ready_to_post/wave2_camp_fire/UCF_W2_CF06_Vertical_Cover_1080x1920.jpg",
+      "status": "planned"
+    }
+  ]
+}
