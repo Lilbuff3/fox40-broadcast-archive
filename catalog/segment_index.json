@@ -1,0 +1,518 @@
+{
+  "schema_version": "1.0.0",
+  "segment_count": 20,
+  "indexed_catalog_ids": [
+    "FOX40-0024",
+    "FOX40-0025",
+    "FOX40-0026",
+    "FOX40-0027",
+    "FOX40-0039",
+    "FOX40-0040",
+    "FOX40-0041",
+    "FOX40-0042",
+    "FOX40-0043",
+    "FOX40-0044",
+    "FOX40-0046",
+    "FOX40-0048"
+  ],
+  "segments": [
+    {
+      "segment_id": "SEG_BLP1_NBA_SHORT",
+      "catalog_id": "FOX40-0026",
+      "drive_id": "1oZA_GrAS169hvffUYnuQa5ccHLl3frwQ",
+      "drive_name": "FOR_KATIE__BLOOPER1_7290786.mov",
+      "start_sec": 1108.0,
+      "end_sec": 1153.0,
+      "duration_sec": 45.0,
+      "timecode_start": "18:28",
+      "timecode_end": "19:13",
+      "franchise": "The Raw Feed",
+      "description": "1990s Warriors #15 Latrell Sprewell vs. Kings #2 Mitch Richmond raw arena audio feed (Short cut)",
+      "is_blooper": false,
+      "clean": true,
+      "allowed_formats": [
+        "vertical_short"
+      ],
+      "tags": [
+        "nba",
+        "sprewell",
+        "richmond",
+        "warriors",
+        "kings",
+        "1990s"
+      ]
+    },
+    {
+      "segment_id": "SEG_BLP1_NBA_FULL",
+      "catalog_id": "FOX40-0026",
+      "drive_id": "1oZA_GrAS169hvffUYnuQa5ccHLl3frwQ",
+      "drive_name": "FOR_KATIE__BLOOPER1_7290786.mov",
+      "start_sec": 1108.0,
+      "end_sec": 1266.0,
+      "duration_sec": 158.0,
+      "timecode_start": "18:28",
+      "timecode_end": "21:06",
+      "franchise": "The Raw Feed",
+      "description": "1990s Warriors #15 Latrell Sprewell vs. Kings #2 Mitch Richmond full uncut spliced arena feed (18:28-21:06)",
+      "is_blooper": false,
+      "clean": true,
+      "allowed_formats": [
+        "horizontal_compilation"
+      ],
+      "tags": [
+        "nba",
+        "sprewell",
+        "richmond",
+        "warriors",
+        "kings",
+        "1990s"
+      ]
+    },
+    {
+      "segment_id": "SEG_BLP1_OUTTAKE_01",
+      "catalog_id": "FOX40-0026",
+      "drive_id": "1oZA_GrAS169hvffUYnuQa5ccHLl3frwQ",
+      "drive_name": "FOR_KATIE__BLOOPER1_7290786.mov",
+      "start_sec": 62.0,
+      "end_sec": 97.0,
+      "duration_sec": 35.0,
+      "timecode_start": "01:02",
+      "timecode_end": "01:37",
+      "franchise": "The Raw Feed",
+      "description": "1990s FOX40 news desk anchor teleprompter meltdown & live cross-talk outtake",
+      "is_blooper": true,
+      "clean": true,
+      "allowed_formats": [
+        "vertical_short",
+        "horizontal_compilation"
+      ],
+      "tags": [
+        "blooper",
+        "anchor",
+        "teleprompter",
+        "1990s"
+      ]
+    },
+    {
+      "segment_id": "SEG_BLP1_OUTTAKE_02",
+      "catalog_id": "FOX40-0026",
+      "drive_id": "1oZA_GrAS169hvffUYnuQa5ccHLl3frwQ",
+      "drive_name": "FOR_KATIE__BLOOPER1_7290786.mov",
+      "start_sec": 245.0,
+      "end_sec": 275.0,
+      "duration_sec": 30.0,
+      "timecode_start": "04:05",
+      "timecode_end": "04:35",
+      "franchise": "The Raw Feed",
+      "description": "Live field microwave link freeze-frame & off-air studio control room laugh",
+      "is_blooper": true,
+      "clean": true,
+      "allowed_formats": [
+        "vertical_short",
+        "horizontal_compilation"
+      ],
+      "tags": [
+        "blooper",
+        "live_fail",
+        "studio"
+      ]
+    },
+    {
+      "segment_id": "SEG_BLP2_SET_COLLAPSE",
+      "catalog_id": "FOX40-0024",
+      "drive_id": "1_lCA24WFToBkaM8OHIC9y_N8_Z1_bRrh",
+      "drive_name": "FOR_KATIE__BLOOPER2_7290791.mov",
+      "start_sec": 110.0,
+      "end_sec": 145.0,
+      "duration_sec": 35.0,
+      "timecode_start": "01:50",
+      "timecode_end": "02:25",
+      "franchise": "The Raw Feed",
+      "description": "Studio lighting rig collapse & anchor recovery during 1990s broadcast",
+      "is_blooper": true,
+      "clean": true,
+      "allowed_formats": [
+        "vertical_short",
+        "horizontal_compilation"
+      ],
+      "tags": [
+        "blooper",
+        "set_collapse",
+        "1990s"
+      ]
+    },
+    {
+      "segment_id": "SEG_BLP2_CROSSTALK",
+      "catalog_id": "FOX40-0024",
+      "drive_id": "1_lCA24WFToBkaM8OHIC9y_N8_Z1_bRrh",
+      "drive_name": "FOR_KATIE__BLOOPER2_7290791.mov",
+      "start_sec": 420.0,
+      "end_sec": 450.0,
+      "duration_sec": 30.0,
+      "timecode_start": "07:00",
+      "timecode_end": "07:30",
+      "franchise": "The Raw Feed",
+      "description": "Newsroom hot-mic cross-talk mishap and uncontrollable desk laughter",
+      "is_blooper": true,
+      "clean": true,
+      "allowed_formats": [
+        "vertical_short",
+        "horizontal_compilation"
+      ],
+      "tags": [
+        "blooper",
+        "crosstalk",
+        "hot_mic"
+      ]
+    },
+    {
+      "segment_id": "SEG_BLP3_DINOSAUR",
+      "catalog_id": "FOX40-0025",
+      "drive_id": "1g_nzRBU5rPKW4fxXAq5enn7AcJEcUHud",
+      "drive_name": "FOR_KATIE__BLOOPER3_7290801.mov",
+      "start_sec": 185.0,
+      "end_sec": 215.0,
+      "duration_sec": 30.0,
+      "timecode_start": "03:05",
+      "timecode_end": "03:35",
+      "franchise": "The Raw Feed",
+      "description": "Giant green-screen weather dinosaur prank & anchor live break",
+      "is_blooper": true,
+      "clean": true,
+      "allowed_formats": [
+        "vertical_short",
+        "horizontal_compilation"
+      ],
+      "tags": [
+        "blooper",
+        "weather",
+        "dinosaur",
+        "1990s"
+      ]
+    },
+    {
+      "segment_id": "SEG_BLP3_ANIMAL_CHAOS",
+      "catalog_id": "FOX40-0025",
+      "drive_id": "1g_nzRBU5rPKW4fxXAq5enn7AcJEcUHud",
+      "drive_name": "FOR_KATIE__BLOOPER3_7290801.mov",
+      "start_sec": 510.0,
+      "end_sec": 545.0,
+      "duration_sec": 35.0,
+      "timecode_start": "08:30",
+      "timecode_end": "09:05",
+      "franchise": "The Raw Feed",
+      "description": "Morning show live animal guest chaos & reporter scramble",
+      "is_blooper": true,
+      "clean": true,
+      "allowed_formats": [
+        "vertical_short",
+        "horizontal_compilation"
+      ],
+      "tags": [
+        "blooper",
+        "morning_show",
+        "live_tv"
+      ]
+    },
+    {
+      "segment_id": "SEG_KINGS_MOTTA_TISDALE",
+      "catalog_id": "FOX40-0027",
+      "drive_id": "1rLgfQk9VuVzN6qYHrAzs9tWhkKy9qW-p",
+      "drive_name": "FOR_AMY_2__Untitled_04_6039352.mov",
+      "start_sec": 8.0,
+      "end_sec": 53.0,
+      "duration_sec": 45.0,
+      "timecode_start": "00:08",
+      "timecode_end": "00:53",
+      "franchise": "The Tunnel Tape",
+      "description": "Dick Motta pacing Arco Arena sideline & Wayman Tisdale (#34) post-up action (2vuy master)",
+      "is_blooper": false,
+      "clean": true,
+      "allowed_formats": [
+        "vertical_short",
+        "horizontal_compilation"
+      ],
+      "tags": [
+        "kings",
+        "motta",
+        "tisdale",
+        "2vuy",
+        "1990s"
+      ]
+    },
+    {
+      "segment_id": "SEG_KINGS_ADELMAN_PEJA",
+      "catalog_id": "FOX40-0027",
+      "drive_id": "1rLgfQk9VuVzN6qYHrAzs9tWhkKy9qW-p",
+      "drive_name": "FOR_AMY_2__Untitled_04_6039352.mov",
+      "start_sec": 58.0,
+      "end_sec": 103.0,
+      "duration_sec": 45.0,
+      "timecode_start": "00:58",
+      "timecode_end": "01:43",
+      "franchise": "The Tunnel Tape",
+      "description": "Jerry Reynolds & Rick Adelman running shooting drills with young Peja Stojakovic (2vuy master)",
+      "is_blooper": false,
+      "clean": true,
+      "allowed_formats": [
+        "vertical_short",
+        "horizontal_compilation"
+      ],
+      "tags": [
+        "kings",
+        "reynolds",
+        "adelman",
+        "peja",
+        "2vuy"
+      ]
+    },
+    {
+      "segment_id": "SEG_ANN6_49ERS_MONTANA",
+      "catalog_id": "FOX40-0042",
+      "drive_id": "1fL53Zo6jiyz0UQhkCvIioE7HSEz0j0gE",
+      "drive_name": "FOR_AMY_2__ANNIVERSARY6_6890405.mov",
+      "start_sec": 72.0,
+      "end_sec": 117.0,
+      "duration_sec": 45.0,
+      "timecode_start": "01:12",
+      "timecode_end": "01:57",
+      "franchise": "The Tunnel Tape",
+      "description": "1980s SF 49ers Candlestick locker room: Keena Turner & Joe Montana 'Montana's Slump'",
+      "is_blooper": false,
+      "clean": true,
+      "allowed_formats": [
+        "vertical_short",
+        "horizontal_compilation"
+      ],
+      "tags": [
+        "49ers",
+        "montana",
+        "keena_turner",
+        "1980s"
+      ]
+    },
+    {
+      "segment_id": "SEG_ANN6_MLB_HOF",
+      "catalog_id": "FOX40-0042",
+      "drive_id": "1fL53Zo6jiyz0UQhkCvIioE7HSEz0j0gE",
+      "drive_name": "FOR_AMY_2__ANNIVERSARY6_6890405.mov",
+      "start_sec": 280.0,
+      "end_sec": 325.0,
+      "duration_sec": 45.0,
+      "timecode_start": "04:40",
+      "timecode_end": "05:25",
+      "franchise": "The Tunnel Tape",
+      "description": "1980s MLB Hall of Famers & vintage NBA scoreboard broadcast retrospective",
+      "is_blooper": false,
+      "clean": true,
+      "allowed_formats": [
+        "vertical_short",
+        "horizontal_compilation"
+      ],
+      "tags": [
+        "mlb",
+        "nba",
+        "1980s",
+        "retro_sports"
+      ]
+    },
+    {
+      "segment_id": "SEG_ANN2_UHF_ORIGINS",
+      "catalog_id": "FOX40-0041",
+      "drive_id": "1_7Fen7EdY8u4o6N6ZTj6XCdHwntfTVhv",
+      "drive_name": "FOR_AMY_2__ANNIVERSARY2_6890300.mov",
+      "start_sec": 45.0,
+      "end_sec": 90.0,
+      "duration_sec": 45.0,
+      "timecode_start": "00:45",
+      "timecode_end": "01:30",
+      "franchise": "The Raw Feed",
+      "description": "1970s KTXL UHF Channel 40 sign-on, analog tape decks & early studio control room",
+      "is_blooper": false,
+      "clean": true,
+      "allowed_formats": [
+        "vertical_short",
+        "horizontal_compilation"
+      ],
+      "tags": [
+        "ktxl",
+        "1970s",
+        "retro_tv",
+        "anniversary"
+      ]
+    },
+    {
+      "segment_id": "SEG_ANN3_80S_NEWSROOM",
+      "catalog_id": "FOX40-0039",
+      "drive_id": "1_EnPc1A_Sn7W-oWQPEqWEiZdHpAFqJYQ",
+      "drive_name": "FOR_AMY_2__ANNIVERSARY3_6890314.mov",
+      "start_sec": 95.0,
+      "end_sec": 140.0,
+      "duration_sec": 45.0,
+      "timecode_start": "01:35",
+      "timecode_end": "02:20",
+      "franchise": "The Raw Feed",
+      "description": "1980s KTXL 10 O'Clock News launch, CRT newsroom terminals & anchor legends",
+      "is_blooper": false,
+      "clean": true,
+      "allowed_formats": [
+        "vertical_short",
+        "horizontal_compilation"
+      ],
+      "tags": [
+        "ktxl",
+        "1980s",
+        "newsroom",
+        "anniversary"
+      ]
+    },
+    {
+      "segment_id": "SEG_ANN4_FOX_AFFILIATION",
+      "catalog_id": "FOX40-0043",
+      "drive_id": "1WOXFMPb7TTILaKa6uMgLwqNv7yTqYkz1",
+      "drive_name": "FOR_AMY_2__ANNIVERSARY4_6890338.mov",
+      "start_sec": 60.0,
+      "end_sec": 105.0,
+      "duration_sec": 45.0,
+      "timecode_start": "01:00",
+      "timecode_end": "01:45",
+      "franchise": "The Raw Feed",
+      "description": "1990s Fox Network affiliation cutover & vintage broadcast graphics transition",
+      "is_blooper": false,
+      "clean": true,
+      "allowed_formats": [
+        "vertical_short",
+        "horizontal_compilation"
+      ],
+      "tags": [
+        "fox40",
+        "1990s",
+        "retro_tv",
+        "anniversary"
+      ]
+    },
+    {
+      "segment_id": "SEG_ANN5_Y2K_CONTROL_ROOM",
+      "catalog_id": "FOX40-0040",
+      "drive_id": "1BUYPICGhLitIkxsKZKpjdEqOiuhLVzYg",
+      "drive_name": "FOR_AMY_2__ANNIVERSARY5_6890391.mov",
+      "start_sec": 120.0,
+      "end_sec": 165.0,
+      "duration_sec": 45.0,
+      "timecode_start": "02:00",
+      "timecode_end": "02:45",
+      "franchise": "The Raw Feed",
+      "description": "Year 2000 digital control room upgrade & millennium news set reveal",
+      "is_blooper": false,
+      "clean": true,
+      "allowed_formats": [
+        "vertical_short",
+        "horizontal_compilation"
+      ],
+      "tags": [
+        "y2k",
+        "control_room",
+        "retro_tv",
+        "anniversary"
+      ]
+    },
+    {
+      "segment_id": "SEG_ANN7_GOLDEN_JUBILEE",
+      "catalog_id": "FOX40-0044",
+      "drive_id": "1nKRm16B9N00t8kcQyGkBAxOAb_GmjDW9",
+      "drive_name": "FOR_AMY_2__ANNIVERSARY7_6890419.mov",
+      "start_sec": 15.0,
+      "end_sec": 55.0,
+      "duration_sec": 40.0,
+      "timecode_start": "00:15",
+      "timecode_end": "00:55",
+      "franchise": "The Raw Feed",
+      "description": "FOX40 50-year Golden Jubilee broadcast montage & classic station memories",
+      "is_blooper": false,
+      "clean": true,
+      "allowed_formats": [
+        "vertical_short",
+        "horizontal_compilation"
+      ],
+      "tags": [
+        "fox40",
+        "anniversary",
+        "retro_tv"
+      ]
+    },
+    {
+      "segment_id": "SEG_OLD_PROMOS_80S_IDENTS",
+      "catalog_id": "FOX40-0048",
+      "drive_id": "1a9IDUTyynlQJuu0m6dXFgRd29HO7f4OS",
+      "drive_name": "FOR_KATIE__OLD_PROMOS_7384006.mov",
+      "start_sec": 12.0,
+      "end_sec": 52.0,
+      "duration_sec": 40.0,
+      "timecode_start": "00:12",
+      "timecode_end": "00:52",
+      "franchise": "The Raw Feed",
+      "description": "1985-1992 KTXL Channel 40 neon chrome station idents & prime-time movie promos",
+      "is_blooper": false,
+      "clean": true,
+      "allowed_formats": [
+        "vertical_short",
+        "horizontal_compilation"
+      ],
+      "tags": [
+        "promos",
+        "idents",
+        "1980s",
+        "retro_tv"
+      ]
+    },
+    {
+      "segment_id": "SEG_OLD_PROMOS_90S_LINEUP",
+      "catalog_id": "FOX40-0048",
+      "drive_id": "1a9IDUTyynlQJuu0m6dXFgRd29HO7f4OS",
+      "drive_name": "FOR_KATIE__OLD_PROMOS_7384006.mov",
+      "start_sec": 140.0,
+      "end_sec": 182.0,
+      "duration_sec": 42.0,
+      "timecode_start": "02:20",
+      "timecode_end": "03:02",
+      "franchise": "The Raw Feed",
+      "description": "1990s FOX40 Saturday morning & primetime bumper reel",
+      "is_blooper": false,
+      "clean": true,
+      "allowed_formats": [
+        "vertical_short",
+        "horizontal_compilation"
+      ],
+      "tags": [
+        "promos",
+        "1990s",
+        "retro_tv"
+      ]
+    },
+    {
+      "segment_id": "SEG_FOX_KIDS_CLUB_90S",
+      "catalog_id": "FOX40-0046",
+      "drive_id": "1Q2KI8PaeHG_rRbSXcJvsoF-AtaRQ4Ywu",
+      "drive_name": "FOR_KATIE__FOX_KIDS_CLUB_7384004.mov",
+      "start_sec": 1.0,
+      "end_sec": 35.0,
+      "duration_sec": 34.0,
+      "timecode_start": "00:01",
+      "timecode_end": "00:35",
+      "franchise": "The Raw Feed",
+      "description": "1990s FOX40 Kids Club local affiliate interstitial bumper & host segment",
+      "is_blooper": false,
+      "clean": true,
+      "allowed_formats": [
+        "vertical_short",
+        "horizontal_compilation"
+      ],
+      "tags": [
+        "fox_kids",
+        "1990s",
+        "nostalgia",
+        "retro_tv"
+      ]
+    }
+  ]
+}
