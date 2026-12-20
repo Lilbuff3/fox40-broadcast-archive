@@ -3,6 +3,7 @@ Adversarial Stress-Testing & Empirical Verification Test Suite
 FOX40 Broadcast Archive - Milestone 5
 """
 
+import ast
 import json
 import os
 import pathlib
@@ -142,45 +143,198 @@ def test_video_masters():
     return all_passed, results
 
 
+SMPTE_TC_RE = re.compile(r"^TC \d{2}:[0-5]\d:[0-5]\d:\d{2}$")
+SMPTE_LITERAL_RE = re.compile(r"\bTC\s+(\d{2}):(\d{2}):(\d{2}):(\d{2})\b")
+BANNED_IMAGE_ENHANCE_ATTRS = ("Contrast", "Sharpness", "Color")
+THUMB_FUNC_KEYWORDS = ("thumb", "vcr_osd", "vertical_cover")
+
+
+def load_impact_font(size=118):
+    candidates = [
+        r"C:\Windows\Fonts\impact.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+        "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    ]
+    for fp in candidates:
+        if pathlib.Path(fp).exists():
+            return ImageFont.truetype(fp, size)
+    return ImageFont.load_default()
+
+
+def _extract_path_filename(node, path_vars):
+    """Resolve a target filename from an AST expression passed to .save(...)."""
+    if isinstance(node, ast.Name):
+        return path_vars.get(node.id)
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+        if isinstance(node.right, ast.Constant) and isinstance(node.right.value, str):
+            return node.right.value
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return pathlib.Path(node.value).name
+    return None
+
+
+def scan_scripts_for_policy_violations(script_paths):
+    """
+    Static QA guard scanning all scripts/*.py files for:
+    1. Banned ImageEnhance.{Contrast,Sharpness,Color} calls.
+    2. draw.ellipse / draw.arc calls scoped to thumbnail rendering functions.
+    3. Invalid SMPTE timecode literals (MM >= 60 or SS >= 60).
+    4. Duplicate target output filenames written across distinct scripts.
+    """
+    banned_enhance = []
+    thumbnail_circle_calls = []
+    invalid_timecodes = []
+    target_writers = {}
+
+    for script_path in sorted(script_paths):
+        rel = str(script_path.relative_to(REPO_ROOT)) if script_path.is_relative_to(REPO_ROOT) else str(script_path)
+        source = script_path.read_text(encoding="utf-8")
+
+        # 3. Invalid SMPTE timecode literals (MM >= 60 or SS >= 60)
+        for lineno, line in enumerate(source.splitlines(), 1):
+            for match in SMPTE_LITERAL_RE.finditer(line):
+                hh, mm, ss, ff = (int(g) for g in match.groups())
+                if mm >= 60 or ss >= 60:
+                    invalid_timecodes.append({
+                        "script": rel,
+                        "line": lineno,
+                        "timecode": match.group(0),
+                    })
+
+        tree = ast.parse(source, filename=rel)
+
+        # 1. Banned ImageEnhance.{Contrast,Sharpness,Color}
+        for node in ast.walk(tree):
+            if (
+                isinstance(node, ast.Attribute)
+                and isinstance(node.value, ast.Name)
+                and node.value.id == "ImageEnhance"
+                and node.attr in BANNED_IMAGE_ENHANCE_ATTRS
+            ):
+                banned_enhance.append({
+                    "script": rel,
+                    "line": node.lineno,
+                    "filter": f"ImageEnhance.{node.attr}",
+                })
+
+        # 2. Scoped draw.ellipse / draw.arc ban in thumbnail rendering functions
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                fname_lower = node.name.lower()
+                if any(kw in fname_lower for kw in THUMB_FUNC_KEYWORDS):
+                    for sub in ast.walk(node):
+                        if (
+                            isinstance(sub, ast.Call)
+                            and isinstance(sub.func, ast.Attribute)
+                            and sub.func.attr in ("ellipse", "arc")
+                        ):
+                            thumbnail_circle_calls.append({
+                                "script": rel,
+                                "line": sub.lineno,
+                                "function": node.name,
+                                "call": sub.func.attr,
+                            })
+
+        # 4. Duplicate target output filenames written via .save(...) across scripts
+        scopes = [tree] + [n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
+        seen_writes = set()
+        for scope in scopes:
+            path_vars = {}
+            for sub in ast.walk(scope):
+                if isinstance(sub, ast.Assign) and len(sub.targets) == 1 and isinstance(sub.targets[0], ast.Name):
+                    fname = _extract_path_filename(sub.value, path_vars)
+                    if fname:
+                        path_vars[sub.targets[0].id] = fname
+            for sub in ast.walk(scope):
+                if (
+                    isinstance(sub, ast.Call)
+                    and isinstance(sub.func, ast.Attribute)
+                    and sub.func.attr == "save"
+                    and sub.args
+                ):
+                    fname = _extract_path_filename(sub.args[0], path_vars)
+                    if fname:
+                        key = (fname, rel, sub.lineno)
+                        if key not in seen_writes:
+                            seen_writes.add(key)
+                            target_writers.setdefault(fname, []).append({
+                                "script": rel,
+                                "line": sub.lineno,
+                            })
+
+    duplicate_output_targets = [
+        {"filename": fname, "writers": writers}
+        for fname, writers in sorted(target_writers.items())
+        if len({w["script"] for w in writers}) > 1
+    ]
+
+    return {
+        "scanned_scripts": [
+            str(p.relative_to(REPO_ROOT)) if p.is_relative_to(REPO_ROOT) else str(p)
+            for p in sorted(script_paths)
+        ],
+        "banned_enhance": banned_enhance,
+        "thumbnail_circle_calls": thumbnail_circle_calls,
+        "invalid_timecodes": invalid_timecodes,
+        "duplicate_output_targets": duplicate_output_targets,
+    }
+
+
 def test_thumbnails():
     print("\n" + "=" * 70)
     print("SUITE 2: Thumbnail & Vertical Cover Specification Challenge")
     print("=" * 70)
-    
+
     dt_dir = REPO_ROOT / "assets" / "thumbnails" / "deadstock_tapes"
     ucf_dir = REPO_ROOT / "assets" / "thumbnails" / "unaired_case_files"
-    
-    thumb_specs = [
-        ("MTV_01", dt_dir / "MTV_01_YT_Thumb_1280x720.jpg", "UNAIRED 1989"),
-        ("MTV_02", dt_dir / "MTV_02_YT_Thumb_1280x720.jpg", "2002 LOCKERS"),
-        ("MTV_03", dt_dir / "MTV_03_YT_Thumb_1280x720.jpg", "OFF THE AIR"),
-        ("MTV_04", dt_dir / "MTV_04_YT_Thumb_1280x720.jpg", "$160 RIOT"),
-        ("MTV_05", dt_dir / "MTV_05_YT_Thumb_1280x720.jpg", "1988 TUNNEL"),
-        ("UCF_01", ucf_dir / "UCF_01_YT_Thumb_1280x720.jpg", "7 BODIES FOUND"),
-        ("UCF_02", ucf_dir / "UCF_02_YT_Thumb_1280x720.jpg", "41 HOSTAGES"),
-        ("UCF_03", ucf_dir / "UCF_03_YT_Thumb_1280x720.jpg", "JANE DOE TAPE"),
-        ("UCF_04", ucf_dir / "UCF_04_YT_Thumb_1280x720.jpg", "3 ARSON FIRES"),
-        ("UCF_05", ucf_dir / "UCF_05_YT_Thumb_1280x720.jpg", "DC-10 DROP"),
-    ]
-    
-    cover_files = [
-        dt_dir / "MTV_01_Vertical_Cover_1080x1920.jpg",
-        dt_dir / "MTV_02_Vertical_Cover_1080x1920.jpg",
-        dt_dir / "MTV_03_Vertical_Cover_1080x1920.jpg",
-        dt_dir / "MTV_04_Vertical_Cover_1080x1920.jpg",
-        dt_dir / "MTV_05_Vertical_Cover_1080x1920.jpg",
-        ucf_dir / "UCF_01_Vertical_Cover_1080x1920.jpg",
-        ucf_dir / "UCF_02_Vertical_Cover_1080x1920.jpg",
-        ucf_dir / "UCF_03_Vertical_Cover_1080x1920.jpg",
-        ucf_dir / "UCF_04_Vertical_Cover_1080x1920.jpg",
-        ucf_dir / "UCF_05_Vertical_Cover_1080x1920.jpg",
-    ]
-    
+    manifest_path = REPO_ROOT / "catalog" / "launch_wave1_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
     all_passed = True
-    results = {"thumbnails": [], "covers": [], "badge_clearance": []}
-    
+    results = {
+        "manifest_config": [],
+        "thumbnails": [],
+        "covers": [],
+        "badge_clearance": [],
+        "static_qa_guards": {},
+    }
+
+    # 0. Verify manifest canonical Wave 1 config & valid SMPTE timecodes
+    print("Checking catalog/launch_wave1_manifest.json canonical timecodes, hooks, and timestamps...")
+    thumb_specs = []
+    cover_files = []
+    required_fields = ("thumb_tc", "thumb_hook", "yt_ts", "yt_fy", "vc_ts")
+
+    if len(manifest) != 10:
+        print(f"FAIL: Expected 10 Wave 1 manifest entries, found {len(manifest)}")
+        all_passed = False
+
+    for item in manifest:
+        vid = item["id"]
+        target_dir = dt_dir if vid.startswith("MTV_") else ucf_dir
+        missing = [f for f in required_fields if f not in item]
+        tc = item.get("thumb_tc", "")
+        hook = item.get("thumb_hook", "")
+        tc_valid = bool(SMPTE_TC_RE.match(tc))
+        entry_ok = (not missing) and tc_valid and bool(hook)
+        if not entry_ok:
+            all_passed = False
+        status = "PASS" if entry_ok else "FAIL"
+        print(f"[{status}] {vid}: tc='{tc}' (valid={tc_valid}) | hook='{hook}' | missing={missing}")
+        results["manifest_config"].append({
+            "id": vid,
+            "thumb_tc": tc,
+            "thumb_hook": hook,
+            "missing_fields": missing,
+            "smpte_valid": tc_valid,
+            "status": status,
+        })
+        thumb_specs.append((vid, target_dir / f"{vid}_YT_Thumb_1280x720.jpg", hook))
+        cover_files.append(target_dir / f"{vid}_Vertical_Cover_1080x1920.jpg")
+
     # 1. Verify dimensions
-    print("Checking 10 YouTube Thumbnails in assets/thumbnails/ (1280x720)...")
+    print("\nChecking 10 YouTube Thumbnails in assets/thumbnails/ (1280x720)...")
     for vid, tf, hook in thumb_specs:
         if not tf.exists():
             print(f"FAIL: Thumbnail does not exist: {tf}")
@@ -194,7 +348,7 @@ def test_thumbnails():
             status = "PASS" if is_ok else "FAIL"
             print(f"[{status}] {tf.name}: {w}x{h}")
             results["thumbnails"].append({"vid": vid, "file": tf.name, "size": [w, h], "status": status})
-            
+
     print("\nChecking 10 Vertical Covers in assets/thumbnails/ (1080x1920)...")
     for cf in cover_files:
         if not cf.exists():
@@ -210,72 +364,77 @@ def test_thumbnails():
             print(f"[{status}] {cf.name}: {w}x{h}")
             results["covers"].append({"file": cf.name, "size": [w, h], "status": status})
 
-    # 2. Duration badge clearance (x > 1180, y > 650)
-    print("\nCalculating Mathematical Clearance for YouTube Duration Badge Zone (x > 1180, y > 650)...")
-    # Load impact font
-    font_path = r"C:\Windows\Fonts\impact.ttf"
-    font = ImageFont.truetype(font_path, 118)
+    # 2. Duration badge clearance (shadow_x2 < 1180 and shadow_y2 <= 720)
+    print("\nCalculating Mathematical Clearance for YouTube Duration Badge Zone (x < 1180, y <= 720)...")
+    font = load_impact_font(118)
     dummy_img = Image.new("RGB", (1280, 720))
     dummy_draw = ImageDraw.Draw(dummy_img)
-    
+
     for vid, tf, hook in thumb_specs:
         # Stroke width 8 with drop shadow offset (+9, +9)
         bbox = dummy_draw.textbbox((52, 558), hook, font=font, stroke_width=8)
-        # Bbox with +9px shadow
         shadow_x2 = bbox[2] + 9
         shadow_y2 = bbox[3] + 9
-        
-        # Duration badge zone: x >= 1180, y >= 650
+
         clearance_px = 1180 - shadow_x2
-        is_clear = (shadow_x2 < 1180)
-        
+        y_clearance_px = 720 - shadow_y2
+        is_clear = (shadow_x2 < 1180 and shadow_y2 <= 720)
+
         if not is_clear:
             all_passed = False
-            
+
         status = "PASS" if is_clear else "FAIL"
-        print(f"[{status}] {vid}: Hook='{hook}' -> x2={shadow_x2}px | Badge Zone clearance: {clearance_px}px (min safe > 0)")
+        print(
+            f"[{status}] {vid}: Hook='{hook}' -> x2={shadow_x2}px (x clearance {clearance_px}px), "
+            f"y2={shadow_y2}px (y clearance {y_clearance_px}px)"
+        )
         results["badge_clearance"].append({
             "vid": vid,
             "hook": hook,
             "hook_x2": shadow_x2,
+            "hook_y2": shadow_y2,
             "badge_start_x": 1180,
+            "frame_max_y": 720,
             "clearance_pixels": clearance_px,
-            "status": status
+            "y_clearance_pixels": y_clearance_px,
+            "status": status,
         })
 
-    # 3. Code inspection for artificial filters in build_launch_wave1_videos.py
-    print("\nAsserting zero contrast-boost or circle drawing code in build_launch_wave1_videos.py...")
-    build_script = (REPO_ROOT / "scripts" / "build_launch_wave1_videos.py").read_text(encoding="utf-8")
-    
-    has_contrast = "ImageEnhance.Contrast" in build_script
-    has_sharpness = "ImageEnhance.Sharpness" in build_script
-    has_color = "ImageEnhance.Color" in build_script
-    has_ellipse = re.search(r'draw\.ellipse\(|draw\.arc\(', build_script) is not None
-    
-    if has_contrast:
-        print("FAIL: ImageEnhance.Contrast found in build_launch_wave1_videos.py")
+    # 3. Repo-wide static QA guards across all scripts/*.py files
+    script_paths = sorted((REPO_ROOT / "scripts").glob("*.py"))
+    print(f"\nRunning repo-wide static QA guards across {len(script_paths)} scripts in scripts/*.py...")
+    qa = scan_scripts_for_policy_violations(script_paths)
+    results["static_qa_guards"] = qa
+
+    if qa["banned_enhance"]:
+        for v in qa["banned_enhance"]:
+            print(f"FAIL: Banned {v['filter']} found at {v['script']}:{v['line']}")
         all_passed = False
     else:
-        print("[PASS] Zero ImageEnhance.Contrast calls in build_launch_wave1_videos.py")
-        
-    if has_sharpness:
-        print("FAIL: ImageEnhance.Sharpness found in build_launch_wave1_videos.py")
+        print("[PASS] Zero banned ImageEnhance.{Contrast,Sharpness,Color} calls across scripts/*.py")
+
+    if qa["thumbnail_circle_calls"]:
+        for v in qa["thumbnail_circle_calls"]:
+            print(f"FAIL: Banned draw.{v['call']} found in thumbnail function {v['function']} at {v['script']}:{v['line']}")
         all_passed = False
     else:
-        print("[PASS] Zero ImageEnhance.Sharpness calls in build_launch_wave1_videos.py")
-        
-    if has_color:
-        print("FAIL: ImageEnhance.Color found in build_launch_wave1_videos.py")
+        print("[PASS] Zero draw.ellipse / draw.arc calls in thumbnail rendering functions across scripts/*.py")
+
+    if qa["invalid_timecodes"]:
+        for v in qa["invalid_timecodes"]:
+            print(f"FAIL: Invalid SMPTE timecode '{v['timecode']}' at {v['script']}:{v['line']}")
         all_passed = False
     else:
-        print("[PASS] Zero ImageEnhance.Color calls in build_launch_wave1_videos.py")
-        
-    if has_ellipse:
-        print("FAIL: draw.ellipse / draw.arc found in build_launch_wave1_videos.py")
+        print("[PASS] Zero invalid SMPTE timecode literals across scripts/*.py")
+
+    if qa["duplicate_output_targets"]:
+        for dup in qa["duplicate_output_targets"]:
+            locs = ", ".join(f"{w['script']}:{w['line']}" for w in dup["writers"])
+            print(f"FAIL: Duplicate output target '{dup['filename']}' written by multiple scripts: {locs}")
         all_passed = False
     else:
-        print("[PASS] Zero highlight circle drawing calls in build_launch_wave1_videos.py")
-        
+        print("[PASS] Zero duplicate target output filenames across scripts/*.py")
+
     print(f"\nSuite 2 Overall: {'PASS' if all_passed else 'FAIL'}")
     return all_passed, results
 

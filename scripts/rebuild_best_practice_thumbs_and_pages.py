@@ -1,7 +1,8 @@
+import json
 import pathlib
 import shutil
 import subprocess
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT_ROOT = pathlib.Path(r"C:\Users\adam\AppData\Local\Temp\fox40_launch_wave1_build\ready_to_post")
@@ -255,7 +256,16 @@ def build_vertical_cover_1080x1920(
     return canvas.convert("RGB")
 
 
+MANIFEST_PATH = REPO_ROOT / "catalog" / "launch_wave1_manifest.json"
+
+
+def load_wave1_manifest():
+    data = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    return {item["id"]: item for item in data}
+
+
 def build_all_10_thumbs_and_vertical_covers():
+    manifest_by_id = load_wave1_manifest()
     vcr_yellow = (255, 228, 0)
     evidence_yellow = (255, 220, 0)
     dt_gold = (226, 180, 85)
@@ -267,10 +277,6 @@ def build_all_10_thumbs_and_vertical_covers():
         {
             "id": "MTV_01",
             "mp4": MTV_DIR / "MTV_01_1989_Michael_Jordan_Uncut_Practice_5994fps.mp4",
-            "yt_ts": 20.5, "yt_fy": 0.25,
-            "vc_ts": 22.2,
-            "tc": "TC 02:14:19:23",
-            "hook": "UNAIRED 1989",
             "hook_rgb": vcr_yellow,
             "ch_tag": "DEADSTOCK TAPES  |  B-ROLL & BREDS",
             "headline": "1989 MICHAEL JORDAN UNCUT",
@@ -283,10 +289,6 @@ def build_all_10_thumbs_and_vertical_covers():
         {
             "id": "MTV_02",
             "mp4": MTV_DIR / "MTV_02_2002_Kobe_Bryant_Shaq_vs_Kings_WCF_5994fps.mp4",
-            "yt_ts": 5.0, "yt_fy": 0.25,
-            "vc_ts": 5.0,
-            "tc": "TC 05:28:02:08",
-            "hook": "2002 LOCKERS",
             "hook_rgb": vcr_yellow,
             "ch_tag": "DEADSTOCK TAPES  |  THE TUNNEL TAPE",
             "headline": "2002 KOBE & SHAQ vs. KINGS",
@@ -299,10 +301,6 @@ def build_all_10_thumbs_and_vertical_covers():
         {
             "id": "MTV_03",
             "mp4": MTV_DIR / "MTV_03_1990s_FOX_NFL_Sunday_Bradshaw_Howie_Long_5994fps.mp4",
-            "yt_ts": 34.0, "yt_fy": 0.28,
-            "vc_ts": 34.0,
-            "tc": "TC 11:12:19:04",
-            "hook": "OFF THE AIR",
             "hook_rgb": vcr_yellow,
             "ch_tag": "DEADSTOCK TAPES  |  THE RAW FEED",
             "headline": "1990s FOX NFL STUDIO TAPE",
@@ -315,10 +313,6 @@ def build_all_10_thumbs_and_vertical_covers():
         {
             "id": "MTV_04",
             "mp4": MTV_DIR / "MTV_04_2000_Air_Jordan_XI_XVI_Foot_Locker_Mall_Riot_5994fps.mp4",
-            "yt_ts": 23.0, "yt_fy": 0.45,
-            "vc_ts": 23.0,
-            "tc": "TC 12:23:00:11",
-            "hook": "$160 RIOT",
             "hook_rgb": vcr_yellow,
             "ch_tag": "DEADSTOCK TAPES  |  B-ROLL & BREDS",
             "headline": "2000 AIR JORDAN 11 STAMPEDE",
@@ -331,10 +325,6 @@ def build_all_10_thumbs_and_vertical_covers():
         {
             "id": "MTV_05",
             "mp4": MTV_DIR / "MTV_05_1988_World_Series_As_Dodgers_and_80s_NFL_Gastineau_5994fps.mp4",
-            "yt_ts": 11.0, "yt_fy": 0.38,
-            "vc_ts": 11.0,
-            "tc": "TC 10:15:19:28",
-            "hook": "1988 TUNNEL",
             "hook_rgb": vcr_yellow,
             "ch_tag": "DEADSTOCK TAPES  |  THE TUNNEL TAPE",
             "headline": "1988 WORLD SERIES DUGOUT",
@@ -348,10 +338,6 @@ def build_all_10_thumbs_and_vertical_covers():
         {
             "id": "UCF_01",
             "mp4": UCF_DIR / "UCF_01_1988_Dorothea_Puente_Trial_3D_Model_Body_Bags_5994fps.mp4",
-            "yt_ts": 8.0, "yt_fy": 0.45,
-            "vc_ts": 8.0,
-            "tc": "TC 11:11:19:07",
-            "hook": "7 BODIES FOUND",
             "hook_rgb": evidence_yellow,
             "ch_tag": "UNAIRED CASE FILES  |  CASE FILES",
             "headline": "DOROTHEA PUENTE 1426 F ST DIG",
@@ -364,10 +350,6 @@ def build_all_10_thumbs_and_vertical_covers():
         {
             "id": "UCF_02",
             "mp4": UCF_DIR / "UCF_02_1991_Sacramento_Good_Guys_Hostage_SWAT_Raid_5994fps.mp4",
-            "yt_ts": 38.0, "yt_fy": 0.45,
-            "vc_ts": 38.0,
-            "tc": "TC 04:04:19:21",
-            "hook": "41 HOSTAGES",
             "hook_rgb": evidence_yellow,
             "ch_tag": "UNAIRED CASE FILES  |  CASE FILES",
             "headline": "1991 GOOD GUYS HOSTAGE SIEGE",
@@ -380,10 +362,6 @@ def build_all_10_thumbs_and_vertical_covers():
         {
             "id": "UCF_03",
             "mp4": UCF_DIR / "UCF_03_2002_Jane_Doe_Dumpster_Forensic_Clay_Bust_5994fps.mp4",
-            "yt_ts": 12.0, "yt_fy": 0.42,
-            "vc_ts": 12.0,
-            "tc": "TC 01:19:02:14",
-            "hook": "JANE DOE TAPE",
             "hook_rgb": evidence_yellow,
             "ch_tag": "UNAIRED CASE FILES  |  CASE FILES",
             "headline": "2002 JANE DOE FORENSIC CASE",
@@ -396,10 +374,6 @@ def build_all_10_thumbs_and_vertical_covers():
         {
             "id": "UCF_04",
             "mp4": UCF_DIR / "UCF_04_1999_Sacramento_Synagogue_Arson_Terror_Case_5994fps.mp4",
-            "yt_ts": 8.5, "yt_fy": 0.42,
-            "vc_ts": 8.5,
-            "tc": "TC 06:18:19:03",
-            "hook": "3 ARSON FIRES",
             "hook_rgb": evidence_yellow,
             "ch_tag": "UNAIRED CASE FILES  |  CASE FILES",
             "headline": "1999 SYNAGOGUE ARSON WAVE",
@@ -412,10 +386,6 @@ def build_all_10_thumbs_and_vertical_covers():
         {
             "id": "UCF_05",
             "mp4": UCF_DIR / "UCF_05_California_Megafire_Carr_Inferno_DC10_Drop_Paradise_Drone_5994fps.mp4",
-            "yt_ts": 28.5, "yt_fy": 0.48,
-            "vc_ts": 28.5,
-            "tc": "TC 07:28:18:10",
-            "hook": "DC-10 DROP",
             "hook_rgb": evidence_yellow,
             "ch_tag": "UNAIRED CASE FILES  |  CASE FILES",
             "headline": "CALIFORNIA MEGAFIRE VAULT",
@@ -428,20 +398,27 @@ def build_all_10_thumbs_and_vertical_covers():
     ]
 
     for it in items:
+        m = manifest_by_id[it["id"]]
+        yt_ts = m["yt_ts"]
+        yt_fy = m["yt_fy"]
+        vc_ts = m["vc_ts"]
+        tc = m["thumb_tc"]
+        hook = m["thumb_hook"]
+
         # 1. Horizontal 1280x720 YouTube Thumbnail
-        frame_16x9 = extract_natural_full_frame_16x9(it["mp4"], it["yt_ts"], focus_y=it["yt_fy"])
-        thumb = apply_vcr_osd_and_corner_hook(frame_16x9, it["tc"], it["hook"], hook_rgb=it["hook_rgb"])
+        frame_16x9 = extract_natural_full_frame_16x9(it["mp4"], yt_ts, focus_y=yt_fy)
+        thumb = apply_vcr_osd_and_corner_hook(frame_16x9, tc, hook, hook_rgb=it["hook_rgb"])
         thumb.save(it["yt_out"], quality=95)
 
         # 2. Vertical 1080x1920 Cover (Clean 4:3 frame, zero face boxes)
         vc = build_vertical_cover_1080x1920(
             it["mp4"],
-            it["vc_ts"],
+            vc_ts,
             it["ch_tag"],
             it["headline"],
             it["sub_meta"],
-            it["tc"],
-            it["hook"],
+            tc,
+            hook,
             it["accent_rgb"],
             it["hook_rgb"],
             it["sub_rgb"],
@@ -504,9 +481,8 @@ def upgrade_channel_logos():
 
     if src_crest.exists():
         with Image.open(src_crest).convert("RGB") as cim:
-            # Slightly boost sharpness for 46px mobile clarity
-            cim_crisp = ImageEnhance.Sharpness(cim.resize((1024, 1024), Image.Resampling.LANCZOS)).enhance(1.15)
-            cim_crisp.save(av_one, quality=95)
+            cim_resized = cim.resize((1024, 1024), Image.Resampling.LANCZOS)
+            cim_resized.save(av_one, quality=95)
 
             # For MobileZoom: crop tight on character + sneaker + Betacam, then mask out the outer
             # half-cut letters with a clean dark/teal double-ring border!
@@ -534,6 +510,7 @@ def build_no_redundancy_banners():
     - Adds balanced right-side Betacam/U-Matic deck status readouts at both top-right and bottom-right
       inside the viewfinder brackets.
     """
+    manifest_by_id = load_wave1_manifest()
     W, H = 2560, 1440
     TEAL = (122, 168, 159)
     CREAM = (234, 224, 200)
@@ -586,7 +563,7 @@ def build_no_redundancy_banners():
     # Top-right VCR OSD readout inside banner
     d1.text((1685, 596), "PLAY     SP 59.94Hz", fill=CREAM, font=f_osd)
     d1.polygon([(1765, 598), (1765, 620), (1785, 609)], fill=CREAM)
-    d1.text((1685, 630), "TC 02:14:19:23", fill=TEAL, font=f_osd)
+    d1.text((1685, 630), manifest_by_id["MTV_01"]["thumb_tc"], fill=TEAL, font=f_osd)
 
     # Bottom-right deck technical readout to balance composition
     d1.rounded_rectangle([1685, 796, 2088, 836], radius=6, fill=(12, 16, 20))
@@ -626,7 +603,7 @@ def build_no_redundancy_banners():
 
     d2.text((1685, 596), "REC     EVIDENCE REEL", fill=CRIMSON, font=f_osd)
     d2.ellipse([1747, 600, 1765, 618], fill=CRIMSON)
-    d2.text((1685, 630), "TC 11:11:19:07", fill=(220, 220, 220), font=f_osd)
+    d2.text((1685, 630), manifest_by_id["UCF_01"]["thumb_tc"], fill=(220, 220, 220), font=f_osd)
 
     d2.rounded_rectangle([1685, 796, 2088, 836], radius=6, fill=(16, 12, 14))
     d2.text((1702, 804), "U-MATIC / BETACAM ARCHIVE", fill=(220, 220, 225), font=f_spec)

@@ -167,7 +167,7 @@ def build_ucf_logo_v1_viewfinder():
     draw_rounded_rect(draw, [310 * SS, 525 * SS, 595 * SS, 605 * SS], radius=16 * SS, fill=crimson)
 
     out = im.resize((1000, 1000), Image.Resampling.LANCZOS).convert("RGB")
-    p = OUT_DIR / "Modern2026_UnairedCaseFiles_Logo_V1_Viewfinder.png"
+    p = OUT_DIR / "Modern2026_UnairedCaseFiles_Logo_V1_Viewfinder_Legacy.png"
     out.save(p, quality=96)
     return p
 
@@ -271,7 +271,7 @@ def build_modern_youtube_banners(mtv_logo_path, ucf_logo_path):
     udraw.text((915, 768), "TRUE CRIME TRIALS  •  SWAT STANDOFFS  •  COLD CASES  •  MEGAFIRES", fill=(156, 163, 175), font=f_sub)
     udraw.text((915, 822), "ORIGINAL UNEDITED CRIME-SCENE & COURTROOM MASTER TAPES", fill=(239, 68, 68), font=f_pill)
 
-    ucf_banner_p = OUT_DIR / "Modern2026_UnairedCaseFiles_YouTube_Banner.png"
+    ucf_banner_p = OUT_DIR / "Modern2026_UnairedCaseFiles_YouTube_Banner_Legacy.png"
     ucf_bg.save(ucf_banner_p, quality=96)
 
     return mtv_banner_p, ucf_banner_p
