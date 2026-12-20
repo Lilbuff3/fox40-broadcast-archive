@@ -6,6 +6,11 @@ from pathlib import Path
 
 import shutil
 
+try:
+    from scripts.video_filtergraph import build_distribution_filter
+except ImportError:
+    from video_filtergraph import build_distribution_filter
+
 GDRIVE_CMD = shutil.which("gdrive") or "gdrive"
 FFMPEG_CMD = shutil.which("ffmpeg") or r"C:\ProgramData\chocolatey\bin\ffmpeg.exe"
 FFPROBE_CMD = shutil.which("ffprobe") or r"C:\ProgramData\chocolatey\bin\ffprobe.exe"
@@ -230,37 +235,18 @@ def resolve_compliant_title(job_slug, output_name):
     return clean[:51]
 
 
-def build_filter(mode, label=None):
-    if mode == "16x9_master":
-        return (
-            "bwdif=mode=1:parity=-1:deint=0,"
-            "split=2[bg][fg];"
-            "[bg]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,boxblur=20:5,eq=brightness=-0.15[bgblur];"
-            "[fg]scale=1440:1080:flags=lanczos,setsar=1[fgscale];"
-            "[bgblur][fgscale]overlay=(W-w)/2:(H-h)/2,format=yuv420p"
-        )
-    elif mode == "16x9_screener":
-        safe_label = (label or "CALIFORNIA BROADCAST VAULT | ARCHIVAL SCREENER").replace(":", r"\:")
-        return (
-            "bwdif=mode=1:parity=-1:deint=0,"
-            "split=2[bg][fg];"
-            "[bg]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,boxblur=20:5,eq=brightness=-0.15[bgblur];"
-            "[fg]scale=1440:1080:flags=lanczos,setsar=1[fgscale];"
-            "[bgblur][fgscale]overlay=(W-w)/2:(H-h)/2,"
-            "drawbox=x=0:y=ih-85:w=iw:h=65:color=black@0.65:t=fill,"
-            f"drawtext=fontfile='C\\:/Windows/Fonts/arialbd.ttf':text='{safe_label}':fontcolor=white@0.90:fontsize=26:x=(w-text_w)/2:y=h-65,"
-            "format=yuv420p"
-        )
-    elif mode == "9x16_vertical":
-        return (
-            "bwdif=mode=1:parity=-1:deint=0,"
-            "split=2[bg][fg];"
-            "[bg]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,"
-            "boxblur=10:2,scale=1080:1920,eq=brightness=-0.18[bgblur];"
-            "[fg]scale=1080:810:flags=lanczos,setsar=1[fgscale];"
-            "[bgblur][fgscale]overlay=(W-w)/2:(H-h)/2,format=yuv420p"
-        )
-    raise ValueError(f"Unknown mode: {mode}")
+def build_filter(mode, label=None, src_path=None, meta=None, framing="contain", ss=None):
+    return build_distribution_filter(
+        mode=mode,
+        video_path=src_path,
+        meta=meta,
+        label=label,
+        framing=framing,
+        target_fps="60000/1001",
+        ffprobe_bin=FFPROBE_CMD,
+        ffmpeg_bin=FFMPEG_CMD,
+        ss=ss,
+    )
 
 
 def convert_clip(src_path, out_spec):
@@ -269,7 +255,13 @@ def convert_clip(src_path, out_spec):
         print(f"[+] Already converted: {out_path.name}")
         return out_path
 
-    vf = build_filter(out_spec["mode"], out_spec.get("label"))
+    vf = build_filter(
+        out_spec["mode"],
+        out_spec.get("label"),
+        src_path=src_path,
+        framing=out_spec.get("framing", "contain"),
+        ss=out_spec.get("ss"),
+    )
     title = resolve_compliant_title(src_path.stem, out_spec["name"])
     cmd = [FFMPEG_CMD, "-y", "-hide_banner", "-loglevel", "error"]
     if out_spec.get("ss"):
